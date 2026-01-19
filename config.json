@@ -1,0 +1,134 @@
+{
+  "ai_providers": ["openai"],
+  "agents": [
+    {
+      "id": "D1",
+      "name": "D1 Agent",
+      "enabled": true,
+      "description": "Developer User Guide"
+    },
+    {
+      "id": "U1",
+      "name": "U1 Agent",
+      "enabled": true,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "U2",
+      "name": "U2 Agent",
+      "enabled": true,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "U6",
+      "name": "U6 Agent",
+      "enabled": true,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "U4",
+      "name": "U4 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "U3",
+      "name": "U3 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "D4",
+      "name": "D4 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "D3",
+      "name": "D3 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "D2",
+      "name": "D2 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    },
+    {
+      "id": "U5",
+      "name": "U5 Agent",
+      "enabled": false,
+      "description": "Specialized agent (disabled)"
+    }
+  ],
+  "openai": {
+    "api_key": "${OPENAI_API_KEY}",
+    "default_chat_model": "gpt-4o-mini",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "models": {
+      "gpt-3.5": {
+        "name": "gpt-3.5-turbo",
+        "temperature": 0.7,
+        "display_name": "GPT-3.5 Turbo (OpenAI)"
+      },
+      "gpt-4o": {
+        "name": "gpt-4o",
+        "temperature": 0.6,
+        "display_name": "GPT-4o (OpenAI)"
+      },
+      "gpt-4o-mini": {
+        "name": "gpt-4o-mini",
+        "temperature": 0.6,
+        "display_name": "GPT-4o Mini (OpenAI)"
+      }
+    }
+  },
+  "anthropic": {
+    "api_key": "",
+    "default_chat_model": "claude-3-sonnet-20240229",
+    "models": {
+     
+    }
+  },
+  "ollama": {
+    "default_chat_model": "llama3",
+    "host": "http://localhost:11434"
+  },
+  "database": {
+    "db_name": "suffaai_db",
+    "user": "postgres",
+    "password": "postgres123",
+    "host": "db",
+    "port": 5432,
+    "embedding_dim": 1536
+  },
+  "test_database": {
+    "db_name": "suffaai_db",
+    "user": "postgres",
+    "password": "postgres123",
+    "host": "db",
+    "port": 5432,
+    "embedding_dim": 1536
+  },
+  "vector_store": {
+    "pgvector": {
+      "connection_string": "postgresql://postgres:postgres123@db:5432/suffaai_db",
+      "collection_name": "embeddings",
+      "table_name": "langchain_pgvector"
+    } 
+  },
+  "resources": {
+    "api": {
+      "base": "https://qa.face.osos.roaa.tech/api",
+      "specs": "https://qa.face.osos.roaa.tech/api/explorer/openapi.json",
+      "server": "http://qa.face.osos.roaa.tech:8000/api"
+    },
+    "docs": {
+      "base": ""
+    }
+  },
+  "parsers":{
+    "api_url": "https://qa.face.osos.roaa.tech/api/explorer/openapi.json"
+  }  
+}

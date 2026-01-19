@@ -1,0 +1,29 @@
+services:
+  backend:
+    image: suffaai/backend:latest
+    container_name: suffaai-backend
+    restart: always
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: postgres123
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: suffaai_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./:/backend
+      - huggingface_cache:/root/.cache/huggingface
+    dns:
+      - 8.8.8.8
+    networks:
+      - suffaai_network
+
+networks:
+  suffaai_network:
+    external: true
+
+volumes:
+  huggingface_cache:
+  
