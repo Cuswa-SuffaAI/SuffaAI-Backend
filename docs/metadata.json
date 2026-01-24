@@ -1,0 +1,112 @@
+[
+	{
+		"hadith_number": 14,
+		"narrator": "Eğâr İbn Yesâr el Müzenî",
+		"narrator_arabic": "عَنْ الأَغَرِّ بْنِ يَسَارٍ الْمُزَنِيِّ",
+		"hadith_text_turkish": "Eğâr İbn Yesâr el Müzenî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuşlardır: “Ey insanlar Allah’a tevbe edin O’ndan affedilmenizi isteyiniz, çünkü ben Ona günde yüz defa tevbe ederim.”",
+		"hadith_text_arabic": "قَالَ رَسُولُ اللهِ ﷺ : يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللهِ وَاسْتَغْفِرُوهُ فَإِنِّي أَتُوبُ فِي الْيَوْمِ مِائَةَ مَرَّةٍ",
+		"sources": [
+			{
+				"name": "Müslim",
+				"reference": "Zikir 42"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 15,
+		"narrator": "Enes ibn Mâlik el Ensârî",
+		"narrator_arabic": "عَنْ أَبِي حَمْزَةَ أَنَسِ بْنِ مَالِكٍ الْأَنْصَارِيِّ خَادِمِ رَسُولِ اللهِ ﷺ",
+		"hadith_text_turkish": "Rasûlullah (sallallahu aleyhi vesellem)'in hizmetçisi olan Ebû Hamza Enes ibn Mâlik el Ensârî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdular: “Kulunun tevbe etmesinden dolayı Allah’ın duyduğu memnuniyet sizden birinin ıssız çölde kaybettiği devesini bulduğu zamanki sevincinden daha çoktur.” (Buhârî, Deavât 4; Müslim tevbe 1)\n\nMüslim’in başka bir rivayeti de şöyledir: “Herhangi birinizin tevbesinden dolayı Allah’ın duyduğu hoşnutluk ıssız çölde giderken üzerindeki yiyecek ve içeceği ile birlikte devesini kaybetmiş ve tüm ümidi de yitirmiş halde bir ağacın gölgesine uzanıp yatan, derken devesini yanında dikiliverdiğini gören ve yularına yapışarak aşırı sevincinden dolayı (ne söylediğini bilmeyerek) Allah’ım sen benim Rabbim ben de senin kulunum diyeceği yerde, “Şüphesiz ben senin kulunsun sen de benim Rabbimsin” diyen kimsenin sevincinden çok daha fazladır.” (Müslim, Tevbe 7)",
+		"hadith_text_arabic": "قَالَ رَسُولُ اللهِ ﷺ : اللَّهُ أَفْرَحُ بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ سَقَطَ عَلَى بَعِيرِهِ وَقَدْ أَضَلَّهُ فِي أَرْضِ فَلَاةٍ . وَفِي رِوَايَةٍ لِمُسْلِمٍ : اللَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ حِينَ يَتُوبُ إِلَيْهِ مِنْ أَحَدِكُمْ كَانَ عَلَى رَاحِلَتِهِ بِأَرْضِ فَلَاةٍ ، فَانْفَلَتَتْ مِنْهُ وَعَلَيْهَا طَعَامُهُ وَشَرَابُهُ مِنْهَا ، فَأَتَى شَجَرَةً فَاضْطَجَعَ فِي ظِلِّهَا ، وَقَدْ أَيِسَ مِنْ رَاحِلَتِهِ ، فَبَيْنَا هُوَ كَذَلِكَ إِذْ هُوَ بِهَا قَائِمَةً عِنْدَهُ ، فَأَخَذَ بِخِطَامِهَا ثُمَّ قَالَ مِنْ شِدَّةِ الْفَرَحِ : اللَّهُمَّ أَنْتَ عَبْدِي وَأَنَا رَبُّكَ ، وَأَخْطَأَ مِنْ شِدَّةِ الْفَرَحِ .",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Deavât 4"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Tevbe 1, 7"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 16,
+		"narrator": "Ebû Mûsâ Abdullah ibn Kays el Eşarî",
+		"narrator_arabic": "عَنْ أَبِي مُوسَى عَبْدِ اللهِ بْنِ قَيْسٍ الْأَشْعَرِيِّ",
+		"hadith_text_turkish": "Ebû Mûsâ Abdullah ibn Kays el Eşarî (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamberimiz (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Allah gündüz günah işleyen kimsenin tevbesini kabul etmek için geceleyin rahmet elini açarak tevbe­leri kabul eder, gece günah işleyen kimsenin tevbesini kabul etmek için gündüz rahmet elini açarak günahları bağışlar, güneş battığı yerden doğuncaya kadar (yani kıyamete) kadar bu böylece devam eder gider” (Müslim, tevbe 31)",
+		"hadith_text_arabic": "إِنَّ اللَّهَ عَزَّ وَجَلَّ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ حَتَّى تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا.",
+		"sources": [
+			{
+				"name": "Müslim",
+				"reference": "Tevbe 31"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 17,
+		"narrator": "Ebû Hureyre",
+		"narrator_arabic": "عَنْ أَبِي هُرَيْرَةَ",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Güneş batıdan doğmazdan önce kim tevbe ederse Allah onun tevbesini kabul eder.” (Müslim, Zikir 43)",
+		"hadith_text_arabic": "قَالَ رَسُولُ اللهِ ﷺ : مَنْ تَابَ قَبْلَ أَنْ تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا تَابَ اللَّهُ عَلَيْهِ.",
+		"sources": [
+			{
+				"name": "Müslim",
+				"reference": "Zikir 43"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 18,
+		"narrator": "Ebû Abdurrahman Abdullah ibn Ömer ibni’l Hattâb",
+		"narrator_arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ",
+		"hadith_text_turkish": "Ebû Abdurrahman Abdullah ibn Ömer ibni’l Hattâb (Allah Onlardan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Bir kul can çekişmeye başlamadıkça Allah onun tevbesini kabul eder.” (Tirmizî, Deavât 98)",
+		"hadith_text_arabic": "إِنَّ اللَّهَ عَزَّ وَجَلَّ يَقْبَلُ تَوْبَةَ الْعَبْدِ مَا لَمْ يُغَرْغِرْ.",
+		"sources": [
+			{
+				"name": "Tirmizî",
+				"reference": "Deavât 98"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 20,
+		"narrator": "Ebû Saîd Sa’d ibn Mâlik ibn Sinân el Hudrî",
+		"narrator_arabic": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكٍ بْنِ سِنَانٍ الْخُدْرِيِّ",
+		"hadith_text_turkish": "Ebu Said Sa’d ibn Mâlik ibn Sinân el Hudrî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Vaktiyle doksan dokuz kişiyi öldürmüş bir adam vardı, bu kimse yeryüzünde en büyük bilgi sahibinin kim olduğunu sorduğunda, ona bir rahip haber verdiler. Bu adam rahibe giderek: “Doksan dokuz adam öldürdüm tevbe edebilir miyim (kabul olur mu)?” diye sordu. Rahip, “Hayır edemezsin (kabul olmaz)” deyince onu da öldürerek sayıyı yüze tamamladı. Sonra yeryüzünün en bilginini sorduğunda, ona bir âlimi tavsiye ettiler. Onun yanına vararak yüz kişiyi öldürdüğünü ve tevbe edip edemeyeceğini (kabul edilip edilmeyeceğini) sordu. O âlim elbette edebilirsin (kabul olunur), nasuha tevbesi arasına kim girebilir ki, sen falan yere git orada Allah’a ibadet eden insanlarla var, sen de onlarla beraber Allah’a ibadet et, sakın kendi memleketine geri dönme, çünkü orası kötü bir yerdir dedi. Adam denilen yere gitmek üzere yola çıktı, tam yolu yarılamıştı ki, ölüm onu yakaladı. Rahmet melekleriyle azap melekleri adam hakkında mülakaşaya tutuştular, rahmet melekleri: Adam tevbe edip kalben Allah’a yöneldi dediler. Azap melekleri ise: Adam hayatında hiç iyi bir şey yapmadı ki dediler. Derken bir başka melek gelmiş gibi bir melek çıkageldi, melekler onu aralarında hakem yaptılar. Melek hakem: Geldiği yere gideceği yerin arasındaki mesafeyi ölçtü, hangisine daha yakınsa ona göre muamele yapılsın dedi. Adamın gideceği yer daha yakın olduğu görülünce, rahmet melekleri onu alıp götürdüler.” (Buhârî, Enbiyâ 54; Müslim, tevbe 46,47)",
+		"hadith_text_arabic": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكٍ بْنِ سِنَانٍ الْخُدْرِيِّ، عَنْ النَّبِيِّ ﷺ قَالَ: كَانَ فِي مَنْ كَانَ قَبْلَكُمْ رَجُلٌ قَتَلَ تِسْعَةً وَتِسْعِينَ نَفْسًا، فَسَأَلَ عَنْ أَعْلَمِ أَهْلِ الْأَرْضِ، فَدُلَّ عَلَى رَاهِبٍ، فَأَتَاهُ فَقَالَ: إِنَّهُ قَتَلَ تِسْعَةً وَتِسْعِينَ نَفْسًا، فَهَلْ لَهُ مِنْ تَوْبَةٍ؟ فَقَالَ: لَا، فَقَتَلَهُ، فَكَمَلَ بِهِ مِائَةً، ثُمَّ سَأَلَ عَنْ أَعْلَمِ أَهْلِ الْأَرْضِ، فَدُلَّ عَلَى رَجُلٍ عَالِمٍ، فَقَالَ: إِنَّهُ قَتَلَ مِائَةَ نَفْسٍ، فَهَلْ لَهُ مِنْ تَوْبَةٍ؟ فَقَالَ: نَعَمْ، وَمَنْ يَحُولُ بَيْنَهُ وَبَيْنَ التَّوْبَةِ؟ انْطَلِقْ إِلَى أَرْضِ كَذَا وَكَذَا، فَإِنَّ بِهَا أُنَاسًا يَعْبُدُونَ اللهَ فَاعْبُدِ اللهَ مَعَهُمْ، وَلَا تَرْجِعْ إِلَى أَرْضِكَ، فَإِنَّهَا أَرْضُ سَوْءٍ. فَانْطَلَقَ حَتَّى إِذَا نَصَفَ الطَّرِيقَ أَتَاهُ الْمَوْتُ، فَاخْتَصَمَتْ فِيهِ مَلَائِكَةُ الرَّحْمَةِ وَمَلَائِكَةُ الْعَذَابِ، فَقَالَتْ مَلَائِكَةُ الرَّحْمَةِ: جَاءَ تَائِبًا مُقْبِلًا بِقَلْبِهِ إِلَى اللهِ، وَقَالَتْ مَلَائِكَةُ الْعَذَابِ: إِنَّهُ لَمْ يَعْمَلْ خَيْرًا قَطُّ. فَأَتَاهُمْ مَلَكٌ فِي صُورَةِ آدَمِيٍّ، فَجَعَلُوهُ بَيْنَهُمْ، فَقَالَ: قِيسُوا مَا بَيْنَ الْأَرْضَيْنِ، فَإِلَى أَيِّهِمَا كَانَ أَدْنَى فَهُوَ لَهُ، فَقَاسُوهُ فَوَجَدُوهُ أَدْنَى إِلَى الْأَرْضِ الَّتِي أَرَادَ، فَقَبَضَتْهُ مَلَائِكَةُ الرَّحْمَةِ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Enbiyâ 54"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Tevbe 46, 47"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 19,
+		"narrator": "Zirr ibn Hubeyş",
+		"narrator_arabic": "عَنْ زِرِّ بْنِ حُبَيْشٍ",
+		"hadith_text_turkish": "Zirr İbn Hubeyş (Allah Ondan razı olsun) şöyle demiştir: Mestler üzerine nasıl mesh edileceğini sormak üzere Safvân ibn Assâl’in yanına gitmiştim, Zirr bana niçin geldin diye sordu. Ben de ilim öğrenmek için deyince şunları söyledi: “Melekler ilim öğrenenlerden hoşlandıkları için onlara kanat gererler, ben de abdest bozulduktan sonra mestler üzerine nasıl mesh edileceği kalbimi kurcaladı, sen de Hz. Peygamberin ashabından olduğun için O’nun bu konuda birşey söylediğini işitmişsindir diye sormaya geldim.” Safvân: “Evet duydum, peygamberimiz (sallallahu aleyhi vesellem) yolculukta bulunduğumuz zaman mestleri üç gün üç gece çıkarmayın, abdest bozulduktan ve uykudan sonra bile mestlere meshetmeyi ancak cünüp olunca mestleri çıkarmayı emrederdi.” dedi. “O’nun sevgie dair bir şey söylediğini işittin mi?” dedim” “Evet işittim. Rasûlullah (sallallahu aleyhi vesellem) ile bir seferde beraberken bir bedevi sert bir sesle Ya Muhammed diye bağırdı. Hz. Peygamber (sallallahu aleyhi vesellem) de onun sesine yakın bir sesle “Gel buradayım” diye cevap verdi. Ben bedeviye yaklaştım sonra bana, peygamber (sallallahu aleyhi vesellem)’in yanından sesini kes, yüksek sesle bağırmanı Allah yasakladı dedim. Bedevi vallahi sesimi kısmamı emri dedi ve Rasûlullah (sallallahu aleyhi vesellem)’e hitaben: Bir kişi bir toplumu sever fakat onlarla gibi yahut amelleri yapamadan onlara ulaşamasa bu kimsenin durumu nedir? dedi? Peygamberimiz (sallallahu aleyhi vesellem) “Kişi kıyamet gününde sevdikleriyle beraberdir” buyurdu. Safvân ibn Assâl sözlerine devam ederek dedi ki; “Hz. Peygamber (sallallahu aleyhi vesellem) bu konuda uzun uzadıya konuştu. Hatta batı tarafından bir kapıdan bahsetti. Bu kapının tevbe kapısı mesafesi veya genişliği yetmiş veya yetmiş iki yıllık genişliğindedir buyurdu.”\n\nSâmı tarafının hadis rivayet edenlerinden Süfyân ibn Uyeyne dedi ki: “Allah gökleri ve yeri yarattığı günden beri bu kapıyı tevbe edenler için açık bırakmıştır. Güneş battığı yerden doğuncaya kadar o kapı kapanmayacaktır.” (Tirmizî, Deavât 98)",
+		"hadith_text_arabic": "عَنْ زِرِّ بْنِ حُبَيْشٍ قَالَ: أَتَيْتُ صَفْوَانَ بْنَ عَسَّالٍ الْمُرَادِيَّ أَسْأَلُهُ عَنِ الْمَسْحِ عَلَى الْخُفَّيْنِ، فَقَالَ: مَا جَاءَ بِكَ يَا زِرُّ؟ فَقُلْتُ: الْعِلْمُ. فَقَالَ: إِنَّ الْمَلَائِكَةَ تَضَعُ أَجْنِحَتَهَا لِطَالِبِ الْعِلْمِ رِضًا بِمَا يَطْلُبُ، فَقُلْتُ: إِنَّهُ كَانَ يُحِيرُنِي الْمَسْحُ عَلَى الْخُفَّيْنِ بَعْدَ الْغَائِطِ وَالْبَوْلِ، وَكُنْتَ امْرَأً مِنْ أَصْحَابِ النَّبِيِّ ﷺ فَجِئْتُ أَسْأَلُكَ هَلْ سَمِعْتَهُ يَذْكُرُ فِي ذَلِكَ شَيْئًا؟ قَالَ: نَعَمْ، كَانَ يَأْمُرُنَا إِذَا كُنَّا سَفْرًا أَنْ لَا نَنْزِعَ خِفَافَنَا ثَلَاثَةَ أَيَّامٍ وَلَيَالِيهِنَّ إِلَّا مِنْ جَنَابَةٍ، وَلَكِنْ مِنْ غَائِطٍ وَبَوْلٍ وَنَوْمٍ. فَقُلْتُ: هَلْ ذَكَرَ الْحُبُّ شَيْئًا؟ قَالَ: نَعَمْ، كُنَّا مَعَ رَسُولِ اللهِ ﷺ فِي سَفَرٍ، فَنَادَاهُ أَعْرَابِيٌّ جَهِيرَ الصَّوْتِ: يَا مُحَمَّدُ، فَقَالَ لَهُ رَسُولُ اللهِ ﷺ بِصَوْتٍ يَعْدِلُ صَوْتَهُ: هَاؤُمُ، فَقُلْتُ لَهُ: وَيْحَكَ اغْضُضْ مِنْ صَوْتِكَ، فَإِنَّكَ عِنْدَ النَّبِيِّ ﷺ وَقَدْ نُهِيتَ عَنْ هَذَا. فَقَالَ: وَاللَّهِ لَا أَغْضُضُ. فَقَالَ الْأَعْرَابِيُّ: الرَّجُلُ يُحِبُّ الْقَوْمَ وَلَمَّا يَلْحَقْ بِهِمْ؟ قَالَ رَسُولُ اللهِ ﷺ: الْمَرْءُ مَعَ مَنْ أَحَبَّ يَوْمَ الْقِيَامَةِ. قَالَ صَفْوَانُ: فَمَا زَالَ يُحَدِّثُنَا حَتَّى ذَكَرَ بَابًا مِنْ مَغْرِبِ الشَّمْسِ مَسِيرَةَ عَرْضِهِ أَوْ يَسِيرُ الرَّاكِبُ فِي عَرْضِهِ أَرْبَعِينَ أَوْ سَبْعِينَ أَوْ سَبْعِينَ عَامًا، قَالَ: أَوْ سَبْعِينَ عَامًا، قَالَ: تِلْكَ بَابُ التَّوْبَةِ، يُفْتَحُ مَا لَمْ تَطْلُعِ الشَّمْسُ مِنْ مَغْرِبِهَا. قَالَ سُفْيَانُ: سَمِعْتُ عَبْدَ الْمَلِكِ بْنَ عُمَيْرٍ يَقُولُ: سَمِعْتُ سُفْيَانَ بْنَ عُيَيْنَةَ يَقُولُ: خَلَقَ اللَّهُ عَزَّ وَجَلَّ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بَابًا مِنْ قِبَلِ الْمَغْرِبِ عَرْضُهُ مَسِيرَةُ سَبْعِينَ عَامًا لِلتَّوْبَةِ، لَا يُغْلَقُ مَا لَمْ تَطْلُعِ الشَّمْسُ مِنْهُ.",
+		"sources": [
+			{
+				"name": "Tirmizî",
+				"reference": "Deavât 98"
+			}
+		],
+		"language": "tr-ar"
+	}
+]

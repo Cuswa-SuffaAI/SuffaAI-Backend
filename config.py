@@ -16,6 +16,7 @@ API_URL = config["parsers"]["api_url"]
 API_LAYER_URL = config["resources"]["api"]["base"]
 API_LAYER_SPECS_URL = config["resources"]["api"]["specs"]
 API_LAYER_SERVER_URL = config["resources"]["api"]["server"]
+METASTORE_API_URL = config["resources"]["metastore"]["api_url"]
 
 AI_PROVIDERS = config.get("ai_providers", [])
 CHAT_MODELS = [

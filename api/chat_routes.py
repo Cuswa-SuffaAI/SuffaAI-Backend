@@ -5,20 +5,16 @@ import logging
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 from common.embeddings import EmbeddingGenerator
 from ai.rag_engine import RAGPipeline
-from ai.agents.user_guide_agent import user_guide_chat
-from ai.agents.user_guide_agent import build_prompt
 from ai.utils.llm_provider_selector import LLMProviderSelector
-from common.vectorstore import get_api_parser
-from common.vectorstore import get_system_entity_ingest
-from common.vectorstore import get_retriever
 from ai.agents.agent import Agent
 from ai.prompts import analyst_prompt, asistant_end_user_agent_prompt,developer_user_guide_prompt,end_user_guide_prompt
 import requests
 from ai.tools.openapi_to_tools import openapi_to_tools
 from ai.utils.multiretriever import MultiRetriever
+from services.hadith_rag_service import HadithRAGService
 
 from config import OPENAI_DEFAULT_CHAT_MODEL, TOOLS, API_URL, TOOLS_2, API_LAYER_SERVER_URL
-logging.basicConfig(level=logging.DEBUG)
+
 logger = logging.getLogger("chat_routes")
 
 chat_routes = Blueprint('chat_routes', __name__)
@@ -30,52 +26,82 @@ if len(_tools) > 128:
     logger.warning("Tool list too long (%d), truncating to 128 for OpenAI API.", len(_tools))
     _tools = _tools[:128]
 
+# Initialize Hadith RAG service
+_hadith_rag_service = None
+
+def get_hadith_rag_service():
+    """Lazy load Hadith RAG service."""
+    global _hadith_rag_service
+    if _hadith_rag_service is None:
+        _hadith_rag_service = HadithRAGService()
+    return _hadith_rag_service
+
+
 @chat_routes.route('/api/chat', methods=['POST'])
 def chat():
     data = request.get_json()
     logger.debug("/api/chat input: %s", data)
     query = data.get('message')
-    chat_model = data.get('ai_provider')
+    ai_provider = data.get('ai_provider', 'openai')
+    model = data.get('model', OPENAI_DEFAULT_CHAT_MODEL)
     agent_id = data.get('agent_id', 'D1')
+    language = data.get('language', 'turkish')
+
     if not query:
         return jsonify({'error': 'No message provided'}), 400
 
+    logger.info(f"Query: {query}, AI Provider: {ai_provider}, Model: {model}, Language: {language}")
+
+    # Hadith RAG Agent
     if agent_id == 'D1':
-        developer_user_guide_agent = Agent(llm=chat_model,
-                              store=[get_retriever().db_service.get_langchain_retriever()],
-                              prompt=developer_user_guide_prompt)
-        result = developer_user_guide_agent.handle(query)
+        rag_service = get_hadith_rag_service()
+        result = rag_service.generate_answer(
+            query=query,
+            ai_provider="openai",
+            model=ai_provider,
+            language=language
+        )
         return jsonify(result)
 
-    elif agent_id == 'U1':
-        end_user_guide_agent = Agent(llm=chat_model,
-                              store=[get_retriever().db_service.get_langchain_retriever(),
-                                      get_api_parser().db_service.get_langchain_retriever(),
-                                      get_system_entity_ingest().db_service.get_langchain_retriever()],
-                              prompt=end_user_guide_prompt)
-        result = end_user_guide_agent.handle(query)
-        return jsonify(result)
+    # Legacy agents (commented out for reference)
+    # if agent_id == 'D1':
+    #     developer_user_guide_agent = Agent(llm=ai_provider,
+    #                           store=[get_retriever().db_service.get_langchain_retriever()],
+    #                           prompt=developer_user_guide_prompt)
+    #     result = developer_user_guide_agent.handle(query)
+    #     return jsonify(result)
 
-    elif agent_id == 'U2':  
-        analyst_agent = Agent(llm=chat_model,
-                              store=[get_retriever().db_service.get_langchain_retriever(),
-                                    get_api_parser().db_service.get_langchain_retriever(),
-                                    get_system_entity_ingest().db_service.get_langchain_retriever()],
-                              tools=_tools,
-                              prompt=analyst_prompt)
-        result = analyst_agent.handle(query)
-        return jsonify(result)
+    # elif agent_id == 'U1':
+    #     end_user_guide_agent = Agent(llm=ai_provider,
+    #                           store=[get_retriever().db_service.get_langchain_retriever(),
+    #                                   get_api_parser().db_service.get_langchain_retriever(),
+    #                                   get_system_entity_ingest().db_service.get_langchain_retriever()],
+    #                           prompt=end_user_guide_prompt)
+    #     result = end_user_guide_agent.handle(query)
+    #     return jsonify(result)
 
-    elif agent_id == 'U6':
-        asistant_end_user_agent = Agent(llm=chat_model,
-                                        store=[get_retriever().db_service.get_langchain_retriever(),
-                                                get_api_parser().db_service.get_langchain_retriever(),
-                                                get_system_entity_ingest().db_service.get_langchain_retriever()],
-                                        tools=_tools,
-                                        prompt=asistant_end_user_agent_prompt,
-                                        agent_id=agent_id)
-        result = asistant_end_user_agent.handle(query)
-        return jsonify(result)
+    # elif agent_id == 'U2':
+    #     analyst_agent = Agent(llm=ai_provider,
+    #                           store=[get_retriever().db_service.get_langchain_retriever(),
+    #                                 get_api_parser().db_service.get_langchain_retriever(),
+    #                                 get_system_entity_ingest().db_service.get_langchain_retriever()],
+    #                           tools=_tools,
+    #                           prompt=analyst_prompt)
+    #     result = analyst_agent.handle(query)
+    #     return jsonify(result)
+
+    # elif agent_id == 'U6':
+    #     asistant_end_user_agent = Agent(llm=ai_provider,
+    #                                     store=[get_retriever().db_service.get_langchain_retriever(),
+    #                                             get_api_parser().db_service.get_langchain_retriever(),
+    #                                             get_system_entity_ingest().db_service.get_langchain_retriever()],
+    #                                     tools=_tools,
+    #                                     prompt=asistant_end_user_agent_prompt,
+    #                                     agent_id=agent_id)
+    #     result = asistant_end_user_agent.handle(query)
+    #     return jsonify(result)
+
+    return jsonify({'error': f'Unknown agent_id: {agent_id}'}), 400
 
 
 @chat_routes.route('/api/feedback', methods=['POST'])
@@ -133,19 +159,3 @@ def tool_accept():
             'error': str(e),
             'message': 'API call failed',
         }), 500
-
-#TODO: user_guide_agent' da agent sınıfından örneklenen yapı ile chat routesa eklendi. Burası kullanılmıyor kaldırılabilir
-#Fakat performans kaybı için test yapılmadı. O sebeple henüz kaldırılmadı.
-@chat_routes.route('/api/user_guide_chat', methods=['POST'])
-def user_guide_chat_endpoint():
-    data = request.get_json()
-    logger.debug("/api/user_guide_chat input: %s", data)
-    message = data.get('message')
-    k = data.get('k')
-    chat_model = data.get('ai_provider')
-    if not message:
-        return jsonify({'error': 'No message provided'}), 400
-    llm = LLMProviderSelector.get_llm("openai", chat_model)
-    result = user_guide_chat(message, llm=llm, k=k)
-    logger.debug("/api/user_guide_chat output: %s", result)
-    return jsonify(result)

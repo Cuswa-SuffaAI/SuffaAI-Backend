@@ -1,17 +1,24 @@
 import os
+import logging
 from flask import Flask, jsonify, request
-from flask_cors import CORS 
+from flask_cors import CORS
 from api.routes import routes
 from api.chat_routes import chat_routes
-from api.test_routes import test_routes
-import common.parsers.dummy_demo_data
-import common.vectorstore
+from api.hadith_routes import hadith_routes
 import threading
 
+# Configure logging BEFORE Flask app initialization
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[logging.StreamHandler()]
+)
+
 app = Flask(__name__)
+app.logger.setLevel(logging.DEBUG)
 app.register_blueprint(routes)
 app.register_blueprint(chat_routes)
-app.register_blueprint(test_routes)
+app.register_blueprint(hadith_routes)
 
 CORS(app) 
 chat_history = []
@@ -44,12 +51,6 @@ def upload_file():
 
     return jsonify({'error': 'File processing failed'}), 500
 
-def start_fetch_and_store():
-    common.parsers.dummy_demo_data.demo_setup()
-    common.vectorstore.fetch_and_store()
-    #pass
 
 if __name__ == '__main__':
-    # if os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
-    #     threading.Thread(target=start_fetch_and_store, daemon=True).start()
     app.run(debug=True, host='0.0.0.0', port=5001)

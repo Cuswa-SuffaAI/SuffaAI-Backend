@@ -15,7 +15,6 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.
 from .prompts import demo_prompt
 from .vector_store.doc_helper import format_docs
 from config import OPENAI_API_KEY, OPENAI_DEFAULT_CHAT_MODEL
-from api.test_routes import list_entities, list_fields
 # import ast
 
 
@@ -30,38 +29,6 @@ def calculate_vat(args, rate=19):
     # return arg_dict["amount"] * (arg_dict["rate"] / 100)
     return "Mock response to VAT API call!"
 
-
-# TODO: is LLM capable to call the functions without the following logic???
-#  check and implement if it is possible
-# TODO: if multiple function use will be needed, arrange here accordingl
-#  (Current setup: only call 1st function in called_tools)
-
-def tool_call(called_tools):
-    if called_tools:
-        
-        for tool in called_tools:
-            return "This response created by CuswaTech team. {} called".format(tool["function"]["name"]), []
-            #function = tool["function"]["name"]
-            #args = tool["function"]["arguments"]
-            #if function == "get_weather":
-            #    return get_weather(args), ["get_weather"]
-            #elif function == "calculate_vat":
-            #    return calculate_vat(args), ["calculate_vat"]
-    else:
-        return "", []
-
-def tool_call2(called_tools):
-    if called_tools:
-        
-        for tool in called_tools:
-            function = tool["function"]["name"]
-            args = tool["function"]["arguments"]
-            if function == "list_entities":
-                return list_entities(), ["list_entities"]
-            elif function == "list_fields":
-                return list_fields(args), ["list_fields"]
-    else:
-        return "", []
 
 
 def clean_markdown_response(text):

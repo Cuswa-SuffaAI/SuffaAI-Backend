@@ -126,6 +126,9 @@
     },
     "docs": {
       "base": ""
+    },
+    "metastore": {
+      "api_url": "http://suffaai-metastore:7000/api"
     }
   },
   "parsers":{
