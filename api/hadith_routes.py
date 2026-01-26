@@ -1,7 +1,11 @@
 import os
+import logging
+import traceback
 from flask import Blueprint, jsonify, request
 from services.hadith_service import HadithLoader
 from config import METASTORE_API_URL
+
+logger = logging.getLogger(__name__)
 
 hadith_routes = Blueprint('hadith_routes', __name__)
 
@@ -55,6 +59,8 @@ def load_hadiths():
         return jsonify(result), 201
 
     except Exception as e:
+        logger.error(f"Error in load_hadiths: {e}")
+        logger.error(traceback.format_exc())
         return jsonify({
             'error': str(e)
         }), 500
@@ -88,6 +94,8 @@ def load_embeddings_only():
         return jsonify(result), 201
 
     except Exception as e:
+        logger.error(f"Error in load_embeddings_only: {e}")
+        logger.error(traceback.format_exc())
         return jsonify({
             'error': str(e)
         }), 500

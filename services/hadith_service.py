@@ -1,9 +1,7 @@
 import json
 import requests
 from typing import Optional
-from transformers import AutoTokenizer
 from common.embeddings import EmbeddingGenerator
-from config import EMBEDDING_MODEL
 
 
 class HadithEmbeddingConfig:
@@ -12,19 +10,20 @@ class HadithEmbeddingConfig:
     def __init__(
         self,
         chunk_size_tokens: int = 256,
-        chunk_overlap_tokens: int = 50,
-        model_name: str = EMBEDDING_MODEL
+        chunk_overlap_tokens: int = 50
     ):
         self.chunk_size_tokens = chunk_size_tokens
         self.chunk_overlap_tokens = chunk_overlap_tokens
-        self.model_name = model_name
 
-        # Initialize tokenizer
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        # Get tokenizer and max_seq_length from EmbeddingGenerator
+        # This ensures we use the exact same tokenizer as the embedding model
+        embedding_gen = EmbeddingGenerator()
+        self.tokenizer = embedding_gen.get_tokenizer()
+        model_max = embedding_gen.get_max_seq_length()
 
         # Calculate safe limits based on model
-        model_max = getattr(self.tokenizer, 'model_max_length', 512)
-        self.safe_max = min(model_max - 32, 480)  # Leave margin for special tokens
+        # Leave margin for special tokens
+        self.safe_max = model_max - 10
 
         # Adjust chunk size if exceeds model limit
         self.effective_chunk_size = min(chunk_size_tokens, self.safe_max)

@@ -17,12 +17,13 @@ services:
       - huggingface_cache:/root/.cache/huggingface
     dns:
       - 8.8.8.8
-    networks:
-      - suffaai_network
+    # networks:
+    #   - suffaai_network
+    network_mode: "host"
 
-networks:
-  suffaai_network:
-    external: true
+# networks:
+#   suffaai_network:
+#     external: true
 
 volumes:
   huggingface_cache:

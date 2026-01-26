@@ -1,5 +1,23 @@
 [
 	{
+		"hadith_number": 1,
+		"narrator": "Ömer ibn Hattab",
+		"narrator_arabic": "عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ بْنِ نُفَيْلِ بْنِ عَبْدِ الْعُزَّى بْنِ رِيَاحٍ بْنِ عَبْدِ اللهِ بْنِ قُرْطٍ بْنِ رَزَاحٍ بْنِ عَدِيِّ بْنِ كَعْبٍ بْنِ لُؤَيِّ بْنِ غَالِبٍ الْقُرَشِيِّ الْعَدَوِيِّ",
+		"hadith_text_turkish": "Mü’minlerin devlet reisi Ömer ibn Hattab (Allah Ondan razı olsun) Rasûlullah (sallallahu aleyhi vesellem)’i şöyle buyururken işittim dedi: “Yapılan her türlü işler kişilerin niyetlerine göre değer bulur. Herkes yaptığı işin karşılığını niyetine göre bulur. Kimin niyeti Allah ve Rasûlü’nün rızasını kazanmak için İslâm’ı yaşayamadığı yerden yaşayabileceği yere göç etmekse onun hicreti Allah ve Rasûlü’nün rızasını kazanmak için olduğundan değerlendirmesi ona göre yapılıp sevabını ona göre alacaktır. Kim de elde edeceği bir dünyalık veya evleneceği bir kadına ulaşmak için hicret etmişse hicretinin karşılığı hicret ettiği şeye göre değerlendirilir.” (Buhârî, Bed’ül Vahy 1; Müslim,İmârat 155)",
+		"hadith_text_arabic": "سَمِعْتُ رَسُولَ اللهِ ﷺ يَقُولُ : إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا، أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Bed’ül Vahy 1, İman 41, Nikâh 5, Talâk 11, Hicret 1"
+			},
+			{
+				"name": "Müslim",
+				"reference": "İmâre 155, Hicret 45"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
 		"hadith_number": 14,
 		"narrator": "Eğâr İbn Yesâr el Müzenî",
 		"narrator_arabic": "عَنْ الأَغَرِّ بْنِ يَسَارٍ الْمُزَنِيِّ",
@@ -107,6 +125,792 @@
 				"reference": "Deavât 98"
 			}
 		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 2,
+		"narrator": "Ümmü Abdullah Aişe",
+		"narrator_arabic": "عَنْ أُمِّ الْمُؤْمِنِينَ أُمِّ عَبْدِ اللهِ عَائِشَةَ رَضِيَ اللهُ عَنْهَا",
+		"hadith_text_turkish": "Mü’minlerin annesi Ümmü Abdullah diye künyelenen Aişe (Allah Ondan razı olsun) dan rivayete göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuşlardır: “Kıyamete doğru bir ordu Kabe’ye saldırmak üzere yola çıkacak, çıplak çöl gibi bir yere geldiklerinde hepsi birden yerin dibine batırılacaklardır.” Aişe (Allah Ondan razı olsun); Ya Rasûlallah onların arasında kötü niyetli olmayanlar veya ticaret yapmak için gelenler varken hepsi birden nasıl yerin dibine batar? diye sordum. Rasûlullah (sallallahu aleyhi vesellem): “Evet hepsi birden yerin dibine geçecektir. Ahirette de diriltilip niyetlerine göre hesaba çekileceklerdir.” (Buhârî, Büyû’ 49; Müslim, Fiten 4-8)",
+		"hadith_text_arabic": "يَغْزُو جَيْشٌ الْكَعْبَةَ، فَإِذَا كَانُوا بِبَيْدَاءَ مِنَ الْأَرْضِ يُخْسَفُ بِأَوَّلِهِمْ وَآخِرِهِمْ، قَالَتْ: يَا رَسُولَ اللهِ، كَيْفَ يُخْسَفُ بِأَوَّلِهِمْ وَآخِرِهِمْ وَفِيهِمْ أَسْوَاقُهُمْ وَمَنْ لَيْسَ بِهِمْ؟ قَالَ: يُخْسَفُ بِأَوَّلِهِمْ وَآخِرِهِمْ ثُمَّ يُبْعَثُونَ عَلَى نِيَّاتِهِمْ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Büyû’ 49"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Fiten 4-8"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 3,
+		"narrator": "Aişe",
+		"narrator_arabic": "عَنْ عَائِشَةَ رَضِيَ اللهُ عَنْهَا",
+		"hadith_text_turkish": "Aişe (Allah Ondan razı olsun)’dan rivayet edildiğine göre peygamberimiz (sallallahu aleyhi vesellem) şöyle buyurdu: “Mekke fethinden sonra artık hicret etmek yoktur. Yalnız cihad etmek ve cihad niyetinde olmak vardır. O halde Allah yolunda savaşa çağrıldığınızda hemen katılın.” (Buhârî, Menâkıbü’l Ensâr 45; Müslim, Hacc 445)",
+		"hadith_text_arabic": "قَالَ النَّبِيُّ ﷺ : لَا هِجْرَةَ بَعْدَ الْفَتْحِ، وَلَكِنْ جِهَادٌ وَنِيَّةٌ، فَإِذَا اسْتُنْفِرْتُمْ فَانْفِرُوا.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Menâkıbü’l Ensâr 45"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Hacc 445"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 4,
+		"narrator": "Ebû Abdullah Cabir ibn Abdullah el Ensârî",
+		"narrator_arabic": "عَنْ جَابِرِ بْنِ عَبْدِ اللهِ الْأَنْصَارِيِّ رَضِيَ اللهُ عَنْهُمَا",
+		"hadith_text_turkish": "Ebû Abdullah Cabir İbn Abdullah el Ensârî (Allah Onlardan razı olsun)şöyle demiştir: Peygamberimiz (sallallahu aleyhi vesellem)’le birlikte bir savaşta beraberdik buyurdular ki: “Hasta olmaları yüzünden Medine’de kalıp savaşa katılamayan öyle kimseler var ki; siz bir yolda yürüdüğünüz ve bir vadiyi geçtiğinizde onlar niyetlerinden dolayı sizinle beraber gibidirler.” Başka bir rivayette ise: “Sevap kazanmakta onlar sizle ortak oldular.” şeklindedir. (Müslim, İmâra 159)",
+		"hadith_text_arabic": "كَانَ النَّبِيُّ ﷺ فِي غَزَاةٍ فَقَالَ: إِنَّ بِالْمَدِينَةِ رِجَالًا مَا سَلَكْتُمْ شِعْبًا وَلَا وَادِيًا إِلَّا كَانُوا مَعَكُمْ حَبَسَهُمُ الْمَرَضُ، وَفِي رِوَايَةٍ: إِلَّا شَرِيكُوكُمْ فِي الْأَجْرِ. عَنْ أَنَسٍ قَالَ: مَعَنَا مِنْ غَزْوَةٍ عَدْنَانُ، إِنْ أَقَامَهُ خَلْفَنَا بِالْمَدِينَةِ مَا سَلَكْنَا شِعْبًا شَيْئًا وَلَا وَادِيًا إِلَّا وَهُمْ مَعَنَا، حَبَسَهُمُ الْعَدْلُ.",
+		"sources": [
+			{
+				"name": "Müslim",
+				"reference": "İmâra 159"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 5,
+		"narrator": "Ebû Yezid Ma’n ibn Yezid ibn Ahnes",
+		"narrator_arabic": "عَنْ أَبِي يَزِيدَ مَعْنِ بْنِ يَزِيدَ بْنِ أَخْنَسَ",
+		"hadith_text_turkish": "Ebû Yezid Ma’n ibn Yezid ibn Ahnes (Allah Ondan razı olsun)’den rivayete göre –ki bu kimse babası ve dedesi hepsi sahabidir– şöyle demiştir: Babam Yezid sadaka vermek üzere birkaç dinar çıkarmış ve mescidde oturan birinin yanına koymuştu. Ben de gelip onları alarak babama gelmiştim. Babam: Yemin olsun ki o paraları sen alasın diye bırakmadım deyince Rasûlullah (sallallahu aleyhi vesellem)’in yanına giderek durumu O’na arz ettim. Bunun üzerine O meseleyi hallederek şöyle buyurdular: “Yezid sen niyetlediğin sadaka sevabını kazandın. Ey Ma’n aldığın para da senindir.” (Buhârî, Zekat 15.)",
+		"hadith_text_arabic": "كَانَ أَبِي يَزِيدَ أَخْرَجَ دَنَانِيرَ يَتَصَدَّقُ بِهَا فَوَضَعَهَا عِنْدَ رَجُلٍ فِي الْمَسْجِدِ فَجِئْتُ فَأَخَذْتُهَا فَأَتَيْتُ بِهَا إِلَى أَبِي فَقَالَ: وَاللَّهِ مَا إِيَّاكَ أَرَدْتُ بِهَا فَخَاصَمْتُهُ إِلَى رَسُولِ اللهِ ﷺ فَقَالَ: لَكَ مَا نَوَيْتَ يَا يَزِيدُ وَلَكَ مَا أَخَذْتَ يَا مَعْنُ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Zekat 15"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 6,
+		"narrator": "Ebû İshâk Sa’d ibn Ebû Vakkâs",
+		"narrator_arabic": "عَنْ أَبِي إِسْحَاقَ سَعْدِ بْنِ أَبِي وَقَّاصٍ مَالِكِ بْنِ أَهِيبِ بْنِ عَبْدِ مَنَافِ بْنِ زُهْرَةَ بْنِ كِلابِ بْنِ مُرَّةَ بْنِ كَعْبِ بْنِ لُؤَيِّ الْقُرَشِيِّ الزُّهْرِيِّ",
+		"hadith_text_turkish": "Cennetle müjdelenen on sahabiden biri olan Ebû İshâk Sa’d ibn Ebû Vakkâs (Allah Ondan razı olsun) şöyle dedi: Veda haccı yılında çektiğim şiddetli bir hastalık dolayısıyla Rasûlullah (sallallahu aleyhi vesellem) ziyaretime geldi. Ben: Ya Rasûlallah hastalığımın ne kadar arttığını görüyorsun. Ben zengin bir kimseyim, bir kızımdan başka mirasçım da yok. Malımın üçte ikisini dağıtayım mı? dedim. Rasûlullah (sallallahu aleyhi vesellem): “Hayır, öyle yapma” dedi. Yarısını dağıtayım mı? dedim. Yine “Hayır” dedi. Ya üçte birine ne dersin? deyince: “Üçte birini dağıtabilirsin, hatta o bile çok dedi. Mirasçılarını zengin bırakman onları muhtaç bırakıp ta insanlara el avuç açacak bir halde bırakmaktan hayırlıdır. Allah rızasını düşünerek yaptığın harcamalara; hatta eşinin ağzına koyduğun lokmaya kadar yaptığın tüm harcamalardan mutlaka sevap kazanırsın” buyurdular. Bunun üzerine ben: Ya Rasûlallah siz ve arkadaşlarım Mekke’den Medine’ye hicret ederken ben burada kalıp ölecek miyim? diye sordum, cevaben : “Hayır sen burada kalmayacaksın. Allah rızası için güzel işler yaparak dereceni yükselteceksin. Allah’tan öyle umarım ki daha çok yaşayacak, mü’minlere fayda, kafirlere de zarar vereceksin. Ya Rabbî ashabımın hicretini tamamla ve onları gerisin geriye çevirme. Acınacak durumda olan Sa’d ibn Havle’dir” buyurdu. Rasûlullah (sallallahu aleyhi vesellem) Sa’d ibn Havle’nin Mekke’de ölmesine üzülüyordu. (Buhârî, Cenâiz 36; Müslim Vesâyâ)",
+		"hadith_text_arabic": "جَاءَ النَّبِيُّ ﷺ يَعُودُنِي عَامَ حَجَّةِ الْوَدَاعِ مِنْ وَجَعٍ اشْتَدَّ بِي فَقُلْتُ: يَا رَسُولَ اللهِ، إِنِّي قَدْ بَلَغَ بِي مِنَ الْوَجَعِ مَا تَرَى، وَأَنَا ذُو مَالٍ وَلَا يَرِثُنِي إِلَّا ابْنَةٌ لِي، أَفَأَتَصَدَّقُ بِثُلُثَيْ مَالِي؟ قَالَ: لَا، قُلْتُ: فَالشَّطْرُ؟ قَالَ: لَا، قُلْتُ: فَالثُّلُثُ؟ قَالَ: الثُّلُثُ وَالثُّلُثُ كَثِيرٌ، إِنَّكَ أَنْ تَذَرَ وَرَثَتَكَ أَغْنِيَاءَ خَيْرٌ مِنْ أَنْ تَذَرَهُمْ عَالَةً يَتَكَفَّفُونَ النَّاسَ، وَإِنَّكَ لَنْ تُنْفِقَ نَفَقَةً تَبْتَغِي بِهَا وَجْهَ اللهِ إِلَّا أُجِرْتَ عَلَيْهَا، حَتَّى مَا تَجْعَلُ فِي فِي امْرَأَتِكَ. قُلْتُ: يَا رَسُولَ اللهِ، أَأُخَلَّفُ بَعْدَ أَصْحَابِي؟ قَالَ: إِنْ تَخَلَّفْتَ فَتَعْمَلْ عَمَلًا تَبْتَغِي بِهِ وَجْهَ اللهِ إِلَّا ازْدَدْتَ بِهِ دَرَجَةً وَرِفْعَةً، وَلَعَلَّكَ أَنْ تُخَلَّفَ حَتَّى يَنْتَفِعَ بِكَ أَقْوَامٌ وَيُضَرُّ بِكَ آخَرُونَ، اللَّهُمَّ أَمْضِ لأَصْحَابِي هِجْرَتَهُمْ، وَلا تَرُدَّهُمْ عَلَى أَعْقَابِهِمْ، لَكِنِ الْبَائِسُ سَعْدُ بْنُ خَوْلَةَ. يَرْثِي لَهُ رَسُولُ اللهِ إِنْ مَاتَ بِمَكَّةَ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Cenâiz 36"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Vesâyâ"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 7,
+		"narrator": "Ebû Hureyre",
+		"narrator_arabic": "عَنْ أَبِي هُرَيْرَةَ عَبْدِ الرَّحْمَنِ بْنِ صَخْرٍ",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Allah sizin bedenlerinize ve yüzlerinize değil kalplerinize bakar. (Müslim, Birr 33; İbn i Mâce, Zühd 9.)",
+		"hadith_text_arabic": "قَالَ رَسُولُ اللهِ ﷺ : إِنَّ اللَّهَ لا يَنْظُرُ إِلَى أَجْسَامِكُمْ، وَلا إِلَى صُوَرِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ.",
+		"sources": [
+			{
+				"name": "Müslim",
+				"reference": "Birr 33"
+			},
+			{
+				"name": "İbn Mâce",
+				"reference": "Zühd 9"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 8,
+		"narrator": "Ebû Mûsâ Abdullah ibn Kays el Eşarî",
+		"narrator_arabic": "عَنْ أَبِي مُوسَى عَبْدِ اللهِ بْنِ قَيْسٍ الْأَشْعَرِيِّ",
+		"hadith_text_turkish": "Ebû Mûsâ Abdullah ibn Kays el Eşarî (Allah Ondan razı olsun) şöyle dedi: Rasûlullah (sallallahu aleyhi vesellem)’e biri cesaretini göstermek diğeri milletini korumak öteki ise kendisine yiğit adam dedirtmek için savaşan kimselerden hangisi Allah yolundadır? diye soruldu da Rasûlullah (sallallahu aleyhi vesellem) şu cevabı verdi. “Kim İslâmiyeti (tevhid kelimesi) daha yüce olsun diye savaşıyorsa, o Allah yolundadır. (Yani şehid ona denir).” (Buhârî, İlim 45; Müslim, İmâra 150.)",
+		"hadith_text_arabic": "سُئِلَ رَسُولُ اللهِ ﷺ عَنِ الرَّجُلِ يُقَاتِلُ شَجَاعَةً، وَيُقَاتِلُ حَمِيَّةً، وَيُقَاتِلُ رِيَاءً، أَيُّ ذَلِكَ فِي سَبِيلِ اللهِ؟ فَقَالَ رَسُولُ اللهِ ﷺ : مَنْ قَاتَلَ لِتَكُونَ كَلِمَةُ اللهِ هِيَ الْعُلْيَا فَهُوَ فِي سَبِيلِ اللهِ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "İlim 45"
+			},
+			{
+				"name": "Müslim",
+				"reference": "İmâra 150"
+			}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 9,
+		"narrator": "Ebû Bekre Nüfey’ ibn Hâris es Sakafî",
+		"narrator_arabic": "عَنْ أَبِي بَكْرَةَ نُفَيْعِ بْنِ الْحَارِثِ الثَّقَفِيِّ",
+		"hadith_text_turkish": "Ebû Bekre Nüfey’ ibn Hâris es Sakafî (Allah Ondan razı olsun)’den rivayet edildiğine göre peygamberimiz (sallallahu aleyhi vesellem) şöyle buyurdu: “İki müslüman birbirine kılıç çektiğinde öldüren de ölen de cehennemdedir.” Bunun üzerine ben: Ey Allah’ın Rasûlü öldürenin durumu belli ama ölen niçin cehennemdedir? diye sordum. Peygamber (sallallahu aleyhi vesellem) efendimiz buyurdular ki: “Çünkü o da arkadaşını öldürmek istiyordu.” (Buhârî, İman 22; Müslim, Kasâme 33.)",
+		"hadith_text_arabic": "إِذَا الْتَقَى الْمُسْلِمَانِ بِسَيْفَيْهِمَا، فَالْقَاتِلُ وَالْمَقْتُولُ فِي النَّارِ. فَقُلْتُ: يَا رَسُولَ اللهِ، هَذَا الْقَاتِلُ، فَمَا بَالُ الْمَقْتُولِ؟ قَالَ: إِنَّهُ كَانَ حَرِيصًا عَلَى قَتْلِ صَاحِبِهِ.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "İman 22"
+			},
+			{
+				"name": "Müslim",
+				"reference": "Kasâme 33"
+			}
+		],
+		"language": "tr-ar"
+	}
+		,
+		{
+			"hadith_number": 10,
+			"narrator": "Ebû Hureyre",
+			"narrator_arabic": "عَنْ أَبِي هُرَيْرَةَ",
+			"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Kişinin, cemaatle kıldığı namaz çarşıda, işyerinde ve evinde kıldığı namazdan yirmi bu kadar derece üstündür. Şöyle ki; bir kimse güzelce abdest alır, sadece namaz kılmak niyetiyle camiye gelirse, camiye girinceye kadar attığı her adımla o kimsenin derecesi yükselir ve bir günah bağışlanır. Camiye girince de namaz için kaldığı sürece namaz kılıyormuş gibi sevap kazanır. Namaz kıldığı yerde kaldıkça kimseye (sözlü ve fiilli) eziyet etmediği ve abdestini bozmadığı ve dünyevî sözler konuşmadığı sürece melekler ona şöyle dua ederler: Allah’ım sen ona rahmet et acı Allah’ım sen onu bağışla afet Allah’ım sen onu tevbesini kabul et.” (Buhârî, Salât 87; Müslim, Taharât, 12.)",
+			"hadith_text_arabic": "وَعَنْ أَبِي هُرَيْرَةَ، قَالَ: قَالَ رَسُولُ اللهِ ﷺ: صَلَاةُ الرَّجُلِ جَمَاعَةً تَزِيدُ عَلَى صَلَاتِهِ فِي سُوقِهِ وَبَيْتِهِ بِضْعًا وَعِشْرِينَ دَرَجَةً، وَذَلِكَ أَنَّ أَحَدَهُمْ إِذَا تَوَضَّأَ فَأَحْسَنَ الْوُضُوءَ، ثُمَّ أَتَى الْمَسْجِدَ، لَا يُرِيدُ إِلَّا الصَّلَاةَ، لَمْ يَخْطُ خَطْوَةً إِلَّا رُفِعَ لَهُ بِهَا دَرَجَةٌ وَحُطَّ عَنْهُ بِهَا خَطِيئَةٌ، حَتَّى يَدْخُلَ الْمَسْجِدَ، فَإِذَا دَخَلَ الْمَسْجِدَ كَانَ فِي الصَّلَاةِ مَا كَانَتِ الصَّلَاةُ تَحْبِسُهُ، وَالْمَلَائِكَةُ يُصَلُّونَ عَلَى أَحَدِكُمْ مَا دَامَ فِي مَجْلِسِهِ الَّذِي يُصَلِّي فِيهِ، يَقُولُونَ: اللَّهُمَّ ارْحَمْهُ، اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ تُبْ عَلَيْهِ، مَا لَمْ يُؤْذِ فِيهِ، مَا لَمْ يُحْدِثْ فِيهِ.",
+			"sources": [
+				{
+					"name": "Buhârî",
+					"reference": "Salât 87"
+				},
+				{
+					"name": "Müslim",
+					"reference": "Taharât, 12"
+				}
+			],
+			"language": "tr-ar"
+		},
+		{
+			"hadith_number": 11,
+			"narrator": "Ebû Abbâs Abdullah ibn Abbâs ibn Abdülmuttalib",
+			"narrator_arabic": "عَنْ أَبِي الْعَبَّاسِ عَبْدِ اللهِ بْنِ عَبَّاسِ بْنِ عَبْدِ الْمُطَّلِبِ",
+			"hadith_text_turkish": "Ebul Abbâs Abdullah ibn Abbâs ibn Abdülmuttalib (Allah Onlardan razı olsun)’den nakle edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) Allah’tan rivayet ettiği bir hadiste şöyle buyurdu: “Allah iyilik ve kötülükleri takdir edip yazdıktan sonra bunların durumunu şöyle açıkladı; bir kimse iyilik yapmaya niyetlenir de yapmazsa, Allah buna yapılmış tam bir iyilik olarak sevap yazar, eğer o kimse hem niyetlenir hem de o iyiliği yaparsa ona on iyilik sevabı yazar ve bu sevabı yedi yüze ve daha fazlasına kadar çıkarır, kim bir kötülük yapmaya niyetlenir de sonra vazgeçerse Allah onun için tam bir iyilik sevabı yazar, eğer kötü ise niyetlenir ve onu yaparsa Allah o kimse için bir günah yazar.” (Buhârî, Rikâk 31; Müslim, İman 257.)",
+			"hadith_text_arabic": "وَعَنْ أَبِي الْعَبَّاسِ عَبْدِ اللهِ بْنِ عَبَّاسِ بْنِ عَبْدِ الْمُطَّلِبِ، عَنْ رَسُولِ اللهِ ﷺ فِيمَا يَرْوِي عَنْ رَبِّهِ تَبَارَكَ وَتَعَالَى قَالَ: إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ، ثُمَّ بَيَّنَ ذَلِكَ، فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ عَزَّ وَجَلَّ عِنْدَهُ سَبْعَ مِائَةِ ضِعْفٍ إِلَى أَضْعَافٍ كَثِيرَةٍ، وَإِنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ سَيِّئَةً وَاحِدَةً.",
+			"sources": [
+				{
+					"name": "Buhârî",
+					"reference": "Rikâk 31"
+				},
+				{
+					"name": "Müslim",
+					"reference": "İman 257"
+				}
+			],
+			"language": "tr-ar"
+		}
+			,
+			{
+				"hadith_number": 13,
+				"narrator": "Ebû Hureyre",
+				"narrator_arabic": "عَنْ أَبِي هُرَيْرَةَ",
+				"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun) Rasûlullah (sallallahu aleyhi vesellem)’i şöyle buyururken işittiğini söylemiştir: “Allah’a yemin ederim ki; ben günde yetmiş defadan fazla Allah’tan beni bağışlamasını diler ve tevbe ederim.” (Buhârî, Deavât 3)",
+				"hadith_text_arabic": "عَنْ أَبِي هُرَيْرَةَ، قَالَ: سَمِعْتُ رَسُولَ اللهِ ﷺ يَقُولُ: وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً.",
+				"sources": [
+					{
+						"name": "Buhârî",
+						"reference": "Deavât 3"
+					}
+				],
+				"language": "tr-ar"
+			}
+			,
+			{
+				"hadith_number": 12,
+				"narrator": "Ebû Abdurrahmân Abdullah ibn Ömer ibni’l Hattâb",
+				"narrator_arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ",
+				"hadith_text_turkish": "Ebû Abdurrahmân Abdullah ibn Ömer ibni’l Hattâb (Allah Onlardan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyururken işittim demiştir: “Sizden önceki yaşayanlardan üç kişi bir yolculuğa çıktılar, geceyi geçirmek için bir mağaraya sığındılar, dağdan kopan bir kaya mağaranın ağzını kapattı, bunun üzerine birbirlerine şöyle dediler: ‘İyi amellerinizle dua etmekten başka sizi bu kaya parçasından hiçbirşey kurtaramaz.’ İçlerinden birisi :Allah’ım benim çok yaşlı annem ve babam vardı; onlardan önce ne çocuklarıma ne de hizmetçilerime akşam sütünü içirmezdim. Birgün uzak bir yere odun toplamaya gitmiştim, onlar uyuyuncaya kadar dönemedim, akşam sütlerini sağıp yanlarıma gelince onları uyur halde buldum, onları uyandırmayı ve onlardan önce ev halkının birşey yeyip içmesini uygun görmedim, süt kabı elimde olduğu halde onların uyanmalarını bekledim, nihayet şafak söktü, çocuklar açlıktan sızlanıyorlardı, derken annem babam da uyandılar ve akşam sütlerini içtiler. Allah’ım eğer bu işi senin rızanı kazanmak için yapmışsam bu kaya sıkıntısını bizden uzaklaştır, diye yalvardı kaya biraz aralandı, fakat çıkılacak gibi değildi. İkinci kimse şöyle dedi: Allah’ım amcamın bir kızı vardı, onu herkesten çok seviyordum (başka bir rivayete göre : bir erkek bir kadını ne kadar severse ben de onu o kadar seviyordum.) Ona sahip olmak istedim, o kabul etmedi, bir kıtlık yılı amcamın kızı çıkıp geldi, kendisini bana teslim etmek şartıyla ona yüzyirmi altın verdim, kabul etti ona sahip olacağım zaman (diğer bir rivayete göre cinsi muameleye başlamak üzereyken) dedi ki: ‘Allah’tan kork, haksız olarak bekarlık mührümü bozma’ ben de Allah’tan korkarak bu çok sevdiğim kadından uzaklaştım. Verdiğim altınları da ona bıraktım. Allah’ım eğer ben bu işi senin rızanı kazanmak için yapmışsam, bu belayı üzerimizden gider diye yalvardı. Kaya biraz daha açıldı fakat çıkılacak gibi değildi. Üçüncüleri de :Allah’ım vaktiyle birçok işçi tuttum, ücretini almadan giden biri dışında hepsinin ücretini verdim, ücretini almadan giden işçinin ücretini çalıştırdım, bu ücretten pekçok mal çoğaldı, birgün bu adam çıkageldi ve bana ‘Ey Allah’ım kulu ücretimi ver’ dedi. Ben de ona: ‘Şu gördüğün develer, koyunlar ve köleler senin ücretinden meydana gelmiştir’ dedim. ‘Ey Allah’ım kulu benimle alay etme’ deyince, ‘Seninle alay etmiyorum’ diye cevap verdim. Bunun üzerine o; malların hepsini sürüp götürdü, hiç birşey bırakmadı. ‘Rabbim eğer bu işi sırf senin rızanı kazanmak için yapmışsam, içinde bulunduğumuz sıkıntıdan bizi kurtar’ diye yalvardı mağaranın ağzını kapatan kaya iyice açıldı onlar da çıkıp gittiler. (Buhârî, Büyû’ 98; Müslim, Zikir 100.)",
+				"hadith_text_arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللهِ ﷺ يَقُولُ: انْطَلَقَ ثَلَاثَةُ نَفَرٍ فَأَوَاهُمْ الْمَبِيتُ إِلَى غَارٍ فَدَخَلُوهُ فَانْحَدَرَتْ صَخْرَةٌ مِنَ الْجَبَلِ فَسَدَّتْ عَلَيْهِمُ الْغَارَ فَقَالَ: إِنَّهُ لَا يُنْجِيكُمْ مِنْ هَذِهِ الصَّدِيقَةِ إِلَّا أَنْ تَدْعُوا اللهَ تَعَالَى بِصَالِحِ أَعْمَالِكُمْ، فَقَالَ رَجُلٌ مِنْهُمْ: اللَّهُمَّ كَانَ لِي أَبَوَانِ شَيْخَانِ كَبِيرَانِ، وَكُنْتُ لَا أَغْبِقُ قَبْلَهُمَا أَهْلًا وَلَا مَالًا، فَنَأَى بِي طَلَبُ الشَّجَرِ يَوْمًا فَلَمْ أَرِحْ عَلَيْهِمَا حَتَّى نَامَا، فَحَلَبْتُ لَهُمَا غَبُوقَهُمَا، فَجِئْتُهُمَا وَهُمَا نَائِمَانِ، فَكَرِهْتُ أَنْ أُوقِظَهُمَا وَأَنْ أَغْبِقَ قَبْلَهُمَا أَهْلًا أَوْ مَالًا، فَلَبِثْتُ وَالْقَدَحُ عَلَى يَدِي، أَنْتَظِرُ اسْتِيقَاظَهُمَا حَتَّى بَرَقَ الْفَجْرُ وَالصِّبْيَةُ يَتَضَاغَوْنَ عِنْدَ قَدَمِي، فَاسْتَيْقَظَا فَشَرِبَا غَبُوقَهُمَا، اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَفَرِّجْ عَنَّا مَا نَحْنُ فِيهِ مِنْ هَذِهِ الصَّدِيقَةِ، فَانْفَرَجَتِ الصَّخْرَةُ غَيْرَ أَنَّهُمْ لَا يَسْتَطِيعُونَ الْخُرُوجَ مِنْهَا. قَالَ الآخَرُ: اللَّهُمَّ كَانَتْ لِي ابْنَةُ عَمٍّ كَانَتْ أَحَبَّ النَّاسِ إِلَيَّ، وَفِي رِوَايَةٍ: خَلَفْتُهَا كَأَشَدِّ مَا يُحِبُّ الرِّجَالُ النِّسَاءَ، فَأَرَدْتُهَا عَلَى نَفْسِهَا فَامْتَنَعَتْ مِنِّي، حَتَّى أَلَمَّتْ بِهَا سَنَةٌ مِنَ السِّنِينَ فَجَاءَتْنِي فَأَعْطَيْتُهَا عِشْرِينَ وَمِائَةَ دِينَارٍ عَنْ أَنْ تُمَكِّنَنِي مِنْ نَفْسِهَا، فَفَعَلَتْ، فَلَمَّا قَدَرْتُ عَلَيْهَا قَالَتْ: اتَّقِ اللهَ وَلا تَفُضَّ الْخَاتَمَ إِلَّا بِحَقِّهِ، فَقُمْتُ عَنْهَا وَهِيَ أَحَبُّ النَّاسِ إِلَيَّ، وَتَرَكْتُ الذَّهَبَ الَّذِي أَعْطَيْتُهَا، اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَافْرُجْ عَنَّا مَا نَحْنُ فِيهِ، فَانْفَرَجَتِ الصَّخْرَةُ غَيْرَ أَنَّهُمْ لَا يَسْتَطِيعُونَ الْخُرُوجَ مِنْهَا. وَقَالَ الثَّالِثُ: اللَّهُمَّ إِنِّي اسْتَأْجَرْتُ أُجَرَاءَ وَأَعْطَيْتُهُمْ أَجْرَهُمْ غَيْرَ رَجُلٍ وَاحِدٍ تَرَكَ الَّذِي لَهُ وَذَهَبَ، فَجَعَلْتُ أَجْرَهُ ذَهَبًا وَنَمَاءً حَتَّى كَثُرَتْ مِنْهُ الْأَمْوَالُ، فَجَاءَ بَعْدَ حِينٍ فَقَالَ: يَا عَبْدَ اللهِ أَدِّ إِلَيَّ أَجْرِي، فَقُلْتُ: كُلُّ مَا تَرَى مِنْ أَجْرِكَ: مِنَ الْإِبِلِ وَالْبَقَرِ وَالْغَنَمِ وَالرَّقِيقِ. فَقَالَ: يَا عَبْدَ اللهِ لَا تَسْتَهْزِئْ بِي، فَقُلْتُ: لَا أَسْتَهْزِئُ بِكَ، فَأَخَذَ كُلَّهُ فَاسْتَاقَهُ فَلَمْ يَتْرُكْ مِنْهُ شَيْئًا، اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَافْرُجْ عَنَّا مَا نَحْنُ فِيهِ، فَانْفَرَجَتِ الصَّخْرَةُ فَخَرَجُوا يَمْشُونَ.",
+				"sources": [
+					{
+						"name": "Buhârî",
+						"reference": "Büyû’ 98"
+					},
+					{
+						"name": "Müslim",
+						"reference": "Zikir 100"
+					}
+				],
+				"language": "tr-ar"
+			}
+		,
+		{
+			"hadith_number": 22,
+			"narrator": "Ebû Nüceyd İmrân ibn Husayn el Huzâî",
+			"narrator_arabic": "عَنْ أَبِي نُجَيْدٍ عِمْرَانَ بْنِ حُصَيْنٍ الْخُزَاعِيِّ",
+			"hadith_text_turkish": "Cüheynye kabilesinden zina ederek gebe kalmış bir kadın Peygamber (sallallahu aleyhi vesellem)’in huzuruna geldi ve: Ya Rasûlallah cezayı gerektiren bir suç işledim, cezamı ver dedi. Bunun üzerine peygamber (sallallahu aleyhi vesellem) kadının velisini çağırtı ona: ‘Bu kadına iyi davran doğum yapınca bana getir’ buyurdu. Adam Rasûlullah (sallallahu aleyhi vesellem)’in emrettiğini yaptı, kadın doğurdu Peygamber (sallallahu aleyhi vesellem)’e getirilince kadının elbisesinin sıkıca bağlanmasını emretti ve Peygamber (sallallahu aleyhi vesellem)’in emriyle kadın taşlandı. Peygamberimiz (sallallahu aleyhi vesellem) de cenaze namazını kıldı. Bunun üzerine Ömer (Allah Ondan razı olsun) Ya Rasûlallah zina etmiş bir kadının namazını mı kılıyorsun? deyince Peygamberimiz (sallallahu aleyhi vesellem) şöyle cevap verdi: ‘O kadın öyle bir tevbe etmiştir ki, onun tevbesi Medine halkından yetmiş kişiye dağıtılsaydı hepsine bol bol yeterdi. Sen Cenâb-ı Allah’ın rızasını kazanmak için can vermekten daha iyi birşey biliyor musun?’ (Müslim, Hudûd 24)",
+			"hadith_text_arabic": "عَنْ أَبِي نُجَيْدٍ عِمْرَانَ بْنِ حُصَيْنٍ الْخُزَاعِيِّ ... (tam Arapça metin görselde)",
+			"sources": [
+				{
+					"name": "Müslim",
+					"reference": "Hudûd 24"
+				}
+			],
+			"language": "tr-ar"
+		},
+	{
+		"hadith_number": 23,
+		"narrator": "İbn Abbâs ve Enes bin Mâlik",
+		"narrator_arabic": "عَنْ ابْنِ عَبَّاسٍ وَأَنَسِ بْنِ مَالِكٍ رَضِيَ اللهُ عَنْهُمَا",
+		"hadith_text_turkish": "İbn Abbâs ve Enes bin Mâlik (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Âdem oğlunun bir vadi dolusu altını olsa bir vadi daha ister, onun ağzını topraktan başka birşey doldurmaz. Allah tevbe edenin tevbesini kabul eder.” (Buhârî, Rikâk 10; Müslim Zekat 116 119)",
+		"hadith_text_arabic": "عَنْ ابْنِ عَبَّاسٍ وَأَنَسِ بْنِ مَالِكٍ رَضِيَ اللهُ عَنْهُمَا أَنَّ رَسُولَ اللهِ ﷺ قَالَ: لَوْ أَنَّ لِابْنِ آدَمَ وَادِيًا مِنْ ذَهَبٍ أَحَبَّ أَنْ يَكُونَ لَهُ وَادِيَانِ، وَلَنْ يَمْلَأَ فَاهُ إِلَّا التُّرَابُ، وَيَتُوبُ اللَّهُ عَلَى مَنْ تَابَ.",
+		"sources": [
+			{"name": "Buhârî", "reference": "Rikâk 10"},
+			{"name": "Müslim", "reference": "Zekat 116 119"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 24,
+		"narrator": "Ebû Hureyre",
+		"narrator_arabic": "عَنْ أَبِي هُرَيْرَةَ",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Birbirlerini öldüren ve ikisi birden cennete giren iki kişiden Allah onlara rızasını göstererek güler. Bunlardan biri Allah yolunda savaş ederken diğeri tarafından öldürülür. Katil olan sonradan tevbe eder müslüman olur o da Allah yolunda savaşarak şehid düşer.” (Buhârî, Cihad 28; Müslim, İmâra 128 129)",
+		"hadith_text_arabic": "عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولُ اللهِ ﷺ قَالَ: يَضْحَكُ اللهُ سُبْحَانَهُ وَتَعَالَى إِلَى رَجُلَيْنِ يَقْتُلُ أَحَدُهُمَا الْآخَرَ، يَدْخُلَانِ الْجَنَّةَ، يُقَاتِلُ هَذَا فِي سَبِيلِ اللهِ فَيُقْتَلُ، ثُمَّ يَتُوبُ اللهُ عَلَى الْقَاتِلِ فَيُسْلِمُ فَيُسْتَشْهَدُ.",
+		"sources": [
+			{"name": "Buhârî", "reference": "Cihad 28"},
+			{"name": "Müslim", "reference": "İmâra 128 129"}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 25,
+		"narrator": "Ebû Mâlik Hâris ibn Âsım el Eş'arî",
+		"narrator_arabic": "عَنْ أَبِي مَالِكٍ الْحَارِثِ بْنِ عَاصِمٍ الْأَشْعَرِيِّ",
+		"hadith_text_arabic": "قَالَ رَسُولُ اللهِ ﷺ: الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلَآنِ أَوْ تَمْلَأُ مَا بَيْنَ السَّمَاوَاتِ وَالْأَرْضِ، وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ. كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا.",
+		"hadith_text_turkish": "Ebû Mâlik Hâris ibn Âsım el Eş'arî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuşlardır: “Temizlik yani her türlü günah ve pisliklerden arınmak; imanın yarısıdır. Elhamdülillah demek mizanı doldurur, Sübhanallah ve Elhamdülillah sözleri ise yerler ve gökler arasını doldurur, namaz bir nurdur, sadaka bir burhan, sabır aydınlıktır. Kur’an senin ya lehinde ya da aleyhinde delildir. Herkes sabahleyin işine gücüne çıkar kendisini satar ya kazanır ya da kaybeder (yani kişi Allah’a emirlerini yerine getirmekle nefsini Allah’a satarak kazanır, yada kendi nefsinin sefasına uyup Allahın emirlerini çiğneyip kendisini şeytana satarak kaybeder).” (Müslim, tahâra 1)",
+		"sources": [
+			{"name": "Müslim", "reference": "tahâra 1"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 26,
+		"narrator": "Ebû Saîd Sa’d ibn Sinân el Hudrî",
+		"narrator_arabic": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكٍ بْنِ سِنَانٍ الْخُدْرِيِّ",
+		"hadith_text_arabic": "إِنَّ نَاسًا مِنَ الْأَنْصَارِ سَأَلُوا رَسُولَ اللهِ ﷺ فَأَعْطَاهُمْ، ثُمَّ سَأَلُوهُ فَأَعْطَاهُمْ، حَتَّى نَفِدَ مَا عِنْدَهُ، فَقَالَ لَهُمْ حِينَ أَنْفَقَ كُلَّ شَيْءٍ بِيَدِهِ: مَا يَكُنْ عِنْدِي مِنْ خَيْرٍ فَلَنْ أَدَّخِرَهُ عَنْكُمْ، وَمَنْ يَسْتَعْفِفْ يُعِفَّهُ اللَّهُ، وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ، وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللَّهُ، وَمَا أُعْطِيَ أَحَدٌ عَطَاءً خَيْرًا وَأَوْسَعَ مِنَ الصَّبْرِ.",
+		"hadith_text_turkish": "Ebû Saîd Sa’d ibn Sinân el Hudrî (Allah Ondan razı olsun)’den rivayet edildiğine göre ensardan bir kısmı Rasûlullah (sallallahu aleyhi vesellem)’den bir şeyler istediler O da verdi, tekrar istediler yine verdi, sonunda yanındaki malı bitti. Elindeki olan herşeyi verdikten sonra onlara şöyle dedi: “Yanımda mal olsaydı sizden esirgemezdim, kim istemekten çekinir iffetli davranırsa Allah onun iffetini artırır, kim tokgözlü olmak isterse Allah onu başkalarına muhtaç olmaktan kurtarır, kim sabretmeye gayret ederse Allah ona sabır verir, hiçbir kimseye sabırdan daha geniş ve hayırlı birşey verilmemiştir.” (Buhârî, Zekat 50; Müslim, Zekat 126)",
+		"sources": [
+			{"name": "Buhârî", "reference": "Zekat 50"},
+			{"name": "Müslim", "reference": "Zekat 126"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 27,
+		"narrator": "Ebû Yahyâ Suheyb ibn Sinân",
+		"narrator_arabic": "عَنْ أَبِي يَحْيَى صُهَيْبِ بْنِ سِنَانٍ",
+		"hadith_text_arabic": "عَجِبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ.",
+		"hadith_text_turkish": "Ebû Yahyâ Suheyb ibn Sinân (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Mü’minin durumuna gerçekten hayret edilir. Zira her durum onun için hayır sebebidir, bu özellik sadece mü’minlerde bulunur. Çünkü sevinecek olsa şükreder bu onun için hayırdır, başına bir bela gelse sabreder bu da onun için bir hayırdır.” (Müslim, Zühd 64)",
+		"sources": [
+			{"name": "Müslim", "reference": "Zühd 64"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 28,
+		"narrator": "Enes ibn Mâlik",
+		"narrator_arabic": "عَنْ أَنَسٍ",
+		"hadith_text_arabic": "لَمَّا ثَقُلَ النَّبِيُّ ﷺ جَعَلَ يَتَشَهَّدُ الْكَرْبَ فَقَالَتْ فَاطِمَةُ رَضِيَ اللهُ عَنْهَا: وَاكَرْبَ أَبَتَاهْ. فَقَالَ: لَيْسَ عَلَى أَبِيكِ كَرْبٌ بَعْدَ الْيَوْمِ فَلَمَّا مَاتَ قَالَتْ: يَا أَبَتَاهْ أَجَابَ رَبًّا دَعَاهُ، جَنَّةُ الْفِرْدَوْسِ مَأْوَاهُ، يَا أَبَتَاهْ إِلَى جِبْرِيلَ نَنْعَاهُ. فَلَمَّا دُفِنَ قَالَتْ فَاطِمَةُ رَضِيَ اللهُ عَنْهَا: أَطَابَتْ أَنْفُسَكُمْ أَنْ تَحْثُوا عَلَى رَسُولِ اللهِ ﷺ التُّرَابَ؟",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun)’den şöyle dediği rivayet olunmuştur: Peygamber (sallallahu aleyhi vesellem)’in hastalığı ağırlaşır sıkıntılar kendisini daraltınca Fâtıma (Allah Ondan razı olsun) : Vah babacığım sıkıntın ne kadar da büyük dedi. Bunun üzerine Rasûlullah (sallallahu aleyhi vesellem): “Bu günden sonra baban için artık sıkıntı yoktur.” buyurdu. Rasûlullah (sallallahu aleyhi vesellem) vefat edince Hz. Fâtıma: Vah babacığım Allah’ın çağrısına icabet etti… Gideceği yer Firdevs Cenneti olan babacığım… Vah ölüm haberini Cebrâil ile paylaşacağım babacığım vah… Peygamberimiz (sallallahu aleyhi vesellem) defnedilince Fâtıma (Allah Ondan razı olsun) çevresindekilere şöyle dedi: Rasûlullah (sallallahu aleyhi vesellem)’in üzerine toprak atmaya gönlünüz nasıl razı oldu? (Buhari, Megazi 83)",
+		"sources": [
+			{"name": "Buhârî", "reference": "Megazi 83"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 29,
+		"narrator": "Ebû Zeyd Üsâme ibn Zeyd ibn Hârise",
+		"narrator_arabic": "عَنْ أَبِي زَيْدِ أُسَامَةَ بْنِ زَيْدِ بْنِ حَارِثَةَ",
+		"hadith_text_arabic": "أَرْسَلَتْ بِنْتُ النَّبِيِّ ﷺ إِنَّ ابْنِي قَدْ احْتُضِرَ فَاشْهَدْنَا، فَأَرْسَلَ يُقْرِئُ السَّلَامَ وَيَقُولُ: إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى، فَلْتَصْبِرْ وَلْتَحْتَسِبْ. فَقَالَتْ إِلَيْهِ لِيَأْتِيَهَا، فَقَامَ وَمَعَهُ سَعْدُ بْنِ عُبَادَةَ وَمُعَاذُ بْنُ جَبَلٍ وَأُبَيُّ بْنِ كَعْبٍ وَزَيْدُ بْنُ ثَابِتٍ وَرِجَالٌ مِنْ أَصْحَابِ رَسُولِ اللهِ ﷺ، فَرُفِعَ إِلَى رَسُولِ اللهِ ﷺ الصَّبِيُّ فَأَقْعَدَهُ فِي حِجْرِهِ وَنَفَسُهُ يَقَعْقَعُ، فَفَاضَتْ عَيْنَا رَسُولِ اللهِ ﷺ، فَقَالَ سَعْدٌ: يَا رَسُولَ اللهِ مَا هَذَا؟ فَقَالَ: هَذِهِ رَحْمَةٌ جَعَلَهَا اللَّهُ تَعَالَى فِي قُلُوبِ عِبَادِهِ، وَفِي رِوَايَةٍ: فَوَجَدُوا عَيْنَيْهِ تَذْرِفَانِ، فَقَالَ: إِنَّمَا يَرْحَمُ اللَّهُ مِنْ عِبَادِهِ الرُّحَمَاءَ.",
+		"hadith_text_turkish": "Rasûlullah (sallallahu aleyhi vesellem)’in azatlısı, dostu ve dostunun oğlu olan Ebû Zeyd Üsâme ibn Zeyd ibn Hârise (Allah Ondan razı olsun)’den nakledildiğine göre şöyle söyledi: Kızı Zeynep Peygamber (sallallahu aleyhi vesellem)’e: Oğlum ölmek üzeredir bize kadar lütfen geliniz diye haber gönderdi. Rasûlullah (sallallahu aleyhi vesellem)’de selam gönderdi ve: “Veren de alan da Allah’tır, O’nun katında herşeyin belli bir vakti vardır, sabretsin ecrini Allah’tan beklesin.” buyurdular. Bunun üzerine kızı Peygamberimiz (sallallahu aleyhi vesellem)’e ve veriyorum mutlaka gelsin diye tekrar haber gönderdi. Bu sefer Rasûlullah (sallallahu aleyhi vesellem) yanında Sa’d ibn Ubâde, Muâz ibn Cebel, Übeyy ibn Ka’b, Zeyd ibn Sâbit ve başka bazı sahabilerle beraber kalkıp kızına gitti. Çocuğu Peygamber (sallallahu aleyhi vesellem)’e verdiler. Onu kucağına aldı canı çıkmak üzere çırpınıp duruyordu. Rasûlullah (sallallahu aleyhi vesellem)’in gözlerinden yaşlar boşandı. Durumu gören Sa’d ibn Ubâde bu ne haldir ya Rasûlallah? diye sordu. Rasûlullah (sallallahu aleyhi vesellem) de: “Bu Allah’ın kullarının kalbine koyduğu acıma duygusudur” buyurdu. Diğer bir rivayette: “Bu Allah’ın öyle bir rahmetidir ki; onu kullarından dilediğinin kalbine yerleştirir. Zaten Allah kullarından merhametli olanlara rahmet eder.” buyurdular. (Buhârî, Cenâiz 33; Müslim, Cenâiz 9)",
+		"sources": [
+			{"name": "Buhârî", "reference": "Cenâiz 33"},
+			{"name": "Müslim", "reference": "Cenâiz 9"}
+		],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 30,
+		"narrator": "Suheyb",
+		"narrator_arabic": "عَنْ صُهَيْبٍ",
+		"hadith_text_arabic": "كَانَ مَلِكٌ فِيمَنْ كَانَ قَبْلَكُمْ وَكَانَ لَهُ سَاحِرٌ فَلَمَّا كَبِرَ قَالَ لِلْمَلِكِ: إِنِّي قَدْ كَبِرْتُ فَابْعَثْ إِلَيَّ غُلَامًا أُعَلِّمُهُ السِّحْرَ فَبَعَثَ إِلَيْهِ غُلَامًا يُعَلِّمُهُ وَكَانَ فِي طَرِيقِهِ إِذَا سَلَكَ رَاهِبٌ فَقَعَدَ إِلَيْهِ وَسَمِعَ كَلَامَهُ فَأَعْجَبَهُ وَكَانَ إِذَا أَتَى السَّاحِرَ مَرَّ بِالرَّاهِبِ وَقَعَدَ إِلَيْهِ فَإِذَا أَتَى السَّاحِرَ ضَرَبَهُ فَشَكَا ذَلِكَ إِلَى الرَّاهِبِ فَقَالَ: إِذَا خَشِيتَ السَّاحِرَ فَقُلْ: حَبَسْتَنِي أُمِّي، وَإِذَا خَشِيتَ أُمَّكَ فَقُلْ: حَبَسَنِي السَّاحِرُ. فَبَيْنَمَا هُوَ عَلَى ذَلِكَ إِذْ أَتَى عَلَى دَابَّةٍ كَبِيرَةٍ قَدْ حَبَسَتِ النَّاسَ فَقَالَ: الْيَوْمَ أَعْلَمُ أَأَمْرُ الرَّاهِبِ أَفْضَلُ أَمْ أَمْرُ السَّاحِرِ، فَأَخَذَ حَجَرًا فَقَالَ: اللَّهُمَّ إِنْ كَانَ أَمْرُ الرَّاهِبِ أَحَبَّ إِلَيْكَ مِنْ أَمْرِ السَّاحِرِ فَاقْتُلْ هَذِهِ الدَّابَّةَ لِيَمْضِيَ النَّاسُ، فَرَمَاهَا فَقَتَلَهَا وَمَضَى النَّاسُ فَأَتَى الرَّاهِبَ فَأَخْبَرَهُ فَقَالَ لَهُ الرَّاهِبُ: أَي بُنَيَّ أَنْتَ الْيَوْمَ أَفْضَلُ مِنِّي، قَدْ بَلَغْتَ مَا أَرَى، وَإِنَّكَ سَتُبْتَلَى، فَإِذَا ابْتُلِيتَ فَلَا تَدُلَّ عَلَيَّ. وَكَانَ الْغُلَامُ يُبْرِئُ الْأَكْمَهَ وَالْأَبْرَصَ وَيَدْعُو بِالدَّعَوَاتِ فَيُشْفَى الْمَرْضَى، وَكَانَ جَلِيسٌ لِلْمَلِكِ قَدْ عَمِيَ فَأَتَى الْغُلَامَ بِهَدَايَا كَثِيرَةٍ فَقَالَ: مَا هُنَا لَكَ أَجْمَعُ إِنْ أَنْتَ شَفَيْتَنِي، فَقَالَ: إِنِّي لَا أَشْفِي أَحَدًا إِنَّمَا يَشْفِي اللَّهُ تَعَالَى، فَإِنْ آمَنْتَ بِاللَّهِ دَعَوْتُ اللَّهَ فَشَفَاكَ، فَآمَنَ بِاللَّهِ فَدَعَا الْغُلَامُ اللَّهَ فَشَفَاهُ، فَأَتَى الْجَلِيسُ الْمَلِكَ فَقَعَدَ إِلَيْهِ كَمَا كَانَ يَقْعُدُ، فَقَالَ لَهُ الْمَلِكُ: مَنْ رَدَّ عَلَيْكَ بَصَرَكَ؟ قَالَ: رَبِّي، قَالَ: أَوَلَكَ رَبٌّ غَيْرِي؟ قَالَ: رَبِّي وَرَبُّكَ اللَّهُ، فَأَخَذَهُ فَلَمْ يَزَلْ يُعَذِّبُهُ حَتَّى دَلَّ عَلَى الْغُلَامِ، فَجِيءَ بِالْغُلَامِ فَقَالَ لَهُ الْمَلِكُ: أَي بُنَيَّ قَدْ بَلَغَ مِنْ سِحْرِكَ مَا تُبْرِئُ الْأَكْمَهَ وَالْأَبْرَصَ وَتَفْعَلُ وَتَفْعَلُ، فَقَالَ: إِنِّي لَا أَشْفِي أَحَدًا إِنَّمَا يَشْفِي اللَّهُ تَعَالَى، فَأَخَذَهُ فَلَمْ يَزَلْ يُعَذِّبُهُ حَتَّى دَلَّ عَلَى الرَّاهِبِ، فَجِيءَ بِالرَّاهِبِ فَقِيلَ لَهُ: ارْجِعْ عَنْ دِينِكَ فَأَبَى، فَدَعَا بِالْمِنْشَارِ فَوُضِعَ الْمِنْشَارُ فِي مَفْرِقِ رَأْسِهِ فَشَقَّهُ بِهِ حَتَّى وَقَعَ شِقَّاهُ، ثُمَّ جِيءَ بِجَلِيسِ الْمَلِكِ فَقِيلَ لَهُ: ارْجِعْ عَنْ دِينِكَ فَأَبَى، فَوُضِعَ الْمِنْشَارُ فِي مَفْرِقِ رَأْسِهِ فَشَقَّهُ بِهِ حَتَّى وَقَعَ شِقَّاهُ، ثُمَّ جِيءَ بِالْغُلَامِ فَقِيلَ لَهُ: ارْجِعْ عَنْ دِينِكَ فَأَبَى، فَدَفَعَهُ إِلَى نَفَرٍ مِنْ أَصْحَابِهِ فَقَالَ: اذْهَبُوا بِهِ إِلَى جَبَلِ كَذَا وَكَذَا فَاصْعَدُوا بِهِ الْجَبَلَ، فَإِذَا بَلَغْتُمْ ذُرْوَتَهُ فَإِنْ رَجَعَ عَنْ دِينِهِ وَإِلَّا فَاقْذِفُوهُ، فَذَهَبُوا بِهِ فَصَعِدُوا بِهِ الْجَبَلَ، فَقَالَ: اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ، فَرَجَفَ بِهِ الْجَبَلُ فَسَقَطُوا، فَجَاءَ يَمْشِي إِلَى الْمَلِكِ، فَقَالَ لَهُ الْمَلِكُ: مَا فَعَلَ أَصْحَابُكَ؟ قَالَ: كَفَانِيهِمُ اللَّهُ تَعَالَى، فَدَفَعَهُ إِلَى نَفَرٍ مِنْ أَصْحَابِهِ فَقَالَ: اذْهَبُوا بِهِ فَاحْمِلُوهُ فِي قَارِقُورٍ فَانْبَحِرُوا بِهِ فَإِذَا رَجَعَ عَنْ دِينِهِ وَإِلَّا فَاقْذِفُوهُ، فَذَهَبُوا بِهِ فَحَمَلُوهُ فَانْبَحَرُوا بِهِ، فَقَالَ: اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ، فَانْكَفَأَتْ بِهِمُ السَّفِينَةُ فَغَرِقُوا، وَجَاءَ يَمْشِي إِلَى الْمَلِكِ، فَقَالَ لَهُ الْمَلِكُ: مَا فَعَلَ أَصْحَابُكَ؟ قَالَ: كَفَانِيهِمُ اللَّهُ تَعَالَى، فَقَالَ لِلْمَلِكِ: إِنَّكَ لَسْتَ تَقْدِرُ عَلَيَّ حَتَّى تَفْعَلَ مَا آمُرُكَ بِهِ، قَالَ: مَا هُوَ؟ قَالَ: تَجْمَعُ النَّاسَ فِي صَعِيدٍ وَاحِدٍ، وَتَصْلُبُنِي عَلَى جِذْعٍ، ثُمَّ تَأْخُذُ سَهْمًا مِنْ كِنَانَتِي، ثُمَّ تَضَعُ السَّهْمَ فِي كَبِدِ الْقَوْسِ، ثُمَّ تَقُولُ: بِسْمِ اللَّهِ رَبِّ الْغُلَامِ، ثُمَّ تَرْمِينِي، فَإِنْ فَعَلْتَ ذَلِكَ قَتَلْتَنِي، فَجَمَعَ النَّاسَ فِي صَعِيدٍ وَاحِدٍ، وَصَلَبَهُ عَلَى جِذْعٍ، ثُمَّ أَخَذَ سَهْمًا مِنْ كِنَانَتِهِ، ثُمَّ وَضَعَ السَّهْمَ فِي كَبِدِ الْقَوْسِ، ثُمَّ قَالَ: بِسْمِ اللَّهِ رَبِّ الْغُلَامِ، ثُمَّ رَمَاهُ فَوَقَعَ السَّهْمُ فِي صَدْغِهِ، فَوَضَعَ يَدَهُ عَلَى مَكَانِ السَّهْمِ فَمَاتَ، فَقَالَ النَّاسُ: آمَنَّا بِرَبِّ الْغُلَامِ، فَأُتِيَ الْمَلِكُ فَقِيلَ لَهُ: كَدَا وَكَدَا، فَأَمَرَ بِالْأَخْدُودِ فِي أَفْوَاهِ السِّكَكِ فَخُدَّتْ وَأُضْرِمَتْ فِيهَا النِّيرَانُ، وَقَالَ: مَنْ لَمْ يَرْجِعْ عَنْ دِينِهِ فَأَقْحِمُوهُ فِيهَا أَوْ قِيلَ لَهُ: اقْتَحِمْ، فَفَعَلُوا حَتَّى جَاءَتِ امْرَأَةٌ وَمَعَهَا صَبِيٌّ فَتَقَاعَسَتْ أَنْ تَقَعَ فِيهَا، فَقَالَ لَهَا الصَّبِيُّ: يَا أُمَّهِ اصْبِرِي فَإِنَّكِ عَلَى الْحَقِّ.",
+		"sources": [
+			{"name": "Müslim", "reference": "Zühd 73"}
+		],
+		"language": "tr-ar"
+	},
+	{
+    "hadith_number": 31,
+    "narrator": "Enes ibn Malik (Allah Ondan razı olsun)",
+    "narrator_arabic": "عن أنس",
+    "hadith_text_arabic": "مر النبي ﷺ على امرأة تبكي عند قبر فقال: اتقي الله واصبري. فقالت: إليك عني فإنك لم تصب بمصيبتي! ولم تعرفه فقيل لها: إنه النبي ﷺ. فأتت باب النبي ﷺ فلم تجد عنده بوابين فقالت: لم أعرفك. فقال: إنما الصبر عند الصدمة الأولى. وفي رواية لمسلم: تبكي على صبي لها.",
+    "hadith_text_turkish": "Enes ibn Malik (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamberimiz (sallallahu aleyhi vesellem) bir mezarın başında bağırarak ağlamakta olan bir kadının yanından geçmişti ve ona: ‘Allah’tan kork ve sabret’ buyurdu. Kadın: Geç git, çünkü benim başıma gelen senin başına gelmemiştir dedi. Peygamber (sallallahu aleyhi vesellem)’i tanımamıştı. Kendisine O’nun Peygamber (sallallahu aleyhi vesellem) olduğunu söylediler. Bunu duyar duymaz Peygamber (sallallahu aleyhi vesellem)’in kapısına geldi, kapıda kapıcılar bulunmadığını gördü ve: Ben sizi tanıyamamıştım dedi. Peygamber (sallallahu aleyhi vesellem) de: ‘Asıl sabır felaketin ilk anında olandır’ buyurdular. Müslim’in rivayet ettiği başka bir rivayette: ‘Ölen çocuğun üzerine ağlıyordu.’ (Buhârî, Cenâiz 32; Müslim, Cenâiz 14)",
+    "sources": [
+		{"name": "Buhârî",  "reference": "Cenâiz 32"}, {"name": "Müslim", "reference": "Cenâiz 14"}
+	],
+    "language": "ar-tur"
+  },
+  {
+    "hadith_number": 32,
+    "narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+    "narrator_arabic": "عن أبي هريرة",
+    "hadith_text_arabic": "أن رسول الله ﷺ قال: يقول الله تعالى: ما لعبدي المؤمن عندي جزاء إذا قبضت صفيه من أهل الدنيا ثم احتسبه إلا الجنة.",
+    "hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: ‘Allah: Mü’min kulumun dünyada sevdiği dostunu aldığım zaman, o kimse sabredip mükâfatını benden beklerse karşılığı cennettir.’ buyurdu. (Buhârî, Rikak 6)",
+    "sources": [
+		{"name": "Buhârî", "reference": "Rikak 6"}
+	],
+    "language": "ar-tur"
+  }
+	,
+	{
+		"hadith_number": 33,
+		"narrator": "Âişe (Allah Ondan razı olsun)",
+		"narrator_arabic": "عَنْ عَائِشَةَ رَضِيَ اللهُ عَنْهَا",
+		"hadith_text_turkish": "Âişe (Allah Ondan razı olsun)’dan rivayet edildiğine göre: Âişe anamız Rasûlullah (sallallahu aleyhi vesellem)’e tâûn hastalığından sormuştu da O da şöyle cevap vermişti: “Tâûn hastalığı; Allah’ın dilediği kimseleri bu hastalıkla cezalandırdığı bir azap şekliydi. Allah onu mü’minlere rahmet kıldı. Bu sebeple tâûna yakalanan bir kul sabredip mükâfatını Allah’tan bekleyerek bulunduğu yerde başına Allah’ın yazdığından başka hiçbir şey gelmeyeceğini bilerek oturup dışarı çıkmazsa kendisine şehid sevabı verilir.” (Buhârî, tıbb 31)",
+		"hadith_text_arabic": "عن عائشة رضي الله عنها أنها سألت رسول الله ﷺ عن الطاعون، فأخبرها أنه كان عذابا يبعثه الله تعالى على من يشاء، فجعل الله تعالى رحمة للمؤمنين، فليس من عبد يقع في الطاعون فيمكث في بلده صابرا محتسبا يعلم أنه لا يصيبه إلا ما كتب الله له إلا كان له مثل أجر الشهيد.",
+		"sources": [
+			{
+				"name": "Buhârî",
+				"reference": "Tıbb 31"
+			}
+		],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 34,
+		"narrator": "Enes ibn Mâlik (Allah Ondan razı olsun)",
+		"narrator_arabic": "عَنْ أَنَسٍ رضي الله عنه",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun) Rasûlullah (sallallahu aleyhi vesellem)’in şöyle buyurduğunu işittim demiştir: “Allah’u teâlâ buyuruyor ki: Kulumu gözlerinden mahrum ederek imtihan ettiğim zaman sabrederse, gözlerinin karşılığı ona cenneti veririm.” (Buhârî, Merda 7)",
+		"hadith_text_arabic": "عن أنس رضي الله عنه قال : سمعت رسول الله ﷺ يقول إن الله عز وجل قال : إذا ابتليت عبدي بحبيبتيه فصبر عوضته منهما الجنة يريد عينيه.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 7" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 35,
+		"narrator": "Ata ibn Ebi Rebâh (Allah Ondan razı olsun)",
+		"narrator_arabic": "عَنْ عَطَاءٍ بْنِ أَبِي رَبَاحٍ",
+		"hadith_text_turkish": "Ata ibn Ebi Rebâh (Allah Ondan razı olsun)’den şöyle dediği rivayet edilmiştir: Abdullah ibn Abbas (Allah Onlardan razı olsun) bana: Sana cennetlik bir kadını göstereyim mi? dedi. Ben de evet göster dedim, İbn Abbas (Allah Ondan razı olsun) şöyle dedi: İşte şu siyah kadındır ki, bu kadın Peygamber (sallallahu aleyhi vesellem)’e geldi ve: Beni sara hastalığı yakalıyor ve üstüm başım açılıyor, iyileşmem için Allah’a dua ediniz dedi. Peygamber (sallallahu aleyhi vesellem) de: “Eğer sabredeyim dersen sana cennet vardır, ama yine de sen istersen sana şifa vermesi için Allah’a dua ederim” buyurdu. Bunun üzerine kadın: O halde ben hastalığıma sabrederim. Ancak sara tuttuğu zaman üstümün başımın açılmaması için dua ediniz dedi. Peygamberimiz (sallallahu aleyhi vesellem) ona dua etti de sara nöbeti geldiğinde bir daha üstü başı açılmadı. (Buhârî, Merda 6; Müslim, Birr 54)",
+		"hadith_text_arabic": "عن عطاء بن أبي رباح قال: قال لي ابن عباس رضي الله عنهما ألا أريك امرأة من أهل الجنة؟ فقلت: بلى. قال: هذه المرأة السوداء أتت النبي ﷺ فقالت: إني أصرع وإني أتكشف فادع الله لي. قال: إن شئت صبرت ولك الجنة وإن شئت دعوت الله أن يعافيك. فقالت: أصبر. فقالت: إني أتكشف فادع الله لي أن لا أتكشف فدعا لها.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 6" }, { "name": "Müslim", "reference": "Birr 54" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 36,
+		"narrator": "Ebû Abdurrahman Abdullah ibn Mes’ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللهِ بْنِ مَسْعُودٍ رضي الله عنه",
+		"hadith_text_turkish": "Ebû Abdurrahman Abdullah ibn Mes’ûd (Allah Ondan razı olsun) şöyle der: Şimdi ben Rasûlullah (sallallahu aleyhi vesellem)’in yüzüne bakıp görür gibiyim. O, peygamberlerden bir peygamberi hikaye ediyordu ki; kavmi tarafından öldürülüp yüzü kanlar içerisinde bırakılmış, fakat o, yüzündeki hem kanı silmeye çalışıyor, hemde: Ey Rabbim! Kavmimi yaptıklarından bağışla çünkü onlar onlar ne yaptıklarını bilmiyorlar” diyordu. (Buhârî, Enbiyâ 54)",
+		"hadith_text_arabic": "عن أبي عبد الرحمن عبد الله بن مسعود رضي الله عنه قال: كأني أنظر إلى رسول الله ﷺ يحكي نبيا من الأنبياء صلوات الله وسلامه عليهم، ضربه قومه وهو يمسح الدم عن وجهه، وهو يقول: اللهم اغفر لقومي فإنهم لا يعلمون.",
+		"sources": [ { "name": "Buhârî", "reference": "Enbiyâ 54" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 37,
+		"narrator": "Ebû Saîd ve Ebû Hureyre (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن أبي سعيد وأبي هريرة ومسعود رضي الله عنهم عن النبي ﷺ",
+		"hadith_text_turkish": "Ebû Saîd ve Ebû Hureyre (Allah Onlardan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Herhangi bir Müslümanın başına gelen yorgunluk, hastalık, tasa, keder, sıkıntı ve gamdan ayağına batan dikene kadar her şeyi Allah Müslümanın hata ve günahlarının bağışlanmasına sebeb kılar.” (Buhârî, Merda 1; Müslim, Birr 49)",
+		"hadith_text_arabic": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 1" }, { "name": "Müslim", "reference": "Birr 49" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 38,
+		"narrator": "Abdullah ibn Mes’ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن مسعود",
+		"hadith_text_turkish": "Abdullah ibn Mes’ûd (Allah Ondan razı olsun) şöyle demiştir: Rasûlullah (sallallahu aleyhi vesellem)’in huzuruna vardım, şiddetli sıtmaya yakalanmıştı. Ey Allah’ın Rasûl’ü sıtma nöbetinden dolayı çok şiddetli zahmet çekiyorsun dedim. “Evet sizden iki kişinin çekebileceği kadar ızdırap çekiyorum” buyurdu. Bundan dolayı size iki kat ecir var mıdır? dedim. “Evet öyledir. Bir Müslümanın vücuduna batan bir dikenden en ağrına kadar hiç bir musibet yoktur ki; Allah bu sebeple onun kusurlarını örtmüş ve günahlarını bağışlamış olmasın. Ağacın yapraklarının döküldüğü gibi o Müslümanın günahları da öylece dökülür.” (Buhârî, Merda 13 Müslim, Birr 45)",
+		"hadith_text_arabic": "دخلت على النبي ﷺ وهو يوعك فقلت يا رسول الله إنك توعك وعكا شديدا قال أجل إني أوعك كما يوعك رجلان منكم قلت ذلك أن لك أجرين قال أجل ذلك كذلك ما من مسلم يصيبه أذى، شوكة فما فوقها إلا كفر الله بها سيئاته، وحطت عنه ذنوبه كما تحط الشجرة ورقها.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 13" }, { "name": "Müslim", "reference": "Birr 45" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 39,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Allah hayırını dilediği bir kimseyi günahlarını bağışlamak ve derecesini yükseltmek için onu sıkıntıya sokar” (Buhârî, Merda 1)",
+		"hadith_text_arabic": "قال رسول الله ﷺ: من يرد الله به خيرا يصب منه.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 1" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 40,
+		"narrator": "Enes ibn Mâlik (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أنس",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Başına gelen bir musibetten dolayı hiçbir kimse ölmeyi istemesin. Mutlaka böyle bir şey temenni etmek zorunda kalırsa; Allah’ın benim için yaşamak hayırlıysa beni yaşat, ölmek hayırlıysa beni öldür desin.” (Buhârî, Merda 19; Müslim, Zikir 10)",
+		"hadith_text_arabic": "لا يتمنين أحدكم الموت لضر أصابه فإن كان لا بد فاعلا فليقل: اللهم أحيني ما كانت الحياة خيرا لي وتوفني إذا كانت الوفاة خيرا لي.",
+		"sources": [ { "name": "Buhârî", "reference": "Merda 19" }, { "name": "Müslim", "reference": "Zikir 10" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 815,
+		"narrator": "Bera ibni Azib (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن البراء بن عازب رضي الله عنه",
+		"hadith_text_turkish": "Bera ibni Azib (Allah Ondan razı olsun) şöyle demiştir: Rasûlullah (sallallahu aleyhi vesellem) bana: 'Yatağına gireceğin zaman namaz abdesti gibi abdest al, sonra da sağ yanın üzerine yat ve şu duayı (814. hadis) oku. Bu dua uyumadan evvel son sözün olsun.' (Buhari, Vudu 75, Müslim, Zikir 56)",
+		"hadith_text_arabic": "قال: قال لي رسول الله ﷺ: إذا أتيت مضجعك فتوضأ وضوءك للصلاة، ثم اضطجع على شقك الأيمن، وقل واذكر نحوه، وفيه: واجعلهن آخر ما تقول.",
+		"sources": [ { "name": "Buhârî", "reference": "Vudu 75" }, { "name": "Müslim", "reference": "Zikir 56" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 41,
+		"narrator": "Ebû Abdullah Habbâb ibn Eret (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي عبد الله خبّاب بن الأرت رضي الله عنه",
+		"hadith_text_turkish": "Ebû Abdullah Habbâb ibn Eret (Allah Ondan razı olsun) şöyle demiştir: Hırkasını yastık ederek dayamış Kâbe’nin gölgesinde istirahat ederken, biz Rasûlullah (sallallahu aleyhi vesellem)’e müşriklerden çektiğimiz sıkıntılardan dolayı şikayette bulunduk. Bizler için Allah’tan yardım dilemeyecek misiniz, bizim için dua etmeyecek misiniz? dedim. Rasûlullah (sallallahu aleyhi vesellem) de şöyle buyurdular: “Önceki toplumlardan bir mü’min yakalanır, yerde bir çukur kazılır ve onu çukura gömerler, sonra bir testere getirilir ve başından aşağı testereyle ikiye ayrılır, vücudu demir tarakları ile demir altındaki kemiği ve siniri taranırdı. Fakat bütün bu yapılanlar onu dininden döndürmezdi. Yemin ederim ki Allah mutlaka bu dini yeryüzüne hakim kılacaktır. Öyleyse hakim kılacak ki, tek başına bir atlı San’a’dan Hadramet’e kadar selametle gidecek, Allah’tan ve koyunlarına zarar verecek kurttan başka bir şeyden korkmayacaktır. Fakat siz acele ediyorsunuz.” Buhârî’nin başka bir rivayetinde, Peygamber (sallallahu aleyhi vesellem) hırkasına bürünmüştü, biz de müşriklerden çektiklerimizi ona şikayet görüyorduk dediler. (Buhârî, Menâkıb 25)",
+		"hadith_text_arabic": "شكونا إلى رسول الله ﷺ وهو متوسد بردة في ظل الكعبة، فقلنا: ألا تستنصر لنا، ألا تدعو لنا؟ فقال: قد كان من قبلكم يؤخذ الرجل فيحفر له في الأرض فيجعل له فيها، ثم يؤتى بالمنشار فيوضع على رأسه فيجعل نصفين، ويمشط بأمشاط الحديد ما دون لحمه وعظمه، ما يصده ذلك عن دينه، والله ليتمن الله هذا الأمر حتى يسير الراكب من صنعاء إلى حضرموت لا يخاف إلا الله والذئب على غنمه، ولكنكم تستعجلون. وفي رواية: وهو متوسد بردة وقد لقينا من المشركين شدة.",
+		"sources": [ { "name": "Buhârî", "reference": "Menâkıb 25" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 42,
+		"narrator": "Abdullah ibn Mes’ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن مسعود",
+		"hadith_text_turkish": "Abdullah ibn Mes’ûd (Allah Ondan razı olsun) şöyle demiştir: Huneyn savaşından gelen ganimetleri taksim ederken Rasûlullah (sallallahu aleyhi vesellem) bazı kimselere diğerlerinden fazla hisse vermişti. Akra’ ibn Hâbis’e yüz deve, Uyeyne ibn Hısn’a da bir o kadar, bazı arapların ileri gelenlerine de taksimde farklı hediyeler vererek onları bölüşmede üstün tuttu. Bunun üzerine bir kişi: Vallahi bu paylaştırmada ne adalet ne de Allah rızası gözetilmiştir dedi. Ben de: Vallahi bunu Peygamber (sallallahu aleyhi vesellem)’e söyleyeceğim dedim. Yanına gidip adamın söylediklerini haber verdim. Bunun üzerine Rasûlullah (sallallahu aleyhi vesellem)’in rengi kıpkırmızı kesildi, sonra da şöyle cevap verdi. “Allah ve Rasûlü adalet yapmazsa kim yapar” sonra şöyle buyurdu: “Allah Musa (a.s.)’a rahmet etsin. O bundan daha ağır sözlerle eziyete uğradı da sabretti” buyurdu. Ben de kendime vallahi bundan sonra O’na hiçbir haberi iletmeyeceğim dedim. (Buhârî, Edeb 53)",
+		"hadith_text_arabic": "عن ابن مسعود رضي الله عنه قال: لما كان يوم حنين آثر رسول الله ﷺ في القسمة، فأعطى الأقرع بن حابس مائة من الإبل، وأعطى عيينة بن حصن مثل ذلك، وأعطى ناسا من أشراف العرب وآثرهم يومئذ في القسمة. فقال رجل: والله إن هذه قسمة ما عدل فيها، وما أريد فيها وجه الله. فقلت: والله لأخبرن رسول الله ﷺ. فأتيته فأخبرته بما قال، فغضب حتى رأيت وجهه يتهلل، ثم قال: فمن يعدل إذا لم يعدل الله ورسوله؟ ثم قال: يرحم الله موسى قد أوذي بأكثر من هذا فصبر. فقلت: لا جرم لا أرفع إليه بعدها حديثا.",
+		"sources": [ { "name": "Buhârî", "reference": "Edeb 53" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 43,
+		"narrator": "Enes ibn Mâlik (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أنس رضي الله عنه",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Allah iyiliğini istediği kulun cezasını dünyada verir, fenalığını istediği kulun cezasını da kıyamet günü günahını yüklenip gelsin diye dünyada vermez.” Peygamberimiz (sallallahu aleyhi vesellem) devamla buyurdu ki: “Mükâfatın büyüklüğü bela ve musibetin büyüklüğüne göredir. Allah sevdiği topluluğu belaya uğratır. Kim başına gelen bela ve musibetlere razı olursa Allah ondan hoşnut olur. Bir kimse başına gelen bela ve musibetleri öfke ile karşılarsa o da Allah’ın gazabına uğrar.” (Tirmizî, Zühd 57)",
+		"hadith_text_arabic": "عن أنس رضي الله عنه قال: قال رسول الله ﷺ: إذا أراد الله بعبده الخير عجل له العقوبة في الدنيا، وإذا أراد الله بعبده الشر أمسك عنه بذنبه حتى يوافي به يوم القيامة. وقال النبي ﷺ: إن عظم الجزاء مع عظم البلاء، وإن الله تعالى إذا أحب قوما ابتلاهم، فمن رضي فله الرضا، ومن سخط فله السخط.",
+		"sources": [ { "name": "Tirmizî", "reference": "Zühd 57" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 44,
+		"narrator": "Enes ibn Mâlik (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أنس رضي الله عنه",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun) şöyle demiştir: Ebû Talha’nın oğlu hasta idi. Ebû Talha dışarıya çıkınca çocuk vefat etti. Eve döndüğünde: Oğlum nasıl oldu? diye sordu. Çocuğun annesi Ümmü Süleym: O şimdi rahata kavuştu dedi. Akşam yemeğini hazırlayıp getirdi. Ebû Talha yemeğini yedikten sonra hanımıyla yatıp ilişkide bulundu, daha sonra hanımı: Çocuğu defnettiniz dedi. Ebû Talha sabahleyin Peygamberimize (sallallahu aleyhi vesellem)’in yanına gitti ve olup biteni anlattı. Peygamber (sallallahu aleyhi vesellem) de: “Bu gece ilişkide bulundunuz mu?” diye sordu Ebû Talha: Evet dedi. Peygamber (sallallahu aleyhi vesellem) de: “Allah’ın doğacak bu çocuğu ikisinde mübarek kıl” diye dua etti. Zamanı gelince Ümmü Süleym bir erkek çocuk doğurdu. Ebû Talha bana: Çocuğu al Peygamber (sallallahu aleyhi vesellem)’e götür dedi ve onunla biraz hurma gönderdi. Peygamber (sallallahu aleyhi vesellem): “Çocuğun yanında birşey var mı?” dedi. Annesi de evet birkaç hurma var dedi. Peygamber (sallallahu aleyhi vesellem) hurmaları ağzına alıp çiğnedi, sonra çıkarıp çocuğun ağzına koydu ve damağını hafifçe ovdu ve Abdullah ismini verdi. (Buhârî, Cenâiz 42; Müslim, Edeb 23)",
+		"hadith_text_arabic": "عن أنس رضي الله عنه قال: كان ابن لأبي طلحة يشتكي فخرج أبو طلحة فقبض الصبي، فلما رجع أبو طلحة قال: ما فعل ابني؟ قالت أم سليم: هو أسكن ما كان. فقرّبت إليه العشاء فتعشى، ثم أصاب منها، فلما فرغ قالت: واروا الصبي. فلما أصبح أبو طلحة أتى رسول الله ﷺ فأخبره بما كان، فقال: أعرستم الليلة؟ قال: نعم. قال: اللهم بارك لهما. فولدت غلاما. فقال لي أبو طلحة: احمله إلى النبي ﷺ، فبعثت معه بتمرات. فقال: أمعه شيء؟ قال: نعم، تمرات. فأخذها النبي ﷺ فمضغها، ثم أخذها من فيه فجعلها في في الصبي، ثم حنكه وسماه عبد الله. وفي رواية للبخاري: قال ابن عيينة: فقال رجل من الأنصار فرأيت تسعة أولاد كلهم قد قرؤوا القرآن يعني من أولاد عبد الله المولود.",
+		"sources": [ { "name": "Buhârî", "reference": "Cenâiz 42" }, { "name": "Müslim", "reference": "Edeb 23" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 45,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamber (sallallahu aleyhi vesellem) şöyle buyurdu: “Güçlü kimse insanları güreşte yenen kimse değil, öfkelendiği zaman nefsine hakim olan kimsedir.” (Buhârî, Edeb 10; Müslim, Birr 106)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه، عن رسول الله ﷺ قال: ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب.",
+		"sources": [ { "name": "Buhârî", "reference": "Edeb 10" }, { "name": "Müslim", "reference": "Birr 106" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 46,
+		"narrator": "Süleyman ibn Surâd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن سليمان بن صرد رضي الله عنه",
+		"hadith_text_turkish": "Süleyman ibn Surâd (Allah Ondan razı olsun) şöyle demiştir: Günün birinde Peygamber (sallallahu aleyhi vesellem) ile oturuyorduk. İki kişi birbirine sövüp duruyordu. Bunlardan birinin yüzü kıpkırmızı olmuş ve şah damarları şişmişti. Bunun üzerine Peygamber (sallallahu aleyhi vesellem) şöyle demişti: “Ben bir söz biliyorum, eğer bu kişi Rahmetten kovulmuş, taşlanmış şeytandan Allah’a sığınırım derse üzerindeki bu kızgınlık hali geçer. Bunun üzerine Ashab bu adama Peygamber (sallallahu aleyhi vesellem): “Şeytandan Allaha sığınsın” buyurdu, dediler. (Buhârî, Bed’ül Halk 11; Müslim, Birr 109)",
+		"hadith_text_arabic": "عن سليمان بن صرد رضي الله عنه قال: كنت جالسا مع النبي ﷺ ورجلان يستبان، وأحدهما قد احمر وجهه وانتفخت أوداجه. فقال رسول الله ﷺ: إني لأعلم كلمة لو قالها ذهب عنه ما يجد، لو قال: أعوذ بالله من الشيطان الرجيم ذهب عنه ما يجد. فقالوا له: إن النبي ﷺ قال: تعوذ بالله من الشيطان الرجيم.",
+		"sources": [ { "name": "Buhârî", "reference": "Bed’ül Halk 11" }, { "name": "Müslim", "reference": "Birr 109" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 47,
+		"narrator": "Muâz ibn Enes (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن معاذ بن أنس رضي الله عنه",
+		"hadith_text_turkish": "Muâz ibn Enes (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamberimiz (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Gereğini yapmaya gücü yettiği halde öfkesini yenen kimseyi Allah kıyamet günü herkesin gözü önünde çağırır, huriler arasında dilediğini seçmekte serbest bırakır.” (Ebû Davûd, Edeb 3; Tirmizî, Birr 74)",
+		"hadith_text_arabic": "عن معاذ بن أنس رضي الله عنه أن رسول الله ﷺ قال: من كظم غيظا وهو قادر على أن ينفذه، دعاه الله سبحانه وتعالى على رؤوس الخلائق يوم القيامة حتى يخيره من الحور العين ما شاء.",
+		"sources": [ { "name": "Ebû Davûd", "reference": "Edeb 3" }, { "name": "Tirmizî", "reference": "Birr 74" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 48,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre bir adam Peygamber (sallallahu aleyhi vesellem)’e gelerek bana öğüt ver dedi. Peygamber (sallallahu aleyhi vesellem) da: “Kızma” buyurdu. Adam isteğini bir kaç sefer tekrarladı. Peygamberimiz (sallallahu aleyhi vesellem) de her defasında “Kızma” buyurdu. (Buhârî, Edeb 76)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه أن رجلا قال للنبي ﷺ: أوصني. قال: لا تغضب. فردد مرارا، قال: لا تغضب.",
+		"sources": [ { "name": "Buhârî", "reference": "Edeb 76" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 49,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Erkek olsun kadın olsun her mü’min kimsenin kendisine, çocuğuna ve malına devamlı olarak bela ve musibet iner. Kişi bütün bunlara sabredip tahammül gösterirse günahsız olarak Allah’a kavuşur.” (Tirmizî, Zühd 57)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه، قال رسول الله ﷺ: ما يزال البلاء بالمؤمن والمؤمنة في نفسه وولده وماله حتى يلقى الله تعالى وما عليه خطيئة.",
+		"sources": [ { "name": "Tirmizî", "reference": "Zühd 57" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 50,
+		"narrator": "Abdullah ibn Abbâs (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن ابن عباس رضي الله عنهما",
+		"hadith_text_turkish": "Abdullah ibn Abbâs (Allah Onlardan razı olsun) şöyle dedi: Uyeyne ibn Hısn Medine’ye geldi yeğeni Hurr ibn Kays’a misafir oldu. Hurr Hz. Ömer’in yakın dostlarındandı. Zaten genç olsun yaşlı olsun Kurra ehli (Kur’ân’a her yönüyle vakıf olan alimler) Hz. Ömer’in danışma meclisinde bulunurlardı. Bu sebeple Uyeyne yeğeni Hurr ibn Kays’a: Yeğenim senin devlet başkanı yanında önemli bir yerin vardır, beni kendisiyle görüştür dedi. Hurr da Hz. Ömer’den izin aldı. Uyeyne Hz. Ömer’in yanına girince: Ey Hattab oğlu Allah’a yemin ederim ki bize fazla birşey vermiyor ve aramızda adaletle hükmetmiyorsun dedi. Hz. Ömer hiddetlenip Uyeyne’ye ceza vermek istedi. Bunun üzerine Hurr: Ey mü’minlerin emiri Allah peygamberine: “Affetmeyi seç, iyiliği emret, cahilleri cezalandırmaktan yüz çevir.” (7 A’râf 199) buyurdu. Benim amcam da cahillerdendir dedi. Allah’a yemin ederim ki Hurr bu ayeti okuyunca Ömer Uyeyne’yi cezalandırmaktan vazgeçti. Zaten Ömer Allah’ın ayetlerini görünce daha ileri gitmez, dikkatli davranır ve dururdu. (Buhârî, İ’tisâm 2)",
+		"hadith_text_arabic": "عن ابن عباس رضي الله عنهما قال: قدم عيينة بن حصن فنزل على ابن أخيه الحر بن قيس، وكان من النفر الذين يدنيهم عمر، وكان القراء أصحاب مجلس عمر كهولا أو شبانا، فقال عيينة لابن أخيه: يا ابن أخي هل لك وجه عند هذا الأمير فاستأذن لي عليه. فاستأذن فأذن له عمر. فقال: يا ابن الخطاب، فوالله ما تعطينا الجزل ولا تحكم فينا بالعدل، فغضب عمر حتى هم أن يوقع به. فقال له الحر: يا أمير المؤمنين إن الله تعالى قال لنبيه: خذ العفو وأمر بالعرف وأعرض عن الجاهلين، وإن هذا من الجاهلين. فوالله ما جاوزها عمر حين تلاها، وكان وقافا عند كتاب الله تعالى.",
+		"sources": [ { "name": "Buhârî", "reference": "İ’tisâm 2" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 51,
+		"narrator": "Abdullah ibn Mes‘ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن مسعود رضي الله عنه",
+		"hadith_text_turkish": "Abdullah ibn Mes‘ûd (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem): “Şüphesiz benden sonra adam kayırmalar ve hoşunuza gitmeyen bazı şeyler meydana gelecektir” buyurdu. Ashab: Ey Allah’ın Rasûl’ü o zaman nasıl davranmamızı tavsiye edersin dediler. Peygamber (sallallahu aleyhi vesellem) de: “Üzerinizdeki hakkı görevi yerine getirir, kendi haklarınızın yerine getirilmesini Allah’tan dilersiniz” buyurdu. (Buhârî, Fiten 2; Müslim, İmâra 45)",
+		"hadith_text_arabic": "عن ابن مسعود رضي الله عنه أن رسول الله ﷺ قال: إنها ستكون بعدي أثرة وأمور تنكرونها. قالوا: يا رسول الله فما تأمرنا؟ قالت: تؤدون الحق الذي عليكم، وتسألون الله الذي لكم.",
+		"sources": [ { "name": "Buhârî", "reference": "Fiten 2" }, { "name": "Müslim", "reference": "İmâra 45" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 52,
+		"narrator": "Ebû Yahyâ Useyd ibn Hudayr (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي يحيى أسيد بن حضير رضي الله عنه",
+		"hadith_text_turkish": "Ebû Yahyâ Useyd ibn Hudayr (Allah Ondan razı olsun)’den rivayet edildiğine göre Ensardan biri: Ey Allah’ın Rasûl’ü falan kimseyi (zekat memuru veya bir beldeye vali) tayin ettiğiniz gibi beni de tayin etmez misiniz? dedi. Rasûlullah (sallallahu aleyhi vesellem) de: “Şüphesiz sizler (benden sonra dünya işlerinizde) başkalarının sie tercih edildiği adam kayırma olaylarıyla karşılaşacaksınız, bunlara sabredin ki havuz başında benimle buluşasınız.” (Buhârî, Fiten 2; Müslim, İmâra 48)",
+		"hadith_text_arabic": "عن أبي يحيى أسيد بن حضير رضي الله عنه أن رجلا من الأنصار قال: يا رسول الله ألا تستعملني كما استعملت فلانا؟ فقال: إنكم ستلقون بعدي أثرة، فاصبروا حتى تلقوني على الحوض.",
+		"sources": [ { "name": "Buhârî", "reference": "Fiten 2" }, { "name": "Müslim", "reference": "İmâra 48" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 53,
+		"narrator": "Ebû İbrahim Abdullah ibn Ebû Evfâ (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن أبي إبراهيم عبد الله بن أبي أوفى رضي الله عنهما",
+		"hadith_text_turkish": "Ebû İbrahim Abdullah ibn Ebû Evfâ (Allah Onlardan razı olsun)’den rivayete göre Rasûlullah (sallallahu aleyhi vesellem) düşmanla karşılaştığı savaş günlerinden birinde güneş tepe noktasından batıya meyledinceye kadar bekledi sonra kalktı ve: “Ey insanlar düşmanla karşılaşmayı arzu etmeyin. Allah’tan afiyet dileyiniz, fakat düşmanla karşılaşınca da sabrediniz ve biliniz ki; cennet kılıçların gölgesi altındadır.” buyurdu ve şöyle devam etti: “Ey kitabı indiren, bulutları gökyüzünde gezdiren, İslâm’a karşı olan düşman ordularını darmadağın eden Allah’ım şu düşmanları perişan eyle ve onlara karşı bize yardım et.” (Buhârî, Cihad 112; Müslim, Cihad 20)",
+		"hadith_text_arabic": "عن أبي إبراهيم عبد الله بن أبي أوفى رضي الله عنهما أن رسول الله ﷺ في بعض أيامه التي لقي فيها العدو، انتظر حتى مالت الشمس، فقام فيهم فقال: يا أيها الناس لا تتمنوا لقاء العدو، واسألوا الله العافية، فإذا لقيتموهم فاصبروا، واعلموا أن الجنة تحت ظلال السيوف. ثم قال النبي ﷺ: اللهم منزل الكتاب، ومجري السحاب، وهازم الأحزاب، اهزمهم وانصرنا عليهم.",
+		"sources": [ { "name": "Buhârî", "reference": "Cihad 112" }, { "name": "Müslim", "reference": "Cihad 20" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 54,
+		"narrator": "Abdullah ibn Mes‘ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن مسعود رضي الله عنه",
+		"hadith_text_turkish": "Abdullah ibn Mes‘ûd (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamber (sallallahu aleyhi vesellem) şöyle buyurdu: “Şüphesiz sözde ve işte doğruluk iyiliğe götürür, iyilik te cennete götürür. Kişi doğru söyleye söyleye Allah katında çok doğru kişi diye yazılır. Yalancılık insanı kötülüklere, kötülükler de cehenneme götürür ki kişi yalan söyleye söyleye Allah katında çok yalancı diye yazılır.” (Buhârî, Edeb 69; Müslim, Birr 103)",
+		"hadith_text_arabic": "عن ابن مسعود رضي الله عنه، عن النبي ﷺ قال: إن الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة، وإن الرجل ليصدق حتى يكتب عند الله صديقا، وإن الكذب يهدي إلى الفجور، وإن الفجور يهدي إلى النار، وإن الرجل ليكذب حتى يكتب عند الله كذابا.",
+		"sources": [ { "name": "Buhârî", "reference": "Edeb 69" }, { "name": "Müslim", "reference": "Birr 103" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 55,
+		"narrator": "Ebû Muhammed el Hasan ibn Ali ibn Ebû Tâlib (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن أبي محمد الحسن بن علي بن أبي طالب رضي الله عنهما",
+		"hadith_text_turkish": "Ebû Muhammed el Hasan ibn Ali ibn Ebû Tâlib (Allah Onlardan razı olsun) şöyle demiştir: Ben Rasûlullah (sallallahu aleyhi vesellem)’den: “Sana şüphe veren şeyleri bırak şüphe vermeyene bak. Çünkü doğruluk kalbin huzurudur, yalan ise kalbi şüphe ve kuşkuya yöneltir.” (Tirmizî, Kıyame 60)",
+		"hadith_text_arabic": "عن أبي محمد الحسن بن علي بن أبي طالب رضي الله عنهما قال: حفظت من رسول الله ﷺ دع ما يريبك إلى ما لا يريبك، فإن الصدق طمأنينة، والكذب ريبة.",
+		"sources": [ { "name": "Tirmizî", "reference": "Kıyame 60" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 56,
+		"narrator": "Ebû Sufyân Sahr ibn Harb (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي سفيان صخر بن حرب رضي الله عنه",
+		"hadith_text_turkish": "Ebû Sufyân Sahr ibn Harb (Allah Ondan razı olsun) Bizans Kralı Herakliyus ile aralarında geçen uzun konuşmayı naklederken şöyle demiştir: Herakliyus: O peygamber olduğunu söyleyen adam size neler emrediyor? diye sordu. Ben de: Sadece Allah’a kulluk etmeye, O’na hiç birşeyi ortak koşmamaya, atalarımızın dini olarak kabul ettiklerini terketmeyi söylüyor ve bize namaz kılmayı, söz ve işlerimizde doğru olmayı, iffetli yaşamayı ve akrabaları ilgilenmeyi emrediyor dedim. (Buhârî, Salât 1; Müslim, Cihad 74).",
+		"hadith_text_arabic": "عن أبي سفيان صخر بن حرب رضي الله عنه في حديثه الطويل في قصة هرقل، قال هرقل: فماذا يأمركم؟ - يعني النبي ﷺ - قال أبو سفيان: يقول: اعبدوا الله وحده لا تشركوا به شيئا، وتركوا ما يقول آباؤكم، ويأمرنا بالصلاة، والعفاف، والصلة.",
+		"sources": [ { "name": "Buhârî", "reference": "Salât 1" }, { "name": "Müslim", "reference": "Cihad 74" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 57,
+		"narrator": "Ebû Sabit, Ebû Saîd ve Ebû Velîd (Bedir mücahidlerinden Sehl ibn Huneyf) (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي ثابت وقيل: أبي سعيد وقيل: أبي الوليد سهل بن حنيف رضي الله عنه",
+		"hadith_text_turkish": "Ebû Sabit, Ebû Saîd ve Ebû Velîd künyeleriyle tanınan Bedir mücahidlerinden Sehl ibn Huneyf (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamberimiz (sallallahu aleyhi vesellem) şöyle buyurdu: “Bütün kalbiyle, samimiyetle şehid olmayı isteyen kişi; yatağında ölse bile Allah onu şehitler mertebesine ulaştırır.” (Müslim, İmâra 157).",
+		"hadith_text_arabic": "عن أبي ثابت وقيل: أبي سعيد وقيل: أبي الوليد سهل بن حنيف رضي الله عنه أن النبي ﷺ قال: من سأل الله تعالى الشهادة بصدق بلغه الله منازل الشهداء، وإن مات على فراشه.",
+		"sources": [ { "name": "Müslim", "reference": "İmâra 157" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 58,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Önceki geçen peygamberlerden biri düşmanla savaşmaya çıktı. Hareketinden önce ümmetine şöyle dedi: İçinizde yeni evlenmiş ve gerdeğe girmemiş olan kimse, yaptığı evin çatısını henüz çatmamış olan kimse, gebe koyun ve deve alıp doğurmasını bekleyen kimse benim arkamdan gelmesin. Bu sözleri söyleyip yola çıktı, ikindi vakti veya ikindi vaktine yakın bir zamanda köye yani düşman yurduna vardı. Güneşe hitaben: Sen de, ben de Allah’ın emriyle hareket ederiz, dedikten sonra: Allah’ım güneşin batmasını geciktir diye dua etti. Allah da orayı fethedinceye kadar güneşin batışını erteledi. Nihayet elde edilen ganimetler bir araya getirildi. Onları yakmak için gökten ateş indi fakat yakmadı. Bunun üzerine peygamber (sallallahu aleyhi vesellem): İçinizde ganimette mal aşırmış hainler var, her kabileden bir adam bana biat etsin dedi. Biat esnasında bir adamın eli peygamberin eline yapıştı. O zaman peygamber hıyanet sizdendir, hepiniz kabile olarak bana biat edin dedi. Biat esnasında iki ya da üç kişinin eli peygamberin eline değince hıyanetle aşırılmış mal sizdedir dedi. Adamlar sığır kafasına benzer altın yığınıyla çıkmış bir baş getirdiler. Peygamber ganimet malı mallar arasına koyunca ateş geldi ve hepsini yaktı. Çünkü ganimet bizden önce hiçbir peygambere ve ümmetine helal değildi. Allah’a itaat ve acizliğimizi görünce ganimeti bize helal kıldı.” (Buhârî, Humus 8; Müslim, Cihad 32)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه، عن النبي ﷺ قال: غزا نبي من الأنبياء صلوات الله وسلامه عليهم فقال لقومه: لا يتبعني رجل ملك بضع امرأة، وهو يريد أن يبني بها ولم يبن بها، ولا أحد بنى بيوتا ولم يرفع سقوفها، ولا أحد اشترى غنما أو خلايفا وهو ينتظر أولادها. فغزا فدنا من القرية صلاة العصر أو قريبا من ذلك فقال للشمس: إنك مأمورة وأنا مأمور، اللهم احبسها علينا. فحبست عليه حتى فتح الله عليه. فجمع الغنائم فجاءت النار فلم تطعمها، فقال: إن فيكم غلولا. فبايعني من كل قبيلة رجل، فلزقت يد رجل بيده، فقال: فيكم الغلول، فبايعني قبيلتك. فلزقت يد رجلين أو ثلاثة بيده، فقال: فيكم الغلول. فجاؤوا برأس بقرة من الذهب فوضعوها في الغنائم، فجاءت النار فأكلتها، ثم أحل الله لنا الغنائم لما رأى ضعفنا وعجزنا فغفرها لنا.",
+		"sources": [ { "name": "Buhârî", "reference": "Humus 8" }, { "name": "Müslim", "reference": "Cihad 32" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 59,
+		"narrator": "Ebû Halid Hakîm ibn Hizâm (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي خالد حكيم بن حزام رضي الله عنه",
+		"hadith_text_turkish": "Ebû Halid Hakîm ibn Hizâm (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Alıcı ve satıcı pazarlığı bitirip birbirlerinden ayrılmadıkları müddetçe alışverişi bozup bozmamakta serbesttirler. Eğer alıcı ve satıcı karşılıklı olarak doğru olurlar malın durumunu ve paranın ödeme zamanını güzelce açıklarlar ise alışverişleri bereketli olur. Eğer malın ayıbını gizler ve ödemeyi aldatarak yapıp yalan söylerlerse alışverişlerinin bereketi kalmaz.” (Buhârî, Büyu’ 19; Müslim, Büyu’ 47)",
+		"hadith_text_arabic": "عن أبي خالد حكيم بن حزام رضي الله عنه قال: قال رسول الله ﷺ: البيعان بالخيار ما لم يتفرقا، فإن صدقا وبيّنا بورك لهما في بيعهما، وإن كتما وكذبا محقت بركة بيعهما.",
+		"sources": [ { "name": "Buhârî", "reference": "Büyu’ 19" }, { "name": "Müslim", "reference": "Büyu’ 47" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 60,
+		"narrator": "Ömer ibn Hattâb (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن عمر بن الخطاب رضي الله عنه",
+		"hadith_text_turkish": "Ömer ibn Hattâb (Allah Ondan razı olsun) şöyle demiştir: Bir gün Rasûlullah (sallallahu aleyhi vesellem)’in yanında bulunduğumuz sırada elbisesi bembeyaz, saçları simsiyah, üzerinde yolculuk belirtisi olmayan ve kimsenin de tanımadığı bir adam çıkageldi. Rasûlullah (sallallahu aleyhi vesellem)’in karşısına oturdu, dizlerini Peygamber (sallallahu aleyhi vesellem)’in dizlerine dayadı, ellerini uyluklarına koydu ve şöyle dedi: Ey Muhammed bana İslâm’dan haber ver? Rasûlullah (sallallahu aleyhi vesellem) cevap olarak şöyle dedi: “İslâm: Allah’tan başka gerçek ilah olmadığına ve Muhammed’in Allah’ın Rasûlü olduğuna şehadet etmen, namazı dosdoğru kılman, zekat vermen, ramazan orucunu tutman, gücün yeterse haccetmendir.” Adam doğru söyledi dedi. Onun hem sorup hem de cevabı tasdik etmesine şaşırdık. Adam şimdi de iman nedir onu bana anlat? dedi. Rasûlullah (sallallahu aleyhi vesellem) de: “Allah’a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe, kaderin hayır ve şerrine de iman etmendir” buyurdu. Adam tekrar doğru söylüyorsun diye tasdik etti ve peki ihsan nedir onu da anlat? deyince. Rasûlullah (sallallahu aleyhi vesellem) de: “İhsan: Allah’ı görüyormuşsun gibi kulluk etmendir. Eğer sen O’nu görmüyorsan O seni görüyor” buyurdu. Adam yine: Kıyamet ne zaman kopacak? diye sordu. Peygamberimiz (sallallahu aleyhi vesellem) de: “Kendisine soru sorulan bu konuda sorandan daha bilgili değildir” cevabını verdi. Adam o halde alametlerini söyle dedi. Rasûlullah (sallallahu aleyhi vesellem) de: “Annelerin kendilerine cariye muamelesi yapacak çocuklar doğurması, yalın ayak başı çıplak yoksul koyun çobanlarının yüksek ve mükemmel binaları yükseltmekte birbirleriyle yarışmalarıdır” buyurdu. Adam da sessizce çekip gitti. Ben de bir müddet durakladım. Daha sonra Peygamber (sallallahu aleyhi vesellem): “Ey Ömer! Soru soran kimse kimdi biliyor musun?” buyurdu. Ben: Allah ve Rasûlü daha iyi bilir dedim. Rasûlullah (sallallahu aleyhi vesellem) de: “O Cebrail idi, size dininizi öğretmeye geldi” buyurdu. (Müslim, İman 1)",
+		"hadith_text_arabic": "عن عمر بن الخطاب رضي الله عنه قال: بينما نحن جلوس عند رسول الله ﷺ يوم إذ طلع علينا رجل شديد بياض الثياب شديد سواد الشعر لا يرى عليه أثر السفر ولا يعرفه منا أحد حتى جلس إلى النبي ﷺ فأسند ركبتيه إلى ركبتيه ووضع كفيه على فخذيه وقال: يا محمد أخبرني عن الإسلام؟ فقال رسول الله ﷺ: الإسلام أن تشهد أن لا إله إلا الله، وأن محمدا رسول الله، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت إن استطعت إليه سبيلا. قال: صدقت. قال: فعجبنا له يسأله ويصدقه. قال: فأخبرني عن الإيمان؟ قال: أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره. قال: صدقت. قال: فأخبرني عن الإحسان؟ قال: أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك. قال: فأخبرني عن الساعة؟ قال: ما المسؤول عنها بأعلم من السائل. قال: فأخبرني عن أماراتها؟ قال: أن تلد الأمة ربتها، وأن ترى الحفاة العراة العالة رعاء الشاء يتطاولون في البنيان. ثم انطلق فلبثت مليا ثم قال: يا عمر أتدري من السائل؟ قلت: الله ورسوله أعلم. قال: فإنه جبريل أتاكم يعلمكم دينكم.",
+		"sources": [ { "name": "Müslim", "reference": "İman 1" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 61,
+		"narrator": "Ebû Zerr Cündüp ibn Cünâde ve Ebû Abdurrahmân Muâz ibn Cebel (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن أبي ذر جندب بن جنادة وأبي عبد الرحمن معاذ بن جبل رضي الله عنهما",
+		"hadith_text_turkish": "Ebû Zerr Cündüp ibn Cünâde ve Ebû Abdurrahmân Muâz ibn Cebel (Allah Onlardan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Nerede ve nasıl olursan ol Allahtan kork! yolunu Allah’ın kitabıyla bulmaya çalış, kötülük yaparsan arkasından hemen bir iyilik yap ki, o kötülüğü silip götürsün. İnsanlara güzel huy ve iyilikle muamele et.” (Tirmizî, Birr 55)",
+		"hadith_text_arabic": "عن أبي ذر جندب بن جنادة وأبي عبد الرحمن معاذ بن جبل رضي الله عنهما عن رسول الله ﷺ قال: اتق الله حيثما كنت وأتبع السيئة الحسنة تمحها وخالق الناس بخلق حسن.",
+		"sources": [ { "name": "Tirmizî", "reference": "Birr 55" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 62,
+		"narrator": "Abdullah ibn Abbas (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن ابن عباس رضي الله عنهما",
+		"hadith_text_turkish": "Abdullah ibn Abbas(Allah Onlardan razı olsun)’den bildirildiğine göre: Bir gün Peygamber (sallallahu aleyhi vesellem)’in bindiği hayvanın arkasına binmiştim. Bana şöyle söyledi: 'Ey genç sana bazı kaideler öğreteceğim: Allah’ın emir ve yasaklarını gözet ki, Allah’da seni gözetsin. Daima Allah’ın rızasını her işinde önde tut ki, Allah’ın yardımını her an yanında bulasın. Birşey isteyeceksen Allah’tan iste, yardım dileyeceksen Allah’tan dile, bil ki bütün insanlar toplanıp sana fayda temin etmeye çalışsalar, ancak senin için Allah’ın yazdığı faydayı sana ulaştırabilirler. Yine bütün insanlar sana zarar vermeye kalksalar, ancak Allah’ın senin hakkında takdir ettiği zararı verebilirler. Kalemler kaldırılmış ve kader defterinin sayfasındaki mürekkepler kurumuştur.' (Tirmizî, Kıyame 59) Tirmizî dışındaki bir rivayette ise şöyle buyurulmuştur: 'Allah’ın emir ve yasaklarını gözet ki; O’nun yardım ve desteğini daima karşında bulasın. Bolluk zamanlarında da Allah’ın emirlerine bağlı kalmakla O’nu tanı ki; O da darlığa düşünce seni kurtarmak suretiyle seni tanısın. Bil ki senin hakkında yazılmış olan birşey senin başına gelmez. Sana takdir edilen de seni atlayıp başkasına gitmez. Bil ki; yardım ve zafer sabırla beraberdir. tasa ve sıkıntının peşinde ferahlık, güçlüğün ardından da kolaylık vardır.' (Müsned, 1/307) ",
+		"hadith_text_arabic": "عن ابن عباس رضي الله عنهما قال: كنت خلف النبي ﷺ يوما، فقال: يا غلام إني أعلمك كلمات: احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله، واعلم أن الأمة لو اجتمعت على أن ينفعوك بشيء لم ينفعوك إلا بشيء قد كتبه الله لك، وإن اجتمعوا على أن يضروك بشيء لم يضروك إلا بشيء قد كتبه الله عليك، رفعت الأقلام وجفت الصحف. وفي رواية غير الترمذي: احفظ الله تجده أمامك، تعرف إلى الله في الرخاء يعرفك في الشدة، واعلم أن ما أخطأك لم يكن ليصيبك، وما أصابك لم يكن ليخطئك، واعلم أن النصر مع الصبر، وأن الفرج مع الكرب، وأن مع العسر يسرا.",
+		"sources": [ { "name": "Tirmizî", "reference": "Kıyame 59" }, { "name": "Müsned", "reference": "1/307" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 63,
+		"narrator": "Enes ibn Mâlik (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أنس رضي الله عنه",
+		"hadith_text_turkish": "Enes ibn Mâlik (Allah Ondan razı olsun) şöyle demiştir: Siz gözünüzde kıldan daha küçük ve önemsiz görünen bazı işler yapıyorsunuz ki; biz bu tür işleri Rasûlullah (sallallahu aleyhi vesellem) zamanında büyük günahlar dan sayardık. (Buharî, Rikâk 32)",
+		"hadith_text_arabic": "عن أنس رضي الله عنه قال: إنكم لتعملون أعمالا هي أدق في أعينكم من الشعر، كنا نعدها على عهد النبي ﷺ من الموبقات.",
+		"sources": [ { "name": "Buhârî", "reference": "Rikâk 32" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 64,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamber (sallallahu aleyhi vesellem) şöyle buyurdu: “Allah kulları hakkında gayret gösterir. Allah’ın gayreti haram kıldığı şeyleri insanların işlemelerine karşı olmasıdır.” (Buhârî, Nikah 107; Müslim, tevbe 36)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه، عن النبي ﷺ قال: إن الله تعالى يغار، وغيرة الله تعالى أن يأتي المرء ما حرم الله عليه.",
+		"sources": [ { "name": "Buhârî", "reference": "Nikah 107" }, { "name": "Müslim", "reference": "tevbe 36" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 65,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den rivayet edildiğine göre Peygamber (sallallahu aleyhi vesellem)’in şöyle dediğini işitmişimdir: “İsrailoğulları arasında biri alaca tenli, biri kel, biri de kör üç kişi vardı. Allah onları sınamak istedi ve kendilerine bir melek gönderdi. Melek ala tenliye geldi: Ençok istediğin şey nedir? dedi. Ala tenli: Güzel bir renk, güzel bir ten ve insanların beni çirkin gördüğü ve iğrendiği şu halin benden giderilmesidir dedi. Melek onu sıvazladı ve alaca tenlilik ondan gitti, rengi güzelleşti. Melek ona: Hangi malı daha çok seviyorsun? dedi. Alaca tenli adam da: Deve yahut sığırdır dedi. Allah ona gebe bir deve verdi. Melek Allah sana bu deveyi bereketli kılsın diye dua etti. Melek sonra kel olan adama gelerek: En çok ne istedin? dedi. Kel de: Güzel bir saç ve insanların benden uzaklaştıkları şu kelliğin benden giderilmesidir dedi. Melek de onu sıvazladı, kelliği yok oldu, kendisine gür ve güzel bir saç verildi. Melek sordu: En çok hangi malı seversin? Adam da: İnek dedi. Allah tarafından ona gebe bir inek verildi. Melek Allah sana bunu bereketli kılsın diye dua ettikten sonra körün yanına geldi ve: En çok ne istedin? diye sordu. Kör de Allah’ın gözlerimi geri vermesini ve insanların görmeyi çok istiyorum dedi. Melek onun gözlerini sıvazladı ve geri verdi. Bu defa melek: Mallardan en çok hangisini seversin? dedi. O da: Koyun dedi. Allah ona doğuran bir koyun verdi. Bir müddet sonra deve ve sığır sahiplerinin devesi ve sığırı yavruladı. Koyun sahibinin de koyunu kuzuladıY. Sonunda birinin vadi dolusu develeri, diğerinin vadi dolusu sığırları, ötekinin de vadi dolusu koyun sürüsü oldu. Daha sonra melek ala tenliye onun eski kıyafetine bürünerek geldi ve: Fakirim yoluma devam edecek imkanım kalmadı gitmek istediğim yere önce Allah, sonra senin yapacağın yardım sayesinde ulaşabilirim. Rengini ve cildini güzelleştiren sana malı veren Allah adına senden yolculuğumu tamamlayabileceğim bir deve istiyorum dedi. Adam: İyi amma hak sahipleri (isteyen fakirler) çoktur dedi. Melek de: Ben seni tanıyor gibiyim. Sen insanların kendisinden iğrendikleri, fakirken Allah’ın zengin ettiği alaca tenli değil misin? dedi. Adam da: Hayır, ben bu mala atadan ataya intikal ederek varis oldum dedi. Melek: Eğer yalan söylüyorsan Allah seni eski haline çevirsin dedi. Sonra Melek kel olan adamın eski kılığına girip onun yanına geldi, ona da ötekine söylediği gibi söyledi. Kel de alaca tenli gibi cevap verdi. Melek de ona: Yalan söylüyorsan Allah da seni eski haline çevirsin dedi. Melek körün eski kılığına girip onun yanına çıktı: Fakir ve yolcuyum, yola devam edecek imkanım kalmadı. Bu gün önce Allah’ın, sonra senin sayende yoluma devam edebileceğim, sana gözlerini veren Allah aşkına senden bir koyun istiyorum ki, onunla yoluma devam edebileyim. Bunun üzerine o eski kör adam: Ben gerçekten kördüm, Allah gözlerimi bana iade etti. Şu gördüğün mallardan istediğini al istediğini bırak Allah’a yemin ederim ki, Allah rızası için bugün alacağın hiç birşeyde sana zorluk çıkarmayacağım dedi. Melek: Malın senin olsun, bu sizin için bir imtihandı. Allah senden razı oldu, arkadaşlarına gazab etti cevabını vererek ayrılıp gitti.” (Buhârî, Enbiyâ 51; Müslim, Zühd 10)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه عن النبي ﷺ أنه ذكر أن ثلاثة من بني إسرائيل: أبرص وأقرع وأعمى، أراد الله أن يبتليهم، فبعث إليهم ملكا، فأتى الأبرص فقال: أي شيء أحب إليك؟ قال: لون حسن وجلد حسن ويذهب عني الذي قد قذرني الناس. فمسحه فذهب عنه قذره وأعطي لونا حسنا. قال: فأي المال أحب إليك؟ قال: الإبل - أو قال: البقر، شك الراوي - فأعطي ناقة عشراء. قال: بارك الله لك فيها. فأتى الأقرع فقال: أي شيء أحب إليك؟ قال: شعر حسن ويذهب عني هذا الذي قد قذرني الناس. فمسحه فذهب عنه وأعطي شعرا حسنا. قال: فأي المال أحب إليك؟ قال: البقر. فأعطي بقرة حاملا. قال: بارك الله لك فيها. فأتى الأعمى فقال: أي شيء أحب إليك؟ قال: أن يرد الله إلي بصري فأبصر به الناس. فمسحه فرد الله إليه بصره. قال: فأي المال أحب إليك؟ قال: الغنم. فأعطي شاة والدا. فأنتج هذان وولد هذا. فكان لهذا واد من الإبل ولهذا واد من البقر ولهذا واد من الغنم. ثم إنه أتى الأبرص في صورته وهيئته فقال: رجل مسكين قد انقطعت بي السبل في سفري فلا بلاغ لي اليوم إلا بالله ثم بك، أسألك بالذي أعطاك اللون الحسن والجلد الحسن والمال بعيرا أتبلغ به في سفري. فقال: الحقوق كثيرة. فقال: كأني أعرفك، ألم تكن أبرص يقذرك الناس فقيرا فأعطاك الله؟ فقال: إنما ورثت هذا المال كابرا عن كابر. فقال: إن كنت كاذبا فصيرك الله إلى ما كنت. فأتى الأقرع في صورته وهيئته فقال له مثل ما قال لهذا، فرد عليه مثل ما رد على هذا. فقال: إن كنت كاذبا فصيرك الله إلى ما كنت. فأتى الأعمى في صورته وهيئته فقال: رجل مسكين وابن سبيل انقطعت بي السبل في سفري أسألك بالله الذي رد عليك بصرك شاة أتبلغ بها في سفري. فقال: قد كنت أعمى فرد الله إلي بصري فخذ ما شئت ودع ما شئت، فوالله لا أجهدك اليوم بشيء أخذته لله عز وجل. فقال: أمسك مالك فإنما ابتليتم، فقد رضي الله عنك وسخط على صاحبيك.",
+		"sources": [ { "name": "Buhârî", "reference": "Enbiyâ 51" }, { "name": "Müslim", "reference": "Zühd 10" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 66,
+		"narrator": "Ebû Ya‘lâ Şeddâd ibn Evs (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي يعلى شداد بن أوس رضي الله عنه",
+		"hadith_text_turkish": "Ebû Ya‘lâ Şeddâd ibn Evs (Allah Ondan razı olsun)’den rivayet edildiğine göre Pey-gamber (sallallahu aleyhi vesellem) şöyle buyurdu: “Akıllı kişi nefsini hesaba çekerek, nefsine hâkim olup ölüm sonrası için çalışandır. Âciz ve zayıf kimse ise nefsini arzularının peşine takıp ta kurtuluşunu hiçbir iş yapmaksızın Allah beni bağışlar diye hayal kurarak Allah’tan bekleyen kimsedir.” (Tirmizî, Kıyâme 25)",
+		"hadith_text_arabic": "عن أبي يعلى شداد بن أوس رضي الله عنه عن النبي ﷺ قال: الكيس من دان نفسه، وعمل لما بعد الموت، والعاجز من أتبع نفسه هواها، وتمنى على الله.",
+		"sources": [ { "name": "Tirmizî", "reference": "Kıyâme 25" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 67,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den bildirildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Kendisine faydalı olmayan ve kendisini ilgilendirmeyen şeyleri terketmesi kişinin iyi ve güzel müslüman olmasındandır.” (Tirmizî, Zühd 11)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: من حسن إسلام المرء تركه ما لا يعنيه.",
+		"sources": [ { "name": "Tirmizî", "reference": "Zühd 11" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 68,
+		"narrator": "Ömer (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن عمر رضي الله عنه",
+		"hadith_text_turkish": "Ömer (Allah Ondan razı olsun)’den bize aktarıldığına göre Peygamber (sallallahu aleyhi vesellem) şöyle buyurdu: “Kişiye hanımını neden dövdüğü sorulmaz.” (Ebû Dâvûd, Nikah 42)",
+		"hadith_text_arabic": "عن عمر رضي الله عنه، عن النبي ﷺ قال: لا يسأل الرجل فيم ضرب امرأته.",
+		"sources": [ { "name": "Ebû Dâvûd", "reference": "Nikah 42" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 69,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun) şöyle demiştir: Bazı insanlar Rasûlullah (sallallahu aleyhi vesellem)’e: Ey Allah’ın Rasûlü insanların hayırlısı ve değerlisi kimdir? dediler. Peygamber (sallallahu aleyhi vesellem): “Allah’tan daima korkan (yolunu Allah ve kitabıyla bulmaya çalışan)lardır” buyurdu. Ey Allah’ın Rasûlü biz bunu sormuyoruz dediler. “O halde Allah’ın dostu İbrâhim’in oğlu Allah’ın nebisi İshak’ın oğlu Allah’ın nebisi Yakûb’un oğlu Allah’ın nebisi Yusuf’tur” buyurdu. Ey Allah’ın Rasûlü biz bunu da sormuyoruz dediler. Bunun üzerine Rasûlullah (sallallahu aleyhi vesellem): “O halde siz benden arap kabilelerini soruyorsunuz. Bilin ki cahiliye döneminde İslâm’dan önce onları salim’i iyi soy soplarıyla ölçüp değerlendirirdiniz, İslâm’dan sonra ise onların en hayırlısı İslâm’ı iyi yaşayan ve Allah’tan korkanlarıdır” buyurdu. (Buhârî, Enbiyâ 8; Müslim, Birr 45)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه قال: يا رسول الله، من أكرم الناس؟ قال: أتقاهم. فقالوا: ليس عن هذا نسألك. قال: فيوسف نبي الله بن نبي الله بن نبي الله بن خليل الله. قالوا: ليس عن هذا نسألك. قال: فعن معادن العرب تسألوني؟ خيارهم في الجاهلية خيارهم في الإسلام إذا فقهوا.",
+		"sources": [ { "name": "Buhârî", "reference": "Enbiyâ 8" }, { "name": "Müslim", "reference": "Birr 45" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 70,
+		"narrator": "Ebû Saîd el Hudrî (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي سعيد الخدري رضي الله عنه",
+		"hadith_text_turkish": "Ebû Saîd el Hudrî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Dünya tatlı, manzarası yeşil göz kamaştırıcı ve çekicidir. Allah onu başkalarından alıp size verecek ve nasıl davranacağınıza bakacaktır. Dünyadan ve kadınlardan sakınınız. Çünkü İsrailoğullarının içine düştükleri ilk fitne kadınlar yüzündendir.” (Müslim, Zikir 99)",
+		"hadith_text_arabic": "عن أبي سعيد الخدري رضي الله عنه عن النبي ﷺ قال: إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء، فإن أول فتنة بني إسرائيل كانت في النساء.",
+		"sources": [ { "name": "Müslim", "reference": "Zikir 99" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 71,
+		"narrator": "İbn Mes‘ûd (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن مسعود رضي الله عنه",
+		"hadith_text_turkish": "İbn Mes‘ûd (Allah Ondan razı olsun)’den bildirildiğine göre Peygamber (sallallahu aleyhi vesellem) şöyle dua ederdi: “Allah’ım senden hidayet, takvâ, iffet ve gönül zenginliği isterim.” (Müslim, Zikir 72)",
+		"hadith_text_arabic": "عن ابن مسعود رضي الله عنه أن النبي ﷺ كان يقول: اللهم إني أسألك الهدى، والتقى، والعفاف، والغنى.",
+		"sources": [ { "name": "Müslim", "reference": "Zikir 72" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 72,
+		"narrator": "Ebû Tarîf Adiyy ibn Hâtim et Tâî (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي طريف عدي بن حاتم الطائي رضي الله عنه",
+		"hadith_text_turkish": "Ebû Tarîf Adiyy ibn Hâtim et Tâî (Allah Ondan razı olsun) der ki; Rasûlullah (sallallahu aleyhi vesellem)’i şöyle işittim: “Bir kimse bir şeyi yapmak veya bırakmak üzere yemin eder, sonra da onun zıddını Allah’ın rızasına daha uygun görürse, o kimse yeminini bozarak takvâya uygun olanı yapsın.” (Müslim, Eymân 15)",
+		"hadith_text_arabic": "عن أبي طريف عدي بن حاتم الطائي رضي الله عنه قال: سمعت رسول الله ﷺ يقول: من حلف على يمين، ثم رأى أتقى لله منها فليأت التقوى.",
+		"sources": [ { "name": "Müslim", "reference": "Eymân 15" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 73,
+		"narrator": "Ebû Ümâme Sudayy ibn Aclân el Bâhilî (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي أمامة صدي بن عجلان الباهلي رضي الله عنه",
+		"hadith_text_turkish": "Ebû Ümâme Sudayy ibn Aclân el Bâhilî (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem)’i veda hutbesinde şöyle buyururken işittiğini söylemiştir: “Ey insanlar Allah’tan korkunuz (ona karşı sorumluluk bilincinde olunuz, yolunuzu O’nun kitabıyla bulmaya çalışınız), beş vakit namaza devamlı ve duyarlı olunuz, ramazan orucunu tutunuz, mallarınızın zekatını veriniz, sizden olan müslüman yöneticilere itaat ediniz ki; doğruca cennete giresiniz.” (Tirmizî, Cum’a 80)",
+		"hadith_text_arabic": "عن أبي أمامة صدي بن عجلان الباهلي رضي الله عنه قال: سمعت رسول الله ﷺ يخطب في حجة الوداع، فقال: اتقوا الله، وصلوا خمسكم، وصوموا شهركم، وأدوا زكاة أموالكم، وأطيعوا أمراءكم، تدخلوا جنة ربكم.",
+		"sources": [ { "name": "Tirmizî", "reference": "Cum’a 80" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 74,
+		"narrator": "Abdullah ibn Abbâs (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن عباس رضي الله عنه",
+		"hadith_text_turkish": "Abdullah ibn Abbâs (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle buyurdu: “Geçmiş ümmetler bana gösterildi. Peygamber gördüm yanında bir grup (sayıları on kişiyi geçmeyen insanlar) vardı, peygamber gördüm yanında bir iki kişi bulunuyordu ve peygamber gördüm yanında hiç kimse yoktu. Bu arada önüme büyük bir karaltı (büyük bir kalabalık) çıktı, onları kendi ümmetim sanmıştım. Bana bunlar Mûsâ’nın ümmetidir sen ufka bak dediler. Baktım çok büyük bir karaltı, diğer ufka bak dediler baktım yine çok büyük bir karaltı. İşte bunlar senin ümmetindir. İçlerinde hesapsız azapsız cennete girecek yetmişbin kişi vardır dediler.” Peygamberimiz (sallallahu aleyhi vesellem) kalkıp evine girdi. Oradakiler de hesapsız azapsız cennete gireceklerin kim olduğuna dair konuşmaya başladılar. Kimileri bunlar; Peygamber (sallallahu aleyhi vesellem)’in sebatında bulunanlar olsa gerekir dediler. Kimileri bunlar; İslâm geldikten sonra doğup şirke bulaşmamış kimselerdir dediler ve pek çok şeyler söylendi. Bu arada Rasûlullah (sallallahu aleyhi vesellem) bunların yanına çıktı ve: “Ne hakkında konuşuyordunuz?” dedi. Hesapsız azapsız cennete girecekler hakkında konuşuyorduk dediler. Bunun üzerine Peygamber (sallallahu aleyhi vesellem): “Onlar (şifanın Allahtan geldiğine inanıp) büyü yapmazlar ve yaptırmazlar, uğursuzluğa da inanmazlar ve onlar Rablerine güvenip dayanıralardır” buyurdu. Bu arada Ukkaşe ibn Mihsân ayağa kalkılarak: Ben de onlardan eylemesi için Allah’a dua et dedi. Peygamber (sallallahu aleyhi vesellem) de: “Sen onlardansın” buyurdu. Sonra başka bir sahabi daha kalktı: Ben de onlardan olmam için dua et dedi. Rasûlullah (sallallahu aleyhi vesellem): “Ukkaşe seni geçti” buyurdu. (Buhârî, tıb 1; Müslim, İman 374)",
+		"hadith_text_arabic": "عن ابن عباس رضي الله عنهما قال: عرضت علي الأمم، فرأيت النبي ومعه الرهط، والنبي ومعه الرجل والرجلان، والنبي ليس معه أحد، إذ رفع لي سواد عظيم، فظننت أنهم أمتي، فقيل لي: انظر إلى الأفق الآخر، فإذا سواد عظيم، فقيل لي: انظر إلى الأفق الآخر، فإذا سواد عظيم، فقيل لي: هذه أمتك، ومعهم سبعون ألفا يدخلون الجنة بغير حساب ولا عذاب. ثم نهض فدخل منزله، فخاض الناس في أولئك الذين يدخلون الجنة بغير حساب ولا عذاب. فقال بعضهم: فلعلهم الذين صحبوا رسول الله ﷺ، وقال بعضهم: فلعلهم الذين ولدوا في الإسلام فلم يشركوا بالله شيئا، وذكروا أشياء، فخرج عليهم رسول الله ﷺ فقال: ما الذي تخوضون فيه؟ فأخبروه، فقال: هم الذين لا يرقون ولا يسترقون ولا يتطيرون وعلى ربهم يتوكلون. فقام عكاشة بن محصن فقال: ادع الله أن يجعلني منهم، فقال: أنت منهم. ثم قام رجل آخر فقال: ادع الله أن يجعلني منهم، فقال: سبقك بها عكاشة.",
+		"sources": [ { "name": "Buhârî", "reference": "tıb 1" }, { "name": "Müslim", "reference": "İman 174" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 75,
+		"narrator": "Abdullah ibn Abbâs (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن ابن عباس رضي الله عنهما",
+		"hadith_text_turkish": "Abdullah ibn Abbâs (Allah Ondan razı olsun)’den rivayet edildiğine göre Rasûlullah (sallallahu aleyhi vesellem) şöyle dua ederdi: “Allah’ım sana teslim olup hükmüne razı oldum, sana inandım, sana dayanıp güvendim, yüzümü ve gönlümü sana çevirdim, senin yardımınla düşmanlara karşı savaştım. Allah’ım beni saptırmandan senin büyüklüğüne sığınırım ki; senden başka gerçek ilah yoktur. Ölmeyecek, yalnızca diri kalacak sensin. Cinler ve insanlar hep ölümlüdürler.” (Buhârî, teheccüd 1; Müslim, Zikir 67)",
+		"hadith_text_arabic": "عن ابن عباس رضي الله عنهما أن رسول الله ﷺ كان يقول: اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك أنبت، وبك خاصمت، اللهم أعوذ بعزتك، لا إله إلا أنت أن تضلني، أنت الحي القيوم الذي لا تموت، والجن والإنس يموتون.",
+		"sources": [ { "name": "Buhârî", "reference": "teheccüd 1" }, { "name": "Müslim", "reference": "Zikir 67" } ],
+		"language": "tr-ar"
+	}
+	,
+	{
+		"hadith_number": 76,
+		"narrator": "Abdullah ibn Abbâs (Allah Onlardan razı olsun)",
+		"narrator_arabic": "عن ابن عباس رضي الله عنهما",
+		"hadith_text_turkish": "Abdullah ibn Abbâs (Allah Onlardan razı olsun) şöyle demiştir: “Allah bize yeter, O ne güzel vekildir” sözünü İbrahim (aleyhi selam) ateşe atıldığında söylemiştir. Muhammed (sallallahu aleyhi vesellem) da bu sözü Müşrikler: “Bakın size karşı bir ordu toplanmış, onlardan korkun ve korunun” dediklerinde söylemiştir. Nitekim bu söz müslümanların imanını artırdı ve “Allah bize yeter, O ne güzel vekildir” demişlerdi. İbn-i Abbâs’ın değişik bir rivayeti şöyledir: İbrahim (aleyhi selam) ateşe atıldığı zaman son sözü “Allah bana yeter, O ne güzel vekildir” demek olmuştur. (Buhârî, tefsir 13)",
+		"hadith_text_arabic": "عن ابن عباس رضي الله عنهما قال: حسبنا الله ونعم الوكيل، قالها إبراهيم عليه السلام حين ألقي في النار، وقالها محمد ﷺ حين قالوا: إن الناس قد جمعوا لكم فاخشوهم فزادهم إيمانا وقالوا: حسبنا الله ونعم الوكيل. وفي رواية له عن ابن عباس رضي الله عنهما قال: كان آخر قول إبراهيم حين ألقي في النار: حسبنا الله ونعم الوكيل.",
+		"sources": [ { "name": "Buhârî", "reference": "tefsir 13" } ],
+		"language": "tr-ar"
+	},
+	{
+		"hadith_number": 77,
+		"narrator": "Ebû Hureyre (Allah Ondan razı olsun)",
+		"narrator_arabic": "عن أبي هريرة رضي الله عنه",
+		"hadith_text_turkish": "Ebû Hureyre (Allah Ondan razı olsun)’den nakledildiğine göre Peygamber (sallallahu aleyhi vesellem) şöyle buyurmuştur: “Cennete girecek bir takım insanlar var ki; onların kalpleri tevekkül ve Allah’a güvenmede kuşların kalpleri gibidir.” (Müslim, Cennet 27)",
+		"hadith_text_arabic": "عن أبي هريرة رضي الله عنه، عن النبي ﷺ قال: يدخل الجنة أقوام أفئدتهم مثل أفئدة الطير.",
+		"sources": [ { "name": "Müslim", "reference": "Cennet 27" } ],
 		"language": "tr-ar"
 	}
 ]

@@ -38,6 +38,7 @@ Bağlam:
 {context}
 """
 
+
     SYSTEM_PROMPT_AR = """أنت مساعد متخصص في علم الحديث.
 أجب على أسئلة المستخدم بناءً على المعلومات المقدمة في السياق.
 
@@ -173,6 +174,20 @@ Arapça Metin:
             return self.SYSTEM_PROMPT_AR.format(context=context)
         return self.SYSTEM_PROMPT_TR.format(context=context)
 
+    def ask_qwen(self, messages):
+        url = "http://100.69.85.126:11434/api/chat"
+        
+        data = {
+            "model": "qwen2.5:7b",  # veya "qwen2.5" 
+            "messages": messages,
+            "stream": False
+        }
+        
+        response = requests.post(url, json=data)
+        result = response.json()
+        
+        return result['message']['content']
+
     def generate_answer(
         self,
         query: str,
@@ -195,7 +210,7 @@ Arapça Metin:
             Dictionary with answer, sources, and metadata
         """
         language = language or self.default_language
-        model = model or OPENAI_DEFAULT_CHAT_MODEL
+        model = OPENAI_DEFAULT_CHAT_MODEL
 
         logger.info(f"RAG query: '{query}' | provider: {ai_provider} | model: {model} | language: {language}")
 
@@ -213,7 +228,7 @@ Arapça Metin:
         context = self._build_context(chunks)
         system_prompt = self._get_system_prompt(language, context)
         # logger.debug(f"Built context with {len(context)} chars")
-        # logger.info(chunks[0])
+        # logger.info(chunks[4])
 
         try:
             logger.info(f"Calling LLM: {ai_provider}/{model}")
@@ -223,6 +238,8 @@ Arapça Metin:
                 {"role": "user", "content": query}
             ]
             response = llm.invoke(messages)
+            
+            # answer = self.ask_qwen(messages)
             answer = response.content if hasattr(response, 'content') else str(response)
             logger.info(f"LLM response received: {len(answer)} chars")
             logger.info(f"Answer: {answer[:500]}...")
