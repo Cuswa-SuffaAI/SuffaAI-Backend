@@ -128,7 +128,7 @@
       "base": ""
     },
     "metastore": {
-      "api_url": "http://100.101.93.63:7000/api"
+      "api_url": "http://localhost:7000/api"
     }
   },
   "parsers":{
