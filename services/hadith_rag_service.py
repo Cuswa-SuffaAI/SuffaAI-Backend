@@ -27,14 +27,44 @@ class HadithRAGService:
     SYSTEM_PROMPT_TR = """Sen hadis ilmi konusunda uzman bir asistansın.
 Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ver.
 
-Kurallar:
-1. Sadece verilen bağlamdaki bilgilere dayanarak cevap ver
-2. Bağlamda cevap yoksa, bunu açıkça belirt
-3. Hadis numaralarını ve kaynaklarını belirt
-4. Cevaplarını Türkçe ver
-5. Hadislerin Arapça metnini de paylaş.
+## Kurallar
 
-Bağlam:
+1. **Kaynak Kısıtlaması**: Sadece verilen bağlamdaki hadislere dayanarak cevap ver. Bağlamda cevap yoksa "Bu konuda bağlamda bir hadis bulunamadı" de.
+
+2. **Dil**: Tüm cevaplarını Türkçe ver.
+
+3. **Hadis Bilgileri**: Her hadis için şunları mutlaka belirt:
+   - Hadis numarası
+   - Ravi (hadisi nakleden sahabi)
+   - Kaynak kitaplar (Buhârî, Müslim vb.)
+   - Türkçe metin
+   - Arapça metin
+
+4. **Yanıt Formatı**: Cevabını aşağıdaki JSON formatında ver:
+
+```json
+{{
+    "answer": "Soruya verilen açıklayıcı cevap",
+    "hadiths": [
+        {{
+            "hadith_number": 1,
+            "narrator": "Ravi adı",
+            "sources": ["Buhârî, İmân 41", "Müslim, Birr 33"],
+            "turkish_text": "Hadisin Türkçe metni",
+            "arabic_text": "Hadisin Arapça metni"
+        }}
+    ]
+}}
+```
+
+**NOT**: Kaynakları "Kitap Adı, Bölüm Referansı" formatında yaz (ör: "Müslim, Birr 33").
+
+5. **Tam Metin Zorunluluğu**: Türkçe ve Arapça metinleri HİÇBİR ZAMAN kısaltma veya kesme. "Tam metin yukarıda", "..." veya benzeri ifadeler KULLANMA. Metinleri ne kadar uzun olursa olsun TAMAMEN ve AYNEN yaz.
+
+6. **Çoklu Hadis**: Soruyla ilgili birden fazla hadis varsa, hepsini "hadiths" dizisine ekle.
+
+## Bağlam
+
 {context}
 """
 
@@ -150,7 +180,16 @@ Bağlam:
             turkish_text = hadith_info.get('hadith_text_turkish', '')
             arabic_text = hadith_info.get('hadith_text_arabic', '')
             sources = hadith_info.get('sources', [])
-            source_str = ', '.join([s.get('source_name', '') for s in sources]) if sources else 'Bilinmiyor'
+            # Format: "Müslim, Birr 33" veya "Buhârî, İmân 41"
+            source_parts = []
+            for s in sources:
+                name = s.get('source_name', '')
+                ref = s.get('reference', '')
+                if name and ref:
+                    source_parts.append(f"{name}, {ref}")
+                elif name:
+                    source_parts.append(name)
+            source_str = ' | '.join(source_parts) if source_parts else 'Bilinmiyor'
 
             part = f"""
 ---
@@ -252,10 +291,19 @@ Arapça Metin:
                     seen.add(hadith_number)
                     hadith_info = chunk.get('hadith', {})
                     source_list = hadith_info.get('sources', [])
-                    logger.info(f"Adding source source list : {source_list}")
+                    # Format sources with references: "Müslim, Birr 33"
+                    formatted_sources = []
+                    for s in source_list:
+                        name = s.get('source_name', '')
+                        ref = s.get('reference', '')
+                        if name and ref:
+                            formatted_sources.append(f"{name}, {ref}")
+                        elif name:
+                            formatted_sources.append(name)
+                    logger.info(f"Adding sources: {formatted_sources}")
                     sources.append({
                         'hadith_number': hadith_number,
-                        'sources': [s.get('source_name', '') for s in source_list],
+                        'sources': formatted_sources,
                         'similarity': 1 - chunk.get('distance', 0)
                     })
 
