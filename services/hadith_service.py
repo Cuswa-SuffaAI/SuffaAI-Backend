@@ -91,29 +91,62 @@ class HadithLoader:
 
         return chunks
 
-    def _generate_chunk_embeddings(self, text: str, hadith_number: int, language: str) -> list[dict]:
+    def _generate_embedding(self, text: str) -> list[float]:
+        """Generate embedding for a single text."""
+        model = self._get_embedding_model()
+        return model.embed_query(text)
+
+    def _generate_embedding_text_chunk(self, hadith: dict) -> dict | None:
         """
-        Generate embeddings for each chunk of text.
+        Generate embedding for the hadith's embedding_text field.
 
         Args:
-            text: Input text
-            hadith_number: Hadith number for reference
-            language: 'turkish' or 'arabic'
+            hadith: Hadith dictionary with embedding_text field
 
         Returns:
-            List of chunk embedding dictionaries ready for API insertion
+            Chunk embedding dictionary or None if no embedding_text
         """
-        model = self._get_embedding_model()
-        chunks = self._split_text_by_tokens(text)
+        embedding_text = hadith.get('embedding_text', '')
+        hadith_number = hadith.get('hadith_number')
+
+        if not embedding_text or not hadith_number:
+            return None
+
+        embedding = self._generate_embedding(embedding_text)
+        return {
+            'hadith_number': hadith_number,
+            'chunk_type': 'embedding_text',
+            'chunk_index': 0,
+            'chunk_text': embedding_text,
+            'embedding': embedding
+        }
+
+    def _generate_question_chunks(self, hadith: dict) -> list[dict]:
+        """
+        Generate embeddings for each potential question.
+
+        Args:
+            hadith: Hadith dictionary with potential_questions field
+
+        Returns:
+            List of chunk embedding dictionaries
+        """
+        questions = hadith.get('potential_questions', [])
+        hadith_number = hadith.get('hadith_number')
+
+        if not questions or not hadith_number:
+            return []
 
         chunk_embeddings = []
-        for idx, chunk_text in enumerate(chunks):
-            embedding = model.embed_query(chunk_text)
+        for idx, question in enumerate(questions):
+            if not question:
+                continue
+            embedding = self._generate_embedding(question)
             chunk_embeddings.append({
                 'hadith_number': hadith_number,
+                'chunk_type': 'potential_question',
                 'chunk_index': idx,
-                'chunk_text': chunk_text,
-                'language': language,
+                'chunk_text': question,
                 'embedding': embedding
             })
 
@@ -149,11 +182,14 @@ class HadithLoader:
 
     def generate_chunk_embeddings(self, hadiths_data: list[dict]) -> list[dict]:
         """
-        Generate chunk embeddings for hadith texts.
-        Each text is split into overlapping chunks, and each chunk gets its own embedding.
+        Generate chunk embeddings for hadith embedding_text and potential_questions.
+
+        For each hadith:
+        - 1 chunk for embedding_text (summary for semantic search)
+        - Multiple chunks for potential_questions (8-12 questions per hadith)
 
         Args:
-            hadiths_data: List of hadith dictionaries
+            hadiths_data: List of hadith dictionaries with embedding_text and potential_questions
 
         Returns:
             List of chunk embedding dictionaries ready for API insertion
@@ -161,25 +197,14 @@ class HadithLoader:
         all_chunks = []
 
         for hadith in hadiths_data:
-            hadith_number = hadith.get('hadith_number')
-            turkish_text = hadith.get('hadith_text_turkish', '')
-            arabic_text = hadith.get('hadith_text_arabic', '')
+            # Generate embedding_text chunk
+            embedding_text_chunk = self._generate_embedding_text_chunk(hadith)
+            if embedding_text_chunk:
+                all_chunks.append(embedding_text_chunk)
 
-            if turkish_text:
-                turkish_chunks = self._generate_chunk_embeddings(
-                    text=turkish_text,
-                    hadith_number=hadith_number,
-                    language='turkish'
-                )
-                all_chunks.extend(turkish_chunks)
-
-            if arabic_text:
-                arabic_chunks = self._generate_chunk_embeddings(
-                    text=arabic_text,
-                    hadith_number=hadith_number,
-                    language='arabic'
-                )
-                all_chunks.extend(arabic_chunks)
+            # Generate potential_question chunks
+            question_chunks = self._generate_question_chunks(hadith)
+            all_chunks.extend(question_chunks)
 
         return all_chunks
 

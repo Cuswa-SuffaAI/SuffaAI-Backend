@@ -3,17 +3,25 @@ import logging
 import traceback
 from flask import Blueprint, jsonify, request
 from services.hadith_service import HadithLoader
+from services.siyer_service import SiyerLoader
 from config import METASTORE_API_URL
 
 logger = logging.getLogger(__name__)
 
 hadith_routes = Blueprint('hadith_routes', __name__)
 
-# Default path for metadata.json
-DEFAULT_METADATA_PATH = os.path.join(
+# Default paths for metadata files
+
+DEFAULT_HADITH_METADATA_PATH = os.path.join(
     os.path.dirname(os.path.dirname(__file__)),
     'docs',
-    'metadata.json'
+    'hadis_metadata.json'
+)
+
+DEFAULT_SIYER_METADATA_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    'docs',
+    'siyer_metadata.json'
 )
 
 
@@ -22,80 +30,133 @@ def get_hadith_loader() -> HadithLoader:
     return HadithLoader(metastore_base_url=METASTORE_API_URL)
 
 
-@hadith_routes.route('/api/hadiths/load', methods=['POST'])
-def load_hadiths():
+def get_siyer_loader() -> SiyerLoader:
+    """Get SiyerLoader instance with configured metastore URL."""
+    return SiyerLoader(metastore_base_url=METASTORE_API_URL)
+
+
+@hadith_routes.route('/api/data/load', methods=['POST'])
+def load_all_data():
     """
-    Load hadiths from metadata.json and sync with metastore.
-    Generates chunk embeddings for each hadith text (Turkish and Arabic).
+    Load both hadith and siyer metadata and sync with metastore.
+    Generates chunk embeddings for both datasets.
 
     Optional request body:
     {
-        "file_path": "/custom/path/to/metadata.json",  # optional
-        "generate_embeddings": true                     # optional, default true
+        "hadith_file_path": "/custom/path/to/hadis_metadata.json",   # optional
+        "siyer_file_path": "/custom/path/to/siyer_metadata.json",    # optional
+        "generate_embeddings": true                                   # optional, default true
     }
 
     Returns:
-        JSON response with hadiths created and chunk_embeddings created
+        JSON response with results for both hadith and siyer operations
     """
     data = request.get_json() or {}
-    file_path = data.get('file_path', DEFAULT_METADATA_PATH)
+    hadith_file = data.get('hadith_file_path', DEFAULT_HADITH_METADATA_PATH)
+    siyer_file = data.get('siyer_file_path', DEFAULT_SIYER_METADATA_PATH)
     generate_embeddings = data.get('generate_embeddings', True)
 
-    if not os.path.exists(file_path):
-        return jsonify({
-            'error': f'File not found: {file_path}'
-        }), 404
+    result = {
+        'hadith': None,
+        'siyer': None,
+        'errors': []
+    }
 
-    try:
-        loader = get_hadith_loader()
-        result = loader.load_and_sync(
-            file_path=file_path,
-            generate_embeddings=generate_embeddings
-        )
+    # --- Hadith ---
+    if os.path.exists(hadith_file):
+        try:
+            logger.info(f"Loading hadiths from {hadith_file}")
+            hadith_loader = get_hadith_loader()
+            hadith_result = hadith_loader.load_and_sync(
+                file_path=hadith_file,
+                generate_embeddings=generate_embeddings
+            )
+            result['hadith'] = hadith_result
+            if hadith_result.get('errors'):
+                result['errors'].extend(hadith_result['errors'])
+            logger.info(f"Hadith load completed: {hadith_result}")
+        except Exception as e:
+            logger.error(f"Error loading hadiths: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Hadith load failed: {str(e)}")
+    else:
+        result['errors'].append(f"Hadith file not found: {hadith_file}")
 
-        if result['errors']:
-            return jsonify(result), 207  # Multi-Status
+    # --- Siyer ---
+    if os.path.exists(siyer_file):
+        try:
+            logger.info(f"Loading siyer sections from {siyer_file}")
+            siyer_loader = get_siyer_loader()
+            siyer_result = siyer_loader.load_and_sync(
+                file_path=siyer_file,
+                generate_embeddings=generate_embeddings
+            )
+            result['siyer'] = siyer_result
+            if siyer_result.get('errors'):
+                result['errors'].extend(siyer_result['errors'])
+            logger.info(f"Siyer load completed: {siyer_result}")
+        except Exception as e:
+            logger.error(f"Error loading siyer: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Siyer load failed: {str(e)}")
+    else:
+        result['errors'].append(f"Siyer file not found: {siyer_file}")
 
-        return jsonify(result), 201
-
-    except Exception as e:
-        logger.error(f"Error in load_hadiths: {e}")
-        logger.error(traceback.format_exc())
-        return jsonify({
-            'error': str(e)
-        }), 500
+    if result['errors']:
+        return jsonify(result), 207  # Multi-Status
+    return jsonify(result), 201
 
 
-@hadith_routes.route('/api/hadiths/load-embeddings', methods=['POST'])
-def load_embeddings_only():
+@hadith_routes.route('/api/data/load-embeddings', methods=['POST'])
+def load_all_embeddings():
     """
-    Generate and load chunk embeddings for existing hadiths.
-    Each hadith text is split into overlapping chunks, each chunk gets its own embedding.
+    Generate and load chunk embeddings for existing hadiths and siyer sections.
 
     Optional request body:
     {
-        "file_path": "/custom/path/to/metadata.json"  # optional
+        "hadith_file_path": "/custom/path/to/hadis_metadata.json",   # optional
+        "siyer_file_path": "/custom/path/to/siyer_metadata.json"     # optional
     }
 
     Returns:
-        JSON response with chunks_created count
+        JSON response with chunk embedding results for both datasets
     """
     data = request.get_json() or {}
-    file_path = data.get('file_path', DEFAULT_METADATA_PATH)
+    hadith_file = data.get('hadith_file_path', DEFAULT_HADITH_METADATA_PATH)
+    siyer_file = data.get('siyer_file_path', DEFAULT_SIYER_METADATA_PATH)
 
-    if not os.path.exists(file_path):
-        return jsonify({
-            'error': f'File not found: {file_path}'
-        }), 404
+    result = {
+        'hadith': None,
+        'siyer': None,
+        'errors': []
+    }
 
-    try:
-        loader = get_hadith_loader()
-        result = loader.sync_embeddings_only(file_path=file_path)
-        return jsonify(result), 201
+    # --- Hadith embeddings ---
+    if os.path.exists(hadith_file):
+        try:
+            logger.info(f"Generating hadith embeddings from {hadith_file}")
+            hadith_loader = get_hadith_loader()
+            result['hadith'] = hadith_loader.sync_embeddings_only(file_path=hadith_file)
+        except Exception as e:
+            logger.error(f"Error generating hadith embeddings: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Hadith embeddings failed: {str(e)}")
+    else:
+        result['errors'].append(f"Hadith file not found: {hadith_file}")
 
-    except Exception as e:
-        logger.error(f"Error in load_embeddings_only: {e}")
-        logger.error(traceback.format_exc())
-        return jsonify({
-            'error': str(e)
-        }), 500
+    # --- Siyer embeddings ---
+    if os.path.exists(siyer_file):
+        try:
+            logger.info(f"Generating siyer embeddings from {siyer_file}")
+            siyer_loader = get_siyer_loader()
+            result['siyer'] = siyer_loader.sync_embeddings_only(file_path=siyer_file)
+        except Exception as e:
+            logger.error(f"Error generating siyer embeddings: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Siyer embeddings failed: {str(e)}")
+    else:
+        result['errors'].append(f"Siyer file not found: {siyer_file}")
+
+    if result['errors']:
+        return jsonify(result), 207
+    return jsonify(result), 201

@@ -1,6 +1,6 @@
 services:
   backend:
-    image: suffaai/backend:latest
+    image: suffaai/backend:cuda
     container_name: suffaai-backend
     restart: always
     environment:

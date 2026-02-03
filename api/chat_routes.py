@@ -12,6 +12,7 @@ import requests
 from ai.tools.openapi_to_tools import openapi_to_tools
 from ai.utils.multiretriever import MultiRetriever
 from services.hadith_rag_service import HadithRAGService
+from services.siyer_rag_service import SiyerRAGService
 
 from config import OPENAI_DEFAULT_CHAT_MODEL, TOOLS, API_URL, TOOLS_2, API_LAYER_SERVER_URL
 
@@ -26,8 +27,9 @@ if len(_tools) > 128:
     logger.warning("Tool list too long (%d), truncating to 128 for OpenAI API.", len(_tools))
     _tools = _tools[:128]
 
-# Initialize Hadith RAG service
+# Initialize RAG services
 _hadith_rag_service = None
+_siyer_rag_service = None
 
 def get_hadith_rag_service():
     """Lazy load Hadith RAG service."""
@@ -35,6 +37,13 @@ def get_hadith_rag_service():
     if _hadith_rag_service is None:
         _hadith_rag_service = HadithRAGService()
     return _hadith_rag_service
+
+def get_siyer_rag_service():
+    """Lazy load Siyer RAG service."""
+    global _siyer_rag_service
+    if _siyer_rag_service is None:
+        _siyer_rag_service = SiyerRAGService()
+    return _siyer_rag_service
 
 
 @chat_routes.route('/api/chat', methods=['POST'])
@@ -46,21 +55,29 @@ def chat():
     model = data.get('model', OPENAI_DEFAULT_CHAT_MODEL)
     agent_id = data.get('agent_id', 'D1')
     language = data.get('language', 'turkish')
+    source = data.get('source', 'hadith')
 
     if not query:
         return jsonify({'error': 'No message provided'}), 400
 
-    logger.info(f"Query: {query}, AI Provider: {ai_provider}, Model: {model}, Language: {language}")
+    logger.info(f"Query: {query}, AI Provider: {ai_provider}, Model: {model}, Language: {language}, Source: {source}")
 
-    # Hadith RAG Agent
+    # RAG Agent
     if agent_id == 'D1':
-        rag_service = get_hadith_rag_service()
-        result = rag_service.generate_answer(
-            query=query,
-            ai_provider="openai",
-            model=ai_provider,
-            language=language
-        )
+        if source == 'siyer':
+            rag_service = get_siyer_rag_service()
+            result = rag_service.generate_answer(
+                query=query,
+                ai_provider="openai",
+            )
+        else:
+            rag_service = get_hadith_rag_service()
+            result = rag_service.generate_answer(
+                query=query,
+                ai_provider="openai",
+                model=ai_provider,
+                language=language
+            )
         return jsonify(result)
 
     # Legacy agents (commented out for reference)

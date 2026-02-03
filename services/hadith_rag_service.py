@@ -5,6 +5,7 @@ This service provides semantic search and answer generation capabilities
 for hadith-related questions using chunk embeddings stored in the Metastore.
 """
 
+import json
 import requests
 import logging
 from typing import Optional
@@ -14,6 +15,51 @@ from ai.utils.llm_provider_selector import LLMProviderSelector
 from config import METASTORE_API_URL, OPENAI_DEFAULT_CHAT_MODEL
 
 logger = logging.getLogger(__name__)
+
+
+QUERY_EXPANSION_PROMPT = """Sen bir sorgu genişletme ve analiz asistanısın. Kullanıcının sorusunu analiz edip aşağıdaki JSON formatında zenginleştirilmiş metadata oluştur.
+
+## Görevin
+1. Orijinal sorguyu koru
+2. Sorguyu semantik arama için optimize edilmiş hale getir (query)
+3. Soruyu farklı açılardan soran varyasyonlar oluştur (expanded_queries)
+4. Anahtar kelimelerin eş anlamlılarını bul (synonyms)
+5. Birincil ve ikincil anahtar kelimeleri belirle (keywords)
+
+## Kurallar
+- Tüm metinler Türkçe olmalı
+- Dini terimler için hem günlük dil hem de İslami terminoloji kullan
+- Arapça kökenli kelimelerin Türkçe karşılıklarını da ekle
+- JSON formatında SADECE JSON döndür, başka açıklama yazma
+
+## Örnek Çıktı
+```json
+{
+  "original_query": "Tevbe hakkında din ne diyor?",
+  "query": "Tevbe nedir nasıl yapılır şartları Allah kabul eder mi günahtan dönüş pişmanlık",
+  "expanded_queries": [
+    "Tevbe nedir?",
+    "Tevbe nasıl yapılır?",
+    "Tevbenin şartları nelerdir?",
+    "Allah tevbeyi kabul eder mi?",
+    "Tevbe ile ilgili hadisler",
+    "Günahtan dönüş",
+    "İstiğfar nasıl yapılır?",
+    "Tövbe eden kişi affedilir mi?"
+  ],
+  "synonyms": {
+    "tevbe": ["tövbe", "istiğfar", "pişmanlık", "günahtan dönüş", "af dileme", "bağışlanma"],
+    "din": ["İslam", "Kuran", "hadis", "Peygamber"]
+  },
+  "keywords": {
+    "primary": ["tevbe", "tövbe", "istiğfar"],
+    "secondary": ["günah", "af", "mağfiret", "bağışlanma", "pişmanlık", "dönüş"]
+  }
+}
+```
+
+Şimdi aşağıdaki sorguyu analiz et:
+"""
 
 
 class HadithRAGService:
@@ -112,75 +158,152 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
         model = self._get_embedding_model()
         return model.embed_query(query)
 
+    def _preprocess_query(self, query: str, ai_provider: str = 'openai') -> dict:
+        """
+        Preprocess query using GPT to expand and enrich it.
+
+        Args:
+            query: Original user query
+            ai_provider: LLM provider to use
+
+        Returns:
+            Dictionary with query metadata including expanded queries,
+            synonyms, and keywords
+        """
+        default_result = {
+            'original_query': query,
+            'query': query,
+            'expanded_queries': [],
+            'synonyms': {},
+            'keywords': {'primary': [], 'secondary': []}
+        }
+
+        try:
+            llm = LLMProviderSelector.get_llm(ai_provider, OPENAI_DEFAULT_CHAT_MODEL)
+            messages = [
+                {"role": "system", "content": QUERY_EXPANSION_PROMPT},
+                {"role": "user", "content": query}
+            ]
+            response = llm.invoke(messages)
+            content = response.content if hasattr(response, 'content') else str(response)
+
+            # Parse JSON from response
+            content = content.strip()
+            if content.startswith('```json'):
+                content = content[7:]
+            if content.startswith('```'):
+                content = content[3:]
+            if content.endswith('```'):
+                content = content[:-3]
+            content = content.strip()
+
+            result = json.loads(content)
+            logger.info(f"Query preprocessed: '{query}' -> '{result.get('query', query)}'")
+            logger.debug(f"Expanded queries: {result.get('expanded_queries', [])}")
+            return result
+
+        except json.JSONDecodeError as e:
+            logger.warning(f"Failed to parse query expansion JSON: {e}")
+            return default_result
+        except Exception as e:
+            logger.error(f"Query preprocessing failed: {e}")
+            return default_result
+
     def search_similar_chunks(
         self,
         query: str,
         language: Optional[str] = None,
-        limit: Optional[int] = None
-    ) -> list[dict]:
+        limit: Optional[int] = None,
+        preprocess: bool = False,
+        ai_provider: str = 'openai',
+        embedding_text_weight: float = 0.4,
+        question_weight: float = 0.6
+    ) -> tuple[list[dict], Optional[dict]]:
         """
-        Search for similar hadith chunks using semantic search.
+        Search for similar hadith chunks using combined semantic search.
+
+        Searches both embedding_text and potential_questions, then combines
+        scores with configurable weights to find the best matching hadiths.
 
         Args:
             query: User query text
             language: Language to search in ('turkish' or 'arabic')
             limit: Maximum number of results
+            preprocess: Whether to preprocess query with GPT
+            ai_provider: LLM provider for preprocessing
+            embedding_text_weight: Weight for embedding_text similarity (default 0.4)
+            question_weight: Weight for potential_question similarity (default 0.6)
 
         Returns:
-            List of similar chunks with hadith details
+            Tuple of (list of similar hadiths with combined scores, query metadata if preprocessed)
         """
         language = language or self.default_language
         limit = limit or self.top_k
 
-        query_embedding = self._generate_query_embedding(query)
+        query_metadata = None
+        search_query = query
 
-        url = f"{self.metastore_url}/hadith-chunk-embeddings/search_similar/"
+        if preprocess:
+            query_metadata = self._preprocess_query(query, ai_provider)
+            search_query = query_metadata.get('query', query)
+            logger.info(f"Using preprocessed query for embedding: '{search_query}'")
+
+        query_embedding = self._generate_query_embedding(search_query)
+
+        url = f"{self.metastore_url}/hadith-chunk-embeddings/search_combined/"
         payload = {
             'embedding': query_embedding,
-            'language': language,
-            'limit': limit
+            'limit': limit,
+            'embedding_text_weight': embedding_text_weight,
+            'question_weight': question_weight
         }
 
         try:
             response = requests.post(url, json=payload)
             response.raise_for_status()
             data = response.json()
-            return data.get('results', [])
+            logger.info(f"Combined search weights: embedding_text={embedding_text_weight}, question={question_weight}")
+            return data.get('results', []), query_metadata
         except requests.RequestException as e:
             logger.error(f"Failed to search similar chunks: {e}")
-            return []
+            return [], query_metadata
 
-    def _build_context(self, chunks: list[dict]) -> str:
+    def _build_context(self, results: list[dict]) -> str:
         """
-        Build context string from retrieved chunks.
+        Build context string from retrieved search results.
 
         Args:
-            chunks: List of chunk results from search
+            results: List of hadith results from combined search
 
         Returns:
             Formatted context string
         """
-        if not chunks:
+        if not results:
             return "Bağlam bulunamadı."
 
         context_parts = []
         seen_hadiths = set()
 
-        for chunk in chunks:
-            hadith_number = chunk.get('hadith_number')
+        for result in results:
+            hadith_number = result.get('hadith_number')
 
             if hadith_number in seen_hadiths:
                 continue
             seen_hadiths.add(hadith_number)
 
-            hadith_info = chunk.get('hadith', {})
-            chunk_text = chunk.get('chunk_text', '')
-            similarity = 1 - chunk.get('distance', 0)
+            # Combined search returns hadith info directly in result
+            scores = result.get('scores', {})
+            combined_score = scores.get('combined', 0)
+            embedding_similarity = scores.get('embedding_text_similarity', 0)
+            question_similarity = scores.get('best_question_similarity', 0)
 
-            turkish_text = hadith_info.get('hadith_text_turkish', '')
-            arabic_text = hadith_info.get('hadith_text_arabic', '')
-            sources = hadith_info.get('sources', [])
-            # Format: "Müslim, Birr 33" veya "Buhârî, İmân 41"
+            turkish_text = result.get('hadith_text_turkish', '')
+            arabic_text = result.get('hadith_text_arabic', '')
+            narrator = result.get('narrator', '')
+            sources = result.get('sources', [])
+            matching_questions = result.get('matching_questions', [])
+
+            # Format sources: "Müslim, Birr 33" veya "Buhârî, İmân 41"
             source_parts = []
             for s in sources:
                 name = s.get('source_name', '')
@@ -191,11 +314,18 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
                     source_parts.append(name)
             source_str = ' | '.join(source_parts) if source_parts else 'Bilinmiyor'
 
+            # Format matching questions
+            questions_str = ''
+            if matching_questions:
+                q_list = [f"  - {q['question']} ({q['similarity']:.0%})" for q in matching_questions[:3]]
+                questions_str = f"\nEşleşen Sorular:\n" + '\n'.join(q_list)
+
             part = f"""
 ---
 Hadis No: {hadith_number}
+Ravi: {narrator}
 Kaynak: {source_str}
-Benzerlik: {similarity:.2%}
+Skor: {combined_score:.2%} (metin: {embedding_similarity:.0%}, soru: {question_similarity:.0%}){questions_str}
 
 Türkçe Metin:
 {turkish_text}
@@ -233,7 +363,8 @@ Arapça Metin:
         ai_provider: str = 'openai',
         model: Optional[str] = None,
         language: Optional[str] = None,
-        limit: Optional[int] = None
+        limit: Optional[int] = None,
+        preprocess_query: bool = True
     ) -> dict:
         """
         Generate an answer for the query using RAG.
@@ -244,6 +375,7 @@ Arapça Metin:
             model: Specific model to use (defaults to config default)
             language: Language for search and response
             limit: Number of chunks to retrieve
+            preprocess_query: Whether to preprocess query with GPT for better search
 
         Returns:
             Dictionary with answer, sources, and metadata
@@ -251,9 +383,13 @@ Arapça Metin:
         language = language or self.default_language
         model = OPENAI_DEFAULT_CHAT_MODEL
 
-        logger.info(f"RAG query: '{query}' | provider: {ai_provider} | model: {model} | language: {language}")
+        logger.info(f"RAG query: '{query}' | provider: {ai_provider} | model: {model} | language: {language} | preprocess: {preprocess_query}")
 
-        chunks = self.search_similar_chunks(query, language, limit)
+        chunks, query_metadata = self.search_similar_chunks(
+            query, language, limit,
+            preprocess=preprocess_query,
+            ai_provider=ai_provider
+        )
         logger.info(f"Found {len(chunks)} similar chunks")
 
         if not chunks:
@@ -267,7 +403,7 @@ Arapça Metin:
         context = self._build_context(chunks)
         system_prompt = self._get_system_prompt(language, context)
         # logger.debug(f"Built context with {len(context)} chars")
-        # logger.info(chunks[4])
+        logger.info(chunks[0])
 
         try:
             logger.info(f"Calling LLM: {ai_provider}/{model}")
@@ -285,12 +421,14 @@ Arapça Metin:
 
             sources = []
             seen = set()
-            for chunk in chunks:
-                hadith_number = chunk.get('hadith_number')
+            for result in chunks:
+                hadith_number = result.get('hadith_number')
                 if hadith_number not in seen:
                     seen.add(hadith_number)
-                    hadith_info = chunk.get('hadith', {})
-                    source_list = hadith_info.get('sources', [])
+                    # Combined search returns sources directly in result
+                    source_list = result.get('sources', [])
+                    scores = result.get('scores', {})
+
                     # Format sources with references: "Müslim, Birr 33"
                     formatted_sources = []
                     for s in source_list:
@@ -300,16 +438,23 @@ Arapça Metin:
                             formatted_sources.append(f"{name}, {ref}")
                         elif name:
                             formatted_sources.append(name)
+
                     logger.info(f"Adding sources: {formatted_sources}")
                     sources.append({
                         'hadith_number': hadith_number,
                         'sources': formatted_sources,
-                        'similarity': 1 - chunk.get('distance', 0)
+                        'scores': {
+                            'combined': scores.get('combined', 0),
+                            'embedding_text': scores.get('embedding_text_similarity', 0),
+                            'question': scores.get('best_question_similarity', 0)
+                        },
+                        'matching_questions': result.get('matching_questions', [])
                     })
 
             result = {
                 'response': answer,
                 'sources': sources,
+                'query_metadata': query_metadata,
             }
             logger.info(f"RAG completed successfully | sources: {len(sources)}")
             return result
