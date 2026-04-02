@@ -4,6 +4,7 @@ import traceback
 from flask import Blueprint, jsonify, request
 from services.hadith_service import HadithLoader
 from services.siyer_service import SiyerLoader
+from services.fetva_service import FetvaLoader
 from config import METASTORE_API_URL
 
 logger = logging.getLogger(__name__)
@@ -24,6 +25,12 @@ DEFAULT_SIYER_METADATA_PATH = os.path.join(
     'siyer_metadata.json'
 )
 
+DEFAULT_FETVA_METADATA_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    'docs',
+    'fetva_metadata.json'
+)
+
 
 def get_hadith_loader() -> HadithLoader:
     """Get HadithLoader instance with configured metastore URL."""
@@ -33,6 +40,11 @@ def get_hadith_loader() -> HadithLoader:
 def get_siyer_loader() -> SiyerLoader:
     """Get SiyerLoader instance with configured metastore URL."""
     return SiyerLoader(metastore_base_url=METASTORE_API_URL)
+
+
+def get_fetva_loader() -> FetvaLoader:
+    """Get FetvaLoader instance with configured metastore URL."""
+    return FetvaLoader(metastore_base_url=METASTORE_API_URL)
 
 
 @hadith_routes.route('/api/data/load', methods=['POST'])
@@ -54,11 +66,13 @@ def load_all_data():
     data = request.get_json() or {}
     hadith_file = data.get('hadith_file_path', DEFAULT_HADITH_METADATA_PATH)
     siyer_file = data.get('siyer_file_path', DEFAULT_SIYER_METADATA_PATH)
+    fetva_file = data.get('fetva_file_path', DEFAULT_FETVA_METADATA_PATH)
     generate_embeddings = data.get('generate_embeddings', True)
 
     result = {
         'hadith': None,
         'siyer': None,
+        'fetva': None,
         'errors': []
     }
 
@@ -101,6 +115,26 @@ def load_all_data():
             result['errors'].append(f"Siyer load failed: {str(e)}")
     else:
         result['errors'].append(f"Siyer file not found: {siyer_file}")
+
+    # --- Fetva ---
+    if os.path.exists(fetva_file):
+        try:
+            logger.info(f"Loading fetva questions from {fetva_file}")
+            fetva_loader = get_fetva_loader()
+            fetva_result = fetva_loader.load_and_sync(
+                file_path=fetva_file,
+                generate_embeddings=generate_embeddings
+            )
+            result['fetva'] = fetva_result
+            if fetva_result.get('errors'):
+                result['errors'].extend(fetva_result['errors'])
+            logger.info(f"Fetva load completed: {fetva_result}")
+        except Exception as e:
+            logger.error(f"Error loading fetva: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Fetva load failed: {str(e)}")
+    else:
+        result['errors'].append(f"Fetva file not found: {fetva_file}")
 
     if result['errors']:
         return jsonify(result), 207  # Multi-Status

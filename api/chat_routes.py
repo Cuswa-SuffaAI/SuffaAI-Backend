@@ -13,6 +13,7 @@ from ai.tools.openapi_to_tools import openapi_to_tools
 from ai.utils.multiretriever import MultiRetriever
 from services.hadith_rag_service import HadithRAGService
 from services.siyer_rag_service import SiyerRAGService
+from services.fetva_rag_service import FetvaRAGService
 
 from config import OPENAI_DEFAULT_CHAT_MODEL, TOOLS, API_URL, TOOLS_2, API_LAYER_SERVER_URL
 
@@ -30,6 +31,7 @@ if len(_tools) > 128:
 # Initialize RAG services
 _hadith_rag_service = None
 _siyer_rag_service = None
+_fetva_rag_service = None
 
 def get_hadith_rag_service():
     """Lazy load Hadith RAG service."""
@@ -44,6 +46,241 @@ def get_siyer_rag_service():
     if _siyer_rag_service is None:
         _siyer_rag_service = SiyerRAGService()
     return _siyer_rag_service
+
+def get_fetva_rag_service():
+    """Lazy load Fetva RAG service."""
+    global _fetva_rag_service
+    if _fetva_rag_service is None:
+        _fetva_rag_service = FetvaRAGService()
+    return _fetva_rag_service
+
+
+def _sse(event_name, payload):
+    """Format a Server-Sent Events frame."""
+    return f"event: {event_name}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+
+def _chunk_to_text(chunk):
+    """Extract text safely from LangChain streaming chunks."""
+    content = getattr(chunk, 'content', '')
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict):
+                text = item.get('text')
+                if isinstance(text, str):
+                    parts.append(text)
+        return ''.join(parts)
+    return ''
+
+
+def _build_sources_from_chunks(source, chunks):
+    """Build source metadata in the same shape as existing non-stream endpoint."""
+    sources = []
+    seen = set()
+
+    if source == 'siyer':
+        for result in chunks:
+            section_id = result.get('section_id')
+            if not section_id or section_id in seen:
+                continue
+            seen.add(section_id)
+            scores = result.get('scores', {})
+            sources.append({
+                'section_id': section_id,
+                'main_theme': result.get('main_theme', ''),
+                'pages': result.get('pages', []),
+                'volume': result.get('volume', []),
+                'summary_short': result.get('summary_short', ''),
+                'scores': {
+                    'combined': scores.get('combined', 0),
+                    'summary': scores.get('summary_similarity', 0),
+                    'question': scores.get('best_question_similarity', 0),
+                },
+                'matching_questions': result.get('matching_questions', [])
+            })
+        return sources
+
+    for result in chunks:
+        hadith_number = result.get('hadith_number')
+        if not hadith_number or hadith_number in seen:
+            continue
+        seen.add(hadith_number)
+        source_list = result.get('sources', [])
+        scores = result.get('scores', {})
+
+        formatted_sources = []
+        for s in source_list:
+            name = s.get('source_name', '')
+            ref = s.get('reference', '')
+            if name and ref:
+                formatted_sources.append(f"{name}, {ref}")
+            elif name:
+                formatted_sources.append(name)
+
+        sources.append({
+            'hadith_number': hadith_number,
+            'sources': formatted_sources,
+            'scores': {
+                'combined': scores.get('combined', 0),
+                'embedding_text': scores.get('embedding_text_similarity', 0),
+                'question': scores.get('best_question_similarity', 0)
+            },
+            'matching_questions': result.get('matching_questions', [])
+        })
+
+    return sources
+
+
+def _build_sources_from_fetva_chunks(chunks):
+    """Build source metadata for fetva chunks."""
+    sources = []
+    seen = set()
+    for result in chunks:
+        fetva_id = result.get('fetva_id')
+        if not fetva_id or fetva_id in seen:
+            continue
+        seen.add(fetva_id)
+        scores = result.get('scores', {})
+        sources.append({
+            'fetva_id': fetva_id,
+            'question': result.get('question', ''),
+            'subject': result.get('subject', ''),
+            'page': result.get('page'),
+            'scores': {
+                'combined': scores.get('combined', 0),
+                'question': scores.get('best_question_similarity', 0),
+                'paraphrase': scores.get('best_paraphrase_similarity', 0),
+            },
+            'matching_paraphrases': result.get('matching_paraphrases', [])
+        })
+    return sources
+
+
+def _parse_llm_json(full_answer: str) -> dict:
+    """LLM cevabından JSON parse eder. Başarısız olursa boş dict döner."""
+    try:
+        text = full_answer.strip()
+        if text.startswith('```'):
+            text = text.split('\n', 1)[-1]
+        if text.endswith('```'):
+            text = text.rsplit('```', 1)[0]
+        return json.loads(text.strip())
+    except Exception:
+        return {}
+
+
+def _filter_siyer_chunks(full_answer: str, chunks: list) -> list:
+    parsed = _parse_llm_json(full_answer)
+    used_ids = {s['section_id'] for s in parsed.get('sections', []) if s.get('section_id')}
+    if used_ids:
+        filtered = [c for c in chunks if c.get('section_id') in used_ids]
+        return filtered if filtered else chunks
+    return chunks
+
+
+def _filter_hadith_chunks(full_answer: str, chunks: list) -> list:
+    parsed = _parse_llm_json(full_answer)
+    used_numbers = {h['hadith_number'] for h in parsed.get('hadiths', []) if h.get('hadith_number')}
+    if used_numbers:
+        filtered = [c for c in chunks if c.get('hadith_number') in used_numbers]
+        return filtered if filtered else chunks
+    return chunks
+
+
+def _filter_fetva_chunks(full_answer: str, chunks: list) -> list:
+    parsed = _parse_llm_json(full_answer)
+    used_ids = {f['fetva_id'] for f in parsed.get('fetvalar', []) if f.get('fetva_id')}
+    if used_ids:
+        filtered = [c for c in chunks if c.get('fetva_id') in used_ids]
+        return filtered if filtered else chunks
+    return chunks
+
+
+def _build_structured_content_from_chunks(source, chunks):
+    """Build hadith/section/fetva payloads directly from retrieved chunks for early UI rendering."""
+    if source == 'siyer':
+        sections = []
+        seen = set()
+        for result in chunks:
+            section_id = result.get('section_id')
+            if not section_id or section_id in seen:
+                continue
+            seen.add(section_id)
+            sections.append({
+                'section_id': section_id,
+                'main_theme': result.get('main_theme', ''),
+                'pages': result.get('pages', []),
+                'volume': result.get('volume', []),
+                'relevant_text': result.get('text', ''),
+            })
+
+        return {
+            'hadiths': [],
+            'sections': sections,
+            'fetvalar': [],
+            'sources': _build_sources_from_chunks(source, chunks),
+        }
+
+    if source == 'fetva':
+        fetvalar = []
+        seen = set()
+        for result in chunks:
+            fetva_id = result.get('fetva_id')
+            if not fetva_id or fetva_id in seen:
+                continue
+            seen.add(fetva_id)
+            fetvalar.append({
+                'fetva_id': fetva_id,
+                'question': result.get('question', ''),
+                'answer': result.get('answer', ''),
+                'subject': result.get('subject', ''),
+                'page': result.get('page'),
+            })
+
+        return {
+            'hadiths': [],
+            'sections': [],
+            'fetvalar': fetvalar,
+            'sources': _build_sources_from_fetva_chunks(chunks),
+        }
+
+    hadiths = []
+    seen = set()
+    for result in chunks:
+        hadith_number = result.get('hadith_number')
+        if not hadith_number or hadith_number in seen:
+            continue
+        seen.add(hadith_number)
+
+        source_list = result.get('sources', [])
+        formatted_sources = []
+        for s in source_list:
+            name = s.get('source_name', '')
+            ref = s.get('reference', '')
+            if name and ref:
+                formatted_sources.append(f"{name}, {ref}")
+            elif name:
+                formatted_sources.append(name)
+
+        hadiths.append({
+            'hadith_number': hadith_number,
+            'narrator': result.get('narrator', ''),
+            'sources': formatted_sources,
+            'turkish_text': result.get('hadith_text_turkish', ''),
+            'arabic_text': result.get('hadith_text_arabic', ''),
+        })
+
+    return {
+        'hadiths': hadiths,
+        'sections': [],
+        'fetvalar': [],
+        'sources': _build_sources_from_chunks(source, chunks),
+    }
 
 
 @chat_routes.route('/api/chat', methods=['POST'])
@@ -66,6 +303,12 @@ def chat():
     if agent_id == 'D1':
         if source == 'siyer':
             rag_service = get_siyer_rag_service()
+            result = rag_service.generate_answer(
+                query=query,
+                ai_provider="openai",
+            )
+        elif source == 'fetva':
+            rag_service = get_fetva_rag_service()
             result = rag_service.generate_answer(
                 query=query,
                 ai_provider="openai",
@@ -119,6 +362,112 @@ def chat():
     #     return jsonify(result)
 
     return jsonify({'error': f'Unknown agent_id: {agent_id}'}), 400
+
+
+@chat_routes.route('/api/chat/stream', methods=['POST'])
+def chat_stream():
+    data = request.get_json(silent=True) or {}
+    logger.debug("/api/chat/stream input: %s", data)
+
+    query = data.get('message')
+    ai_provider = data.get('ai_provider', 'openai')
+    model = data.get('model') or ai_provider or OPENAI_DEFAULT_CHAT_MODEL
+    agent_id = data.get('agent_id', 'D1')
+    language = data.get('language', 'turkish')
+    source = data.get('source', 'hadith')
+
+    if not query:
+        return jsonify({'error': 'No message provided'}), 400
+
+    if agent_id != 'D1':
+        return jsonify({'error': f'Streaming not implemented for agent_id: {agent_id}'}), 400
+
+    def generate():
+        try:
+            yield _sse('status', {'phase': 'retrieving_context'})
+
+            if source == 'siyer':
+                rag_service = get_siyer_rag_service()
+                chunks, query_metadata = rag_service.search_similar_chunks(
+                    query,
+                    preprocess=True,
+                    ai_provider='openai'
+                )
+                if not chunks:
+                    yield _sse('error', {'message': 'Üzgünüm, sorunuzla ilgili bir siyer bilgisi bulamadım.'})
+                    return
+
+                context = rag_service._build_context(chunks)
+                system_prompt = rag_service._get_system_prompt(context)
+            elif source == 'fetva':
+                rag_service = get_fetva_rag_service()
+                chunks, query_metadata = rag_service.search_similar_chunks(
+                    query,
+                    preprocess=True,
+                    ai_provider='openai'
+                )
+                if not chunks:
+                    yield _sse('error', {'message': 'Üzgünüm, sorunuzla ilgili bir fetva bulamadım.'})
+                    return
+
+                context = rag_service._build_context(chunks)
+                system_prompt = rag_service._get_system_prompt(context)
+            else:
+                rag_service = get_hadith_rag_service()
+                chunks, query_metadata = rag_service.search_similar_chunks(
+                    query,
+                    language=language,
+                    preprocess=True,
+                    ai_provider='openai'
+                )
+                if not chunks:
+                    yield _sse('error', {'message': 'Üzgünüm, sorunuzla ilgili bir hadis bulamadım.'})
+                    return
+
+                context = rag_service._build_context(chunks)
+                system_prompt = rag_service._get_system_prompt(language, context)
+
+            structured_content = _build_structured_content_from_chunks(source, chunks)
+            yield _sse('context', structured_content)
+
+            yield _sse('status', {'phase': 'generating_answer'})
+
+            llm = LLMProviderSelector.get_llm('openai', model)
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": query}
+            ]
+
+            full_answer = ''
+            for chunk in llm.stream(messages):
+                token = _chunk_to_text(chunk)
+                if not token:
+                    continue
+                full_answer += token
+                yield _sse('token', {'content': token})
+
+            if source == 'fetva':
+                sources = _build_sources_from_fetva_chunks(_filter_fetva_chunks(full_answer, chunks))
+            elif source == 'siyer':
+                sources = _build_sources_from_chunks(source, _filter_siyer_chunks(full_answer, chunks))
+            else:
+                sources = _build_sources_from_chunks(source, _filter_hadith_chunks(full_answer, chunks))
+
+            final_result = {
+                'response': full_answer,
+                'sources': sources,
+                'query_metadata': query_metadata,
+            }
+
+            yield _sse('done', {'result': final_result})
+        except Exception as e:
+            logger.error('Streaming failed: %s', e, exc_info=True)
+            yield _sse('error', {'message': f'Cevap oluşturulurken bir hata oluştu: {str(e)}'})
+
+    response = Response(stream_with_context(generate()), mimetype='text/event-stream')
+    response.headers['Cache-Control'] = 'no-cache'
+    response.headers['X-Accel-Buffering'] = 'no'
+    return response
 
 
 @chat_routes.route('/api/feedback', methods=['POST'])

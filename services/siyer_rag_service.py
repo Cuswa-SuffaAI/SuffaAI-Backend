@@ -274,11 +274,13 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
 
             text = result.get('text', '')
             pages = result.get('pages', [])
+            volume = result.get('volume', [])
             summary_short = result.get('summary_short', '')
             main_theme = result.get('main_theme', '')
             matching_questions = result.get('matching_questions', [])
 
             pages_str = ', '.join(str(p) for p in pages) if pages else 'Bilinmiyor'
+            volume_str = ', '.join(volume) if volume else ''
 
             # Format matching questions
             questions_str = ''
@@ -290,6 +292,7 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
 ---
 Bölüm: {section_id}
 Ana Tema: {main_theme}
+Cilt: {volume_str}
 Sayfalar: {pages_str}
 Özet: {summary_short}
 Skor: {combined_score:.2%} (özet: {summary_similarity:.0%}, soru: {question_similarity:.0%}){questions_str}
@@ -374,6 +377,7 @@ Metin:
                         'section_id': section_id,
                         'main_theme': result.get('main_theme', ''),
                         'pages': result.get('pages', []),
+                        'volume': result.get('volume', []),
                         'summary_short': result.get('summary_short', ''),
                         'scores': {
                             'combined': scores.get('combined', 0),

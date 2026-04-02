@@ -3,6 +3,7 @@ services:
     image: suffaai/backend:cuda
     container_name: suffaai-backend
     restart: always
+    gpus: all
     environment:
       DB_USER: postgres
       DB_PASSWORD: postgres123
