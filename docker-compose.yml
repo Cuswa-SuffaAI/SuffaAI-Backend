@@ -1,9 +1,8 @@
 services:
   backend:
-    image: suffaai/backend:cuda
+    image: suffaai/backend:cuda-free
     container_name: suffaai-backend
     restart: always
-    gpus: all
     environment:
       DB_USER: postgres
       DB_PASSWORD: postgres123
@@ -15,7 +14,6 @@ services:
       - "5001:5001"
     volumes:
       - ./:/backend
-      - huggingface_cache:/root/.cache/huggingface
     dns:
       - 8.8.8.8
     # networks:
@@ -26,6 +24,4 @@ services:
 #   suffaai_network:
 #     external: true
 
-volumes:
-  huggingface_cache:
   
