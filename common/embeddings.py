@@ -1,44 +1,75 @@
-import torch
-from langchain_huggingface import HuggingFaceEmbeddings
-from sentence_transformers import SentenceTransformer
-from config import EMBEDDING_MODEL
+import os
+import tiktoken
+from openai import OpenAI
+from config import EMBEDDING_MODEL, OPENAI_API_KEY
+
+EMBEDDING_DIMENSIONS = 768
+EMBEDDING_MAX_TOKENS = 8191  # text-embedding-3-small context window
+
+_client = None
+_tokenizer = None
 
 
-def get_device() -> str:
-    """Detect available device: cuda, mps, or cpu."""
-    if torch.cuda.is_available():
-        return "cuda"
-    elif torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
+def _get_client() -> OpenAI:
+    global _client
+    if _client is None:
+        _client = OpenAI(api_key=OPENAI_API_KEY)
+    return _client
+
+
+def _get_tokenizer():
+    global _tokenizer
+    if _tokenizer is None:
+        _tokenizer = tiktoken.get_encoding("cl100k_base")
+    return _tokenizer
 
 
 class EmbeddingGenerator:
-    _model = None
-    _sentence_transformer = None
-    _device = None
+    """OpenAI embedding generator. Uses text-embedding-3-small with dimensions=768."""
 
-    def __init__(self):
-        if EmbeddingGenerator._model is None:
-            EmbeddingGenerator._device = get_device()
-            EmbeddingGenerator._model = HuggingFaceEmbeddings(
-                model_name=EMBEDDING_MODEL,
-                model_kwargs={"device": EmbeddingGenerator._device},
-                encode_kwargs={"normalize_embeddings": True}
+    def embed_query(self, text: str) -> list[float]:
+        client = _get_client()
+        response = client.embeddings.create(
+            model=EMBEDDING_MODEL,
+            input=text,
+            dimensions=EMBEDDING_DIMENSIONS,
+        )
+        return response.data[0].embedding
+
+    def embed_documents(self, texts: list[str], batch_size: int = 512) -> list[list[float]]:
+        client = _get_client()
+        results = []
+        for i in range(0, len(texts), batch_size):
+            batch = texts[i:i + batch_size]
+            response = client.embeddings.create(
+                model=EMBEDDING_MODEL,
+                input=batch,
+                dimensions=EMBEDDING_DIMENSIONS,
             )
-            # Load the underlying SentenceTransformer for tokenizer access
-            EmbeddingGenerator._sentence_transformer = SentenceTransformer(
-                EMBEDDING_MODEL,
-                device=EmbeddingGenerator._device
-            )
+            results.extend(item.embedding for item in response.data)
+        return results
 
     def get_embeddings(self):
-        return EmbeddingGenerator._model
+        """Compatibility shim — returns self since embed_query is defined here."""
+        return self
 
     def get_tokenizer(self):
-        """Get the tokenizer used by the embedding model."""
-        return EmbeddingGenerator._sentence_transformer.tokenizer
+        """Returns tiktoken encoder for cl100k_base (used by OpenAI embedding models)."""
+        return TiktokenWrapper(_get_tokenizer())
 
     def get_max_seq_length(self) -> int:
-        """Get the max sequence length of the embedding model."""
-        return EmbeddingGenerator._sentence_transformer.max_seq_length
+        """Returns the max token length for text-embedding-3-small."""
+        return EMBEDDING_MAX_TOKENS
+
+
+class TiktokenWrapper:
+    """Wraps tiktoken encoder to match HuggingFace tokenizer interface used in loader services."""
+
+    def __init__(self, enc):
+        self._enc = enc
+
+    def encode(self, text: str, add_special_tokens: bool = False) -> list[int]:
+        return self._enc.encode(text)
+
+    def decode(self, token_ids: list[int], skip_special_tokens: bool = True) -> str:
+        return self._enc.decode(token_ids)

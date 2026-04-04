@@ -192,23 +192,44 @@ class SiyerLoader:
             List of chunk embedding dictionaries ready for API insertion
         """
         all_chunks = []
-
         for section in sections_data:
-            section_id = section.get('id', 'unknown')
-            print(f"  Embedding: {section_id}")
+            section_id = section.get('id')
+            if not section_id:
+                continue
 
-            # Generate summary chunk
-            summary_chunk = self._generate_summary_chunk(section)
-            if summary_chunk:
-                all_chunks.append(summary_chunk)
+            content_info = section.get('content_information', {})
+            summary = content_info.get('summary_short', '')
+            if summary:
+                all_chunks.append({
+                    'section_id': section_id,
+                    'chunk_type': 'summary',
+                    'chunk_index': 0,
+                    'chunk_text': summary,
+                })
 
-            # Generate potential_question chunks
-            question_chunks = self._generate_question_chunks(section)
-            all_chunks.extend(question_chunks)
+            for idx, question in enumerate(section.get('potential_questions') or []):
+                if question:
+                    all_chunks.append({
+                        'section_id': section_id,
+                        'chunk_type': 'potential_question',
+                        'chunk_index': idx,
+                        'chunk_text': question,
+                    })
 
-            # Generate query_intent chunks
-            intent_chunks = self._generate_intent_chunks(section)
-            all_chunks.extend(intent_chunks)
+            retrieval_hints = section.get('retrieval_hints', {})
+            for idx, intent in enumerate(retrieval_hints.get('query_intents') or []):
+                if intent:
+                    all_chunks.append({
+                        'section_id': section_id,
+                        'chunk_type': 'query_intent',
+                        'chunk_index': idx,
+                        'chunk_text': intent,
+                    })
+
+        model = self._get_embedding_model()
+        embeddings = model.embed_documents([c['chunk_text'] for c in all_chunks])
+        for chunk, emb in zip(all_chunks, embeddings):
+            chunk['embedding'] = emb
 
         return all_chunks
 

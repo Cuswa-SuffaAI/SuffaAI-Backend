@@ -14,11 +14,25 @@ logging.basicConfig(
     handlers=[logging.StreamHandler()]
 )
 
+logger = logging.getLogger(__name__)
+
 app = Flask(__name__)
 app.logger.setLevel(logging.DEBUG)
 app.register_blueprint(routes)
 app.register_blueprint(chat_routes)
 app.register_blueprint(hadith_routes)
+
+# Pre-load embedding model in background so Flask starts immediately
+def _preload_embedding_model():
+    try:
+        logger.info("Pre-loading embedding model in background...")
+        from common.embeddings import EmbeddingGenerator
+        EmbeddingGenerator()
+        logger.info("Embedding model loaded successfully.")
+    except Exception as e:
+        logger.warning(f"Failed to pre-load embedding model: {e}")
+
+threading.Thread(target=_preload_embedding_model, daemon=True).start()
 
 CORS(app) 
 chat_history = []

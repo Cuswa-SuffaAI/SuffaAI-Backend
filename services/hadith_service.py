@@ -195,16 +195,31 @@ class HadithLoader:
             List of chunk embedding dictionaries ready for API insertion
         """
         all_chunks = []
-
         for hadith in hadiths_data:
-            # Generate embedding_text chunk
-            embedding_text_chunk = self._generate_embedding_text_chunk(hadith)
-            if embedding_text_chunk:
-                all_chunks.append(embedding_text_chunk)
+            hadith_number = hadith.get('hadith_number')
+            if not hadith_number:
+                continue
+            embedding_text = hadith.get('embedding_text', '')
+            if embedding_text:
+                all_chunks.append({
+                    'hadith_number': hadith_number,
+                    'chunk_type': 'embedding_text',
+                    'chunk_index': 0,
+                    'chunk_text': embedding_text,
+                })
+            for idx, question in enumerate(hadith.get('potential_questions') or []):
+                if question:
+                    all_chunks.append({
+                        'hadith_number': hadith_number,
+                        'chunk_type': 'potential_question',
+                        'chunk_index': idx,
+                        'chunk_text': question,
+                    })
 
-            # Generate potential_question chunks
-            question_chunks = self._generate_question_chunks(hadith)
-            all_chunks.extend(question_chunks)
+        model = self._get_embedding_model()
+        embeddings = model.embed_documents([c['chunk_text'] for c in all_chunks])
+        for chunk, emb in zip(all_chunks, embeddings):
+            chunk['embedding'] = emb
 
         return all_chunks
 

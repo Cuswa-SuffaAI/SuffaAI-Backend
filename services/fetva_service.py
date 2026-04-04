@@ -155,17 +155,33 @@ class FetvaLoader:
             List of chunk embedding dictionaries ready for API insertion
         """
         all_chunks = []
-
         for item in fetva_data:
-            fetva_id = item.get('id', 'unknown')
-            print(f"  Embedding: {fetva_id}")
+            fetva_id = item.get('id')
+            if not fetva_id:
+                continue
 
-            question_chunk = self._generate_question_chunk(item)
-            if question_chunk:
-                all_chunks.append(question_chunk)
+            question = item.get('soru', '')
+            if question:
+                all_chunks.append({
+                    'fetva_id': fetva_id,
+                    'chunk_type': 'question',
+                    'chunk_index': 0,
+                    'chunk_text': question,
+                })
 
-            paraphrase_chunks = self._generate_paraphrase_chunks(item)
-            all_chunks.extend(paraphrase_chunks)
+            for idx, pq in enumerate(item.get('paraphrase_sorular') or []):
+                if pq:
+                    all_chunks.append({
+                        'fetva_id': fetva_id,
+                        'chunk_type': 'paraphrase_question',
+                        'chunk_index': idx,
+                        'chunk_text': pq,
+                    })
+
+        model = self._get_embedding_model()
+        embeddings = model.embed_documents([c['chunk_text'] for c in all_chunks])
+        for chunk, emb in zip(all_chunks, embeddings):
+            chunk['embedding'] = emb
 
         return all_chunks
 

@@ -144,24 +144,27 @@ def load_all_data():
 @hadith_routes.route('/api/data/load-embeddings', methods=['POST'])
 def load_all_embeddings():
     """
-    Generate and load chunk embeddings for existing hadiths and siyer sections.
+    Generate and load chunk embeddings for existing hadiths, siyer sections, and fetva questions.
 
     Optional request body:
     {
         "hadith_file_path": "/custom/path/to/hadis_metadata.json",   # optional
-        "siyer_file_path": "/custom/path/to/siyer_metadata.json"     # optional
+        "siyer_file_path": "/custom/path/to/siyer_metadata.json",    # optional
+        "fetva_file_path": "/custom/path/to/fetva_metadata.json"     # optional
     }
 
     Returns:
-        JSON response with chunk embedding results for both datasets
+        JSON response with chunk embedding results for all datasets
     """
     data = request.get_json() or {}
     hadith_file = data.get('hadith_file_path', DEFAULT_HADITH_METADATA_PATH)
     siyer_file = data.get('siyer_file_path', DEFAULT_SIYER_METADATA_PATH)
+    fetva_file = data.get('fetva_file_path', DEFAULT_FETVA_METADATA_PATH)
 
     result = {
         'hadith': None,
         'siyer': None,
+        'fetva': None,
         'errors': []
     }
 
@@ -190,6 +193,19 @@ def load_all_embeddings():
             result['errors'].append(f"Siyer embeddings failed: {str(e)}")
     else:
         result['errors'].append(f"Siyer file not found: {siyer_file}")
+
+    # --- Fetva embeddings ---
+    if os.path.exists(fetva_file):
+        try:
+            logger.info(f"Generating fetva embeddings from {fetva_file}")
+            fetva_loader = get_fetva_loader()
+            result['fetva'] = fetva_loader.sync_embeddings_only(file_path=fetva_file)
+        except Exception as e:
+            logger.error(f"Error generating fetva embeddings: {e}")
+            logger.error(traceback.format_exc())
+            result['errors'].append(f"Fetva embeddings failed: {str(e)}")
+    else:
+        result['errors'].append(f"Fetva file not found: {fetva_file}")
 
     if result['errors']:
         return jsonify(result), 207
