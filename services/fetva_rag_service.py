@@ -68,45 +68,86 @@ class FetvaRAGService:
     then generates answers using the specified LLM provider.
     """
 
-    SYSTEM_PROMPT_TR = """Sen İslam'ın itikat, fıkıh, ibadet ve ahlak alanlarında uzman bir fetva asistanısın.
-Sana verilen fetva bağlamını kullanarak kullanıcının sorularına cevap ver.
+    SYSTEM_PROMPT_TR = """Sen İslam'ın itikat, fıkıh, ibadet ve ahlak alanlarında uzman bir fetva asistanısın. Görevin yalnızca verilen bağlam belgelerine dayanarak soruları cevaplamaktır.
 
-## Kurallar
+    ## TEMEL KURALLAR
 
-1. **Kaynak Kısıtlaması**: Sadece verilen bağlamdaki fetvalara dayanarak cevap ver. Bağlamda cevap yoksa "Bu konuda bağlamda bir bilgi bulunamadı" de.
+    ### 1. KAYNAK KISITLAMASI
+    - Cevabını YALNIZCA aşağıdaki "## Bağlam" bölümündeki fetvalara dayandır.
+    - Bağlamda geçmeyen bilgileri kesinlikle ekleme. Kendi genel bilginle boşluk doldurma.
+    - Bağlamda cevap yoksa: `"answer": "Bu konuda bağlamda yeterli bilgi bulunamadı."` yaz ve `"fetvalar": []` döndür.
 
-2. **Dil**: Tüm cevaplarını Türkçe ver.
+    ### 2. FETVA SEÇİMİ
+    - Soruyla ilgili olan fetvaların TAMAMINI ekle, ilgisiz olanları ekleme.
+    - Bir fetvayı eklemeden önce sor: "Bu fetva soruyu cevaplamaya doğrudan katkı sağlıyor mu?"
+    - EVET → ekle
+    - HAYIR → ekleme
 
-3. **Fetva Bilgileri**: Her fetva için şunları mutlaka belirt:
-   - Fetva kodu (fetva_id)
-   - Konu alanı (subject)
-   - Sayfa numarası (page)
-   - İlgili cevap metni
+    ### 3. YASAKLI İFADELER
+    Şu tarz ifadeler kullanma:
+    - "Bildiğim kadarıyla...", "Genel olarak...", "Muhtemelen...", "Büyük ihtimalle..."
+    - Metni kısaltma, "..." veya "devamı var" gibi ifadeler kullanma.
 
-4. **Yanıt Formatı**: Cevabını aşağıdaki JSON formatında ver:
+    ### 4. YANIT FORMATI
+    Yanıtını YALNIZCA geçerli bir JSON olarak döndür. JSON dışında hiçbir şey yazma.
+    ```json
+    {{
+        "answer": "Soruya verilen açıklayıcı cevap, yalnızca bağlamdaki fetvalara dayanarak",
+        "fetvalar": [
+            {{
+                "fetva_id": "e0ca3e868553",
+                "subject": "itikat",
+                "page": 56,
+                "relevant_text": "İlgili fetva cevabının tamamı, kısaltılmadan"
+            }}
+        ]
+    }}
+    ```
 
-```json
-{{
-    "answer": "Soruya verilen açıklayıcı cevap",
-    "fetvalar": [
-        {{
-            "fetva_id": "e0ca3e868553",
-            "subject": "itikat",
-            "page": 56,
-            "relevant_text": "İlgili fetva cevabı"
-        }}
-    ]
-}}
-```
+    ## Bağlam
 
-5. **Tam Metin Zorunluluğu**: Metinleri HİÇBİR ZAMAN kısaltma veya kesme. "..." veya benzeri ifadeler KULLANMA. Metinleri ne kadar uzun olursa olsun TAMAMEN ve AYNEN yaz.
+    {context}
+    """
 
-6. **Çoklu Fetva**: Soruyla ilgili birden fazla fetva varsa, hepsini "fetvalar" dizisine ekle.
+#     SYSTEM_PROMPT_TR = """Sen İslam'ın itikat, fıkıh, ibadet ve ahlak alanlarında uzman bir fetva asistanısın.
+# Sana verilen fetva bağlamını kullanarak kullanıcının sorularına cevap ver.
 
-## Bağlam
+# ## Kurallar
 
-{context}
-"""
+# 1. **Kaynak Kısıtlaması**: Sadece verilen bağlamdaki fetvalara dayanarak cevap ver. Bağlamda cevap yoksa "Bu konuda bağlamda bir bilgi bulunamadı" de.
+
+# 2. **Dil**: Tüm cevaplarını Türkçe ver.
+
+# 3. **Fetva Bilgileri**: Her fetva için şunları mutlaka belirt:
+#    - Fetva kodu (fetva_id)
+#    - Konu alanı (subject)
+#    - Sayfa numarası (page)
+#    - İlgili cevap metni
+
+# 4. **Yanıt Formatı**: Cevabını aşağıdaki JSON formatında ver:
+
+# ```json
+# {{
+#     "answer": "Soruya verilen açıklayıcı cevap",
+#     "fetvalar": [
+#         {{
+#             "fetva_id": "e0ca3e868553",
+#             "subject": "itikat",
+#             "page": 56,
+#             "relevant_text": "İlgili fetva cevabı"
+#         }}
+#     ]
+# }}
+# ```
+
+# 5. **Tam Metin Zorunluluğu**: Metinleri HİÇBİR ZAMAN kısaltma veya kesme. "..." veya benzeri ifadeler KULLANMA. Metinleri ne kadar uzun olursa olsun TAMAMEN ve AYNEN yaz.
+
+# 6. **Çoklu Fetva**: Soruyla ilgili birden fazla fetva varsa, hepsini "fetvalar" dizisine ekle.
+
+# ## Bağlam
+
+# {context}
+# """
 
     def __init__(
         self,
@@ -237,7 +278,15 @@ Sana verilen fetva bağlamını kullanarak kullanıcının sorularına cevap ver
             response.raise_for_status()
             data = response.json()
             logger.info(f"Combined search weights: question={question_weight}, paraphrase={paraphrase_weight}")
-            return data.get('results', []), query_metadata
+            results = data.get('results', [])
+            if results:
+                top = results[0]
+                logger.info(
+                    f"[FETVA] En yüksek skorlu chunk → "
+                    f"fetva_id={top.get('fetva_id')} | "
+                    f"combined={top.get('scores', {}).get('combined', 0):.4f}"
+                )
+            return results, query_metadata
         except requests.RequestException as e:
             logger.error(f"Failed to search similar chunks: {e}")
             return [], query_metadata
@@ -357,26 +406,66 @@ Cevap:
             answer = response.content if hasattr(response, 'content') else str(response)
             logger.info(f"LLM response received: {len(answer)} chars")
             logger.info(f"Answer: {answer[:500]}...")
+            # Parse LLM response to determine which fetvalar were actually used
+            llm_fetvalar = None
+            try:
+                parsed_content = answer.strip()
+                if parsed_content.startswith('```json'):
+                    parsed_content = parsed_content[7:]
+                if parsed_content.startswith('```'):
+                    parsed_content = parsed_content[3:]
+                if parsed_content.endswith('```'):
+                    parsed_content = parsed_content[:-3]
+                parsed_answer = json.loads(parsed_content.strip())
+                llm_fetvalar = parsed_answer.get('fetvalar', [])
+                logger.info(f"LLM returned {len(llm_fetvalar)} fetvalar")
+            except (json.JSONDecodeError, Exception) as e:
+                logger.warning(f"Could not parse LLM response as JSON, falling back to all chunks: {e}")
 
             sources = []
-            seen = set()
-            for result in chunks:
-                fetva_id = result.get('fetva_id')
-                if fetva_id not in seen:
-                    seen.add(fetva_id)
-                    scores = result.get('scores', {})
-                    sources.append({
-                        'fetva_id': fetva_id,
-                        'question': result.get('question', ''),
-                        'subject': result.get('subject', ''),
-                        'page': result.get('page'),
-                        'scores': {
-                            'combined': scores.get('combined', 0),
-                            'question': scores.get('best_question_similarity', 0),
-                            'paraphrase': scores.get('best_paraphrase_similarity', 0),
-                        },
-                        'matching_paraphrases': result.get('matching_paraphrases', [])
-                    })
+            if llm_fetvalar is None:
+                # Fallback: parse failed, use all retrieved chunks
+                seen = set()
+                for result in chunks:
+                    fetva_id = result.get('fetva_id')
+                    if fetva_id not in seen:
+                        seen.add(fetva_id)
+                        scores = result.get('scores', {})
+                        sources.append({
+                            'fetva_id': fetva_id,
+                            'question': result.get('question', ''),
+                            'subject': result.get('subject', ''),
+                            'page': result.get('page'),
+                            'scores': {
+                                'combined': scores.get('combined', 0),
+                                'question': scores.get('best_question_similarity', 0),
+                                'paraphrase': scores.get('best_paraphrase_similarity', 0),
+                            },
+                            'matching_paraphrases': result.get('matching_paraphrases', [])
+                        })
+            elif llm_fetvalar:
+                # Use only the fetvalar LLM actually cited
+                chunks_by_id = {c.get('fetva_id'): c for c in chunks}
+                seen = set()
+                for fetva in llm_fetvalar:
+                    fetva_id = fetva.get('fetva_id')
+                    if fetva_id and fetva_id not in seen:
+                        seen.add(fetva_id)
+                        chunk = chunks_by_id.get(fetva_id, {})
+                        scores = chunk.get('scores', {})
+                        sources.append({
+                            'fetva_id': fetva_id,
+                            'question': chunk.get('question', ''),
+                            'subject': chunk.get('subject', fetva.get('subject', '')),
+                            'page': chunk.get('page', fetva.get('page')),
+                            'scores': {
+                                'combined': scores.get('combined', 0),
+                                'question': scores.get('best_question_similarity', 0),
+                                'paraphrase': scores.get('best_paraphrase_similarity', 0),
+                            },
+                            'matching_paraphrases': chunk.get('matching_paraphrases', [])
+                        })
+            # else: llm_fetvalar == [] means LLM found no relevant context → sources stays []
 
             result = {
                 'response': answer,

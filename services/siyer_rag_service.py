@@ -70,45 +70,85 @@ class SiyerRAGService:
     then generates answers using the specified LLM provider.
     """
 
-    SYSTEM_PROMPT_TR = """Sen siyer ilmi (Hz. Muhammed'in hayatı ve İslam tarihi) konusunda uzman bir asistansın.
-Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ver.
+    SYSTEM_PROMPT_TR = """Sen siyer ilmi konusunda uzman bir asistansın. Görevin yalnızca verilen bağlam belgelerine dayanarak soruları cevaplamaktır.
 
-## Kurallar
+    ## TEMEL KURALLAR
 
-1. **Kaynak Kısıtlaması**: Sadece verilen bağlamdaki siyer bölümlerine dayanarak cevap ver. Bağlamda cevap yoksa "Bu konuda bağlamda bir bilgi bulunamadı" de.
+    ### 1. KAYNAK KISITLAMASI
+    - Cevabını YALNIZCA aşağıdaki "## Bağlam" bölümündeki metinlere dayandır.
+    - Bağlamda geçmeyen bilgileri kesinlikle ekleme. Kendi genel bilginle boşluk doldurma.
+    - Bağlamda cevap yoksa: `"answer": "Bu konuda bağlamda yeterli bilgi bulunamadı."` yaz ve `"sections": []` döndür.
 
-2. **Dil**: Tüm cevaplarını Türkçe ver.
+    ### 2. BÖLÜM SEÇİMİ
+    - Soruyla ilgili olan bölümlerin TAMAMINI ekle, ilgisiz olanları ekleme.
+    - Bir bölümü eklemeden önce sor: "Bu bölüm soruyu cevaplamaya doğrudan katkı sağlıyor mu?"
+    - EVET → ekle
+    - HAYIR → ekleme
 
-3. **Bölüm Bilgileri**: Her bölüm için şunları mutlaka belirt:
-   - Bölüm kodu (section_id)
-   - Ana tema
-   - Sayfa numaraları
-   - İlgili metin
+    ### 3. YASAKLI İFADELER
+    Şu tarz ifadeler kullanma:
+    - "Bildiğim kadarıyla...", "Genel olarak...", "Muhtemelen...", "Büyük ihtimalle..."
+    - Metni kısaltma, "..." veya "devamı var" gibi ifadeler kullanma.
 
-4. **Yanıt Formatı**: Cevabını aşağıdaki JSON formatında ver:
+    ### 4. YANIT FORMATI
+    Yanıtını YALNIZCA geçerli bir JSON olarak döndür. JSON dışında hiçbir şey yazma.
+    ```json
+    {{
+        "answer": "Soruya verilen açıklayıcı cevap, yalnızca bağlamdaki bilgilerle",
+        "sections": [
+            {{
+                "section_id": "siyer_abc123",
+                "main_theme": "Bölümün ana teması",
+                "pages": [12, 13, 14],
+                "relevant_text": "Bağlamdan alınan ilgili metnin tamamı, kısaltılmadan"
+            }}
+        ]
+    }}
+    ```
 
-```json
-{{
-    "answer": "Soruya verilen açıklayıcı cevap",
-    "sections": [
-        {{
-            "section_id": "siyer_abc123",
-            "main_theme": "Bölümün ana teması",
-            "pages": [12, 13, 14],
-            "relevant_text": "İlgili metin parçası"
-        }}
-    ]
-}}
-```
+    ## Bağlam
 
-5. **Tam Metin Zorunluluğu**: Metinleri HİÇBİR ZAMAN kısaltma veya kesme. "Tam metin yukarıda", "..." veya benzeri ifadeler KULLANMA. Metinleri ne kadar uzun olursa olsun TAMAMEN ve AYNEN yaz.
+    {context}
+    """
+#     SYSTEM_PROMPT_TR = """Sen siyer ilmi (Hz. Muhammed'in hayatı ve İslam tarihi) konusunda uzman bir asistansın.
+# Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ver.
 
-6. **Çoklu Bölüm**: Soruyla ilgili birden fazla bölüm varsa, hepsini "sections" dizisine ekle.
+# ## Kurallar
 
-## Bağlam
+# 1. **Kaynak Kısıtlaması**: Sadece verilen bağlamdaki siyer bölümlerine dayanarak cevap ver. Bağlamda cevap yoksa "Bu konuda bağlamda bir bilgi bulunamadı" de.
 
-{context}
-"""
+# 2. **Dil**: Tüm cevaplarını Türkçe ver.
+
+# 3. **Bölüm Bilgileri**: Her bölüm için şunları mutlaka belirt:
+#    - Bölüm kodu (section_id)
+#    - Ana tema
+#    - Sayfa numaraları
+#    - İlgili metin
+
+# 4. **Yanıt Formatı**: Cevabını aşağıdaki JSON formatında ver:
+
+# ```json
+# {{
+#     "answer": "Soruya verilen açıklayıcı cevap",
+#     "sections": [
+#         {{
+#             "section_id": "siyer_abc123",
+#             "main_theme": "Bölümün ana teması",
+#             "pages": [12, 13, 14],
+#             "relevant_text": "İlgili metin parçası"
+#         }}
+#     ]
+# }}
+# ```
+
+# 5. **Tam Metin Zorunluluğu**: Metinleri HİÇBİR ZAMAN kısaltma veya kesme. "Tam metin yukarıda", "..." veya benzeri ifadeler KULLANMA. Metinleri ne kadar uzun olursa olsun TAMAMEN ve AYNEN yaz.
+
+# 6. **Çoklu Bölüm**: Soruyla ilgili birden fazla bölüm varsa, hepsini "sections" dizisine ekle.
+
+# ## Bağlam
+
+# {context}
+# """
 
     def __init__(
         self,
@@ -239,7 +279,15 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
             response.raise_for_status()
             data = response.json()
             logger.info(f"Combined search weights: summary={summary_weight}, question={question_weight}")
-            return data.get('results', []), query_metadata
+            results = data.get('results', [])
+            if results:
+                top = results[0]
+                logger.info(
+                    f"[SİYER] En yüksek skorlu chunk → "
+                    f"section_id={top.get('section_id')} | "
+                    f"combined={top.get('scores', {}).get('combined', 0):.4f}"
+                )
+            return results, query_metadata
         except requests.RequestException as e:
             logger.error(f"Failed to search similar chunks: {e}")
             return [], query_metadata
@@ -365,27 +413,68 @@ Metin:
             logger.info(f"LLM response received: {len(answer)} chars")
             logger.info(f"Answer: {answer[:500]}...")
 
-            sources = []
-            seen = set()
-            for result in chunks:
-                section_id = result.get('section_id')
-                if section_id not in seen:
-                    seen.add(section_id)
-                    scores = result.get('scores', {})
+            # Parse LLM response to determine which sections were actually used
+            llm_sections = None
+            try:
+                parsed_content = answer.strip()
+                if parsed_content.startswith('```json'):
+                    parsed_content = parsed_content[7:]
+                if parsed_content.startswith('```'):
+                    parsed_content = parsed_content[3:]
+                if parsed_content.endswith('```'):
+                    parsed_content = parsed_content[:-3]
+                parsed_answer = json.loads(parsed_content.strip())
+                llm_sections = parsed_answer.get('sections', [])
+                logger.info(f"LLM returned {len(llm_sections)} sections")
+            except (json.JSONDecodeError, Exception) as e:
+                logger.warning(f"Could not parse LLM response as JSON, falling back to all chunks: {e}")
 
-                    sources.append({
-                        'section_id': section_id,
-                        'main_theme': result.get('main_theme', ''),
-                        'pages': result.get('pages', []),
-                        'volume': result.get('volume', []),
-                        'summary_short': result.get('summary_short', ''),
-                        'scores': {
-                            'combined': scores.get('combined', 0),
-                            'summary': scores.get('summary_similarity', 0),
-                            'question': scores.get('best_question_similarity', 0),
-                        },
-                        'matching_questions': result.get('matching_questions', [])
-                    })
+            sources = []
+            if llm_sections is None:
+                # Fallback: parse failed, use all retrieved chunks
+                seen = set()
+                for result in chunks:
+                    section_id = result.get('section_id')
+                    if section_id not in seen:
+                        seen.add(section_id)
+                        scores = result.get('scores', {})
+                        sources.append({
+                            'section_id': section_id,
+                            'main_theme': result.get('main_theme', ''),
+                            'pages': result.get('pages', []),
+                            'volume': result.get('volume', []),
+                            'summary_short': result.get('summary_short', ''),
+                            'scores': {
+                                'combined': scores.get('combined', 0),
+                                'summary': scores.get('summary_similarity', 0),
+                                'question': scores.get('best_question_similarity', 0),
+                            },
+                            'matching_questions': result.get('matching_questions', [])
+                        })
+            elif llm_sections:
+                # Use only the sections LLM actually cited
+                chunks_by_id = {c.get('section_id'): c for c in chunks}
+                seen = set()
+                for section in llm_sections:
+                    section_id = section.get('section_id')
+                    if section_id and section_id not in seen:
+                        seen.add(section_id)
+                        chunk = chunks_by_id.get(section_id, {})
+                        scores = chunk.get('scores', {})
+                        sources.append({
+                            'section_id': section_id,
+                            'main_theme': chunk.get('main_theme', section.get('main_theme', '')),
+                            'pages': chunk.get('pages', section.get('pages', [])),
+                            'volume': chunk.get('volume', []),
+                            'summary_short': chunk.get('summary_short', ''),
+                            'scores': {
+                                'combined': scores.get('combined', 0),
+                                'summary': scores.get('summary_similarity', 0),
+                                'question': scores.get('best_question_similarity', 0),
+                            },
+                            'matching_questions': chunk.get('matching_questions', [])
+                        })
+            # else: llm_sections == [] means LLM found no relevant context → sources stays []
 
             result = {
                 'response': answer,

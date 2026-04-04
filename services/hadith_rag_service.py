@@ -263,7 +263,15 @@ Sana verilen bağlam bilgilerini kullanarak kullanıcının sorularına cevap ve
             response.raise_for_status()
             data = response.json()
             logger.info(f"Combined search weights: embedding_text={embedding_text_weight}, question={question_weight}")
-            return data.get('results', []), query_metadata
+            results = data.get('results', [])
+            if results:
+                top = results[0]
+                logger.info(
+                    f"[HADİS] En yüksek skorlu chunk → "
+                    f"hadith_number={top.get('hadith_number')} | "
+                    f"combined={top.get('scores', {}).get('combined', 0):.4f}"
+                )
+            return results, query_metadata
         except requests.RequestException as e:
             logger.error(f"Failed to search similar chunks: {e}")
             return [], query_metadata

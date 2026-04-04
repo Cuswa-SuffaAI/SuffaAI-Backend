@@ -11,7 +11,7 @@ class LLMProviderSelector:
     @staticmethod
     def get_llm(source: LLMSource, model: str):
         if source == "openai":
-            return ChatOpenAI(model=model, api_key=OPENAI_API_KEY)
+            return ChatOpenAI(model=model, api_key=OPENAI_API_KEY, temperature=0.3)
         elif source == "anthropic":
             return ChatAnthropic(model=model)
         elif source == "ollama":

@@ -446,6 +446,8 @@ def chat_stream():
                 full_answer += token
                 yield _sse('token', {'content': token})
 
+            print(f"[LLM FULL RESPONSE - source={source}]\n{full_answer}\n[/LLM FULL RESPONSE]", flush=True)
+
             if source == 'fetva':
                 sources = _build_sources_from_fetva_chunks(_filter_fetva_chunks(full_answer, chunks))
             elif source == 'siyer':
